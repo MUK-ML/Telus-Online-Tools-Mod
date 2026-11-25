@@ -1,0 +1,5 @@
+.env
+Dockerfile.local
+gcp-storage-credentials.json
+logs/
+.ignore/

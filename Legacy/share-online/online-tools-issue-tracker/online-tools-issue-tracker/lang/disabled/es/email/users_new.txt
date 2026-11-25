@@ -1,0 +1,22 @@
+You new account has been created for the Issues Tracking Tool.
+<br />
+Your username is: %username%
+<br />
+Your temporary password is: %password%
+<br />
+<br />
+In order to login to the aplication please click on this address: <a href="%site%">%site%</a>. If it does not work, please copy and paste the whole URL in your browser.
+<br />
+<br />
+Please as soon as you login change your password.
+<br />
+This is an auto generated email, do not try to reply to this address.
+<br />
+Regards,
+<br />
+<b>TCSG Team.</b>
+<br />
+<br />
+<font style="font-size:8pt;color:gray;">This email may be private or confidential.  Any use of this email by an unintended recipient is prohibited. 
+<br />
+If you receive this email in error, please delete the contents and any attachments.</font>

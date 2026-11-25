@@ -1,0 +1,19 @@
+/**
+* @ignore
+* $Id: help.telus 111 2009-10-09 20:29:28Z x124246 $
+* Help javascript file, uses mootools library
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		Issues Tracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+window.addEvent('domready', function() {
+	$$('.help-close').each(function(el,idx) {
+		el.set('text','Close');
+		
+		el.addEvent('click', function(e) {
+			window.close();
+		});
+	});
+});

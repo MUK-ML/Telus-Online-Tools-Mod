@@ -1,0 +1,11 @@
+/* tooltip styling. by default the element to be styled is .tooltip  */
+.tooltip-telus-default-bottom{
+	display:none;
+	background:transparent url(images/black.png);
+	font-size:12px;
+	height:70px;
+	width:160px;
+	padding:25px;
+	color:#fff;	
+	text-align:center;
+}

@@ -1,0 +1,7 @@
+.env
+Dockerfile.local
+docker/start-with-custom-ca.sh
+docker/certs/*.crt
+docker/certs/*.pem
+resource_metrics/
+security-layers.html

@@ -1,0 +1,42 @@
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+	<div id="quick-search">
+			<form name="quicksearch" id="quicksearch" action="%system.siteurl%?module=users&action=main" method="post">
+				<img src="templates/original/images/search.png" class="" border="0" /><input type="text" name="searchtext" id="searchtext" class="intext" /> <input type="submit" class="gobutton" value="{system_search}" />			
+		</form>
+	</div>
+</div>
+<div id="frontpage">
+	<!-- ERROR MESSAGE -->
+	%system.message%
+	<!-- ERROR MESSAGE -->
+	<div id="toolbar">
+		<div id="my-toolbar">
+			<li class="img-padding-right"><a href="%system.siteurl%?module=users&action=add"><img src="templates/original/images/add.png" class="" border="0" />{users_add_new}</a></li>
+			<li class="no-border align-right pagination-links">%system.page.total%{system_total_records} %system.page.first%%system.page.previous%%system.page.links%%system.page.next%%system.page.last%</li>
+			<li class="img-padding-right"><a href="index.php?module=administration&action=tables"><img src="templates/original/images/tables.png" class="" border="0" />{administration_system_tables}</a></li>
+			<li class="img-padding-right selected"><a href="index.php?module=users&action=main"><img src="templates/original/images/user.png" class="" border="0" />{administration_system_users}</a></li>
+			<li class="img-padding-right"><a href="index.php?module=groups&action=main"><img src="templates/original/images/groups.png" class="" border="0" />{administration_system_groups}</a></li>
+		</div>
+	</div>
+	<div id="simple-results">
+		<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+			<thead>
+				<tr>
+					<th>{users_username}</th>
+					<th>{users_fullname}</th>
+					<th>{users_group_id}</th>
+					<th>{users_enabled}</th>
+					<th>{users_total_issues}</th>
+					<th>{system_edit}</th>
+					<th>{system_delete}</th>
+				</tr>
+			</thead>
+			<tbody>
+			<!-- USERS LIST (SEE users_list.html) -->
+			%users.list%
+			<!-- USERS LIST (SEE users_list.html) -->
+			</tbody>
+		</table>
+	</div>
+</div>

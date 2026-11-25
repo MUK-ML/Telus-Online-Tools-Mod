@@ -1,0 +1,489 @@
+.projectInfo {
+	padding: 0;
+	border: 0;
+}
+
+#content-list-wrapper table, #admin_tool_main table, #tc_count_result table{
+		width: 100%;
+		border-top:1px solid #ccc;
+}
+
+#existing_user_accounts, #add_user_accounts, #application_version {
+	padding: 10px;
+}
+
+#admin_tool_main table.status_table {
+	padding: 0;
+}
+#content-list-wrapper table thead th{
+	height:30px;
+	border-bottom:1px solid #ccc;
+	background-color:#eee;
+	border-top:3px solid #66CC00;
+	text-align:left;
+	border-spacing: 0px;
+}
+
+#content-list-wrapper table thead tr.col_name th, #admin_tool_main table thead tr.col_name th, #tc_count_result table thead tr.col_name th{
+	height: 25px;
+	border-bottom: 1px solid #ccc;
+	background-color: #49166D;
+	color: #fff;
+	border-top: 0px;
+	text-align:left;
+	border-spacing: 0px;
+}
+
+#tc_count_result table thead tr.col_name th {
+	border-left: 1px solid #ccc;
+	text-align: center;
+}
+	
+#content-list-wrapper table thead th.center_l,#content-list-wrapper table thead th.center_r, #admin_tool_main table thead th.center_l, #admin_tool_main table thead th.center_r {
+	text-align:center !important;
+	width: 10px;
+}
+
+#content-list-wrapper table thead th.center_l, #content-list-wrapper table td.center_l, #content-list-wrapper table td.center_b_l, #admin_tool_main table thead th.center_l, #admin_tool_main table td.center_l {
+	border-left:1px solid #ccc;
+	border-bottom: 1px solid #ccc;
+}
+
+#admin_tool_main table thead th.center_l, #admin_tool_main table td.center_l, #admin_tool_main table td.center_r {
+	background-color: #fff;
+}
+
+#content-list-wrapper table thead th.center_r, #content-list-wrapper table td.center_r, #content-list-wrapper table td.center_b_r, #admin_tool_main table td.center_r {
+	border-right: 1px solid #ccc;
+	border-bottom: 1px solid #ccc;
+}
+
+#content-list-wrapper table tbody tr td.even,#content-list-wrapper table tbody tr td.odd, #admin_tool_main table tbody tr td.even,#admin_tool_main table tbody tr td.odd, #tc_count_result table tbody tr td.even{
+	height:30px;
+	border-bottom:1px solid #ccc;
+	padding:0 5px 0 0;
+	text-align:left;	
+}
+
+#content-list-wrapper table tbody tr td.vtop {
+	vertical-align: top;
+	padding-top: 7px;
+}
+
+#tc_count_result table tbody tr td.even {
+	border-right: 1px solid #ccc;
+	text-align: center;
+	padding: 0;
+}
+
+#content-list-wrapper table tbody tr td.odd , #content-list-wrapper table td.center_b_l, #content-list-wrapper table td.center_b_r, #admin_tool_main table tbody tr td.odd{
+	background-color:#eee !important;		
+}
+
+#content-list-wrapper table .separator, #content-list-wrapper table .separator_n {
+	font-weight: bold;
+	text-align: right;
+}
+
+#content-list-wrapper table tr td.header{
+	height:30px;
+	border-bottom:1px solid #000;
+	border-top:3px solid #66CC00;
+	background-color:#eee;
+	font-weight:bold;
+	text-align:left;
+}
+
+#content-list-wrapper table tr td.center {
+	border-bottom: 1px solid #CCCCCC;
+}
+
+#content-list-wrapper table.scopeList {
+	width: 100%;
+	border: 0;
+}
+
+.inscope_subject {
+	background-color: #eee;
+	border: 1px solid #fff;
+	padding: 2px 5px;
+	height: 46px;
+}
+
+#content-list-wrapper table.inscope_list {
+	border: 0px;
+	margin-top: 5px;
+	margin-bottom: 10px;
+	width: 975px;
+}
+
+.subject_name {
+	font-weight: bold;
+	float: left;
+	width: 60px;
+	margin-top: 12px;
+	padding-bottom: 10px;
+}
+
+.validation_progress {
+    float: left;
+    width: 300px;
+}
+
+.project_entry_progress {
+    border: 1px solid;
+    float: left;
+    height: 14px;
+    width: 280px;
+}
+
+.project_entry_bar {
+    background-color: #66CC33;
+	height: 14px;
+}
+
+.project_progress_text {
+    padding-left: 10px;
+    position: relative;
+    top: -14px;
+	font-size: 8pt;
+}
+
+.test_btn {
+	float: right;
+}
+
+th.project_name {
+	font-size: 12px;
+	font-weight: default;
+}
+#content-list-wrapper table.testResult_header, #content-list-wrapper table.testResult_body, #content-list-wrapper table.addProject, #admin_tool_main table.editUser {
+	border-collapse: collapse;
+}
+
+#content-list-wrapper table.testResult_header thead th{
+	height:20px;
+	border-width: 1px;
+	border-top: 0px;
+	border-style: solid;
+	border-color: #ccc;
+	background-color: #49166D;
+	color: #ffffff;
+	text-align: center;
+	padding: 2px;
+	font-size: 12px;
+}
+
+#content-list-wrapper table.testResult_body tbody td, #content-list-wrapper table.addProject tbody td, #admin_tool_main table.editUser tbody td {
+	font-size: 12px;
+	text-align: left;
+	border: 1px solid #ccc;
+	border-top: 0px;
+	padding: 2px;
+}
+
+#admin_tool_main table.editUser tbody td {
+	background-color: #fff;
+}
+
+#content-list-wrapper table.testResult_body tbody td.testcase_name, #content-list-wrapper table.testResult_header thead th.testcase_name, #content-list-wrapper table.testResult_body tbody th.row_name, #content-list-wrapper table.addProject tbody th.row_name, #admin_tool_main table.editUser tbody th.row_name {
+	padding: 2px;
+	padding-left: 10px;
+}
+
+#content-list-wrapper table.testResult_body tbody th.row_name, #content-list-wrapper table.addProject tbody th.row_name, #admin_tool_main table.editUser tbody th.row_name, #tc_count_result table tbody th.row_name {
+	border: 1px solid #ccc;
+	text-align: left;
+	width: 150px;
+}
+
+#tc_count_result table tbody th.row_name{
+	width: 100px;
+	padding-left: 10px;
+	border-top: 0px;
+}
+
+#content-list-wrapper table.testResult_body tbody td.prevResult, #content-list-wrapper table.testResult_body tbody td.currentResult_selectable, #content-list-wrapper table.testResult_body tbody td.currentResult_selected, #content-list-wrapper table.testResult_header thead th.resultCol {
+	padding: 2px;
+	width: 90px;
+	text-align: center;
+	vertical-align:middle;
+
+}
+
+#content-list-wrapper table.testResult_body tbody td  {
+	background-color: #fff;
+}
+
+#content-list-wrapper table.testResult_body tbody td.prevResult, #content-list-wrapper table.testResult_body tbody td.fixed_data {
+	background-color: #F5F5F5;
+}
+
+#content-list-wrapper table.testResult_header thead th .phaseControl a {
+    color: #FFFFFF;
+	text-decoration: none;
+}
+
+#content-list-wrapper table.testResult_body tbody td.testcase_name, #testResult_overflow, #content-list-wrapper table.testResult_body tbody th.row_name, #content-list-wrapper table.addProject tbody th.row_name, #admin_tool_main table.editUser tbody th.row_name, #tc_count_result table tbody th.row_name{
+	background-color: #F2EFFB;
+	word-wrap: break-word;
+}
+
+#content-list-wrapper table.addProject tbody td .tcgSub_checkbox {
+	padding-right: 10px;
+	float: left;
+	width: 100px;
+}
+
+#content-list-wrapper table.status_table, #admin_tool_main table.status_table {
+	border: 0px;
+}
+
+#content-list-wrapper table.status_table tbody td.update_status, #admin_tool_main table.status_table tbody td.update_status {
+	background-color: #ffffcc;
+	text-align: center;
+	border: 1px solid #cccccc;
+	border-collapse: collapse;
+	display: none;
+	color: red;
+	padding-top: 3px;
+}
+
+#testResult_overflow {
+	overflow: auto; 
+	white-space: nowrap; 
+	width: 100%; 
+	height: 100%;
+}
+
+#expandTestcaseList {
+	background-color: #49166D;
+	cursor: row-resize;
+	color: #FFFFFF;
+	text-decoration: none;
+}
+
+.result_btn  {
+	float: left;
+	padding: 0 10px;
+	font-weight: bold;
+	padding-top: 5px;
+}
+
+.result_1 {
+	color: green;
+}
+
+.result_2 {
+	color: red;
+}
+
+.result_3 {
+	color: #999999;
+}
+
+#content-list-wrapper table.testResult_body tbody td.currentResult_selectable, #content-list-wrapper table.testResult_body tbody td.currentResult_selectable {
+	cursor: pointer;
+}
+
+#content-list-wrapper table.testResult_body tbody td.currentResult_selected {
+	cursor: default;
+	background-color: #ffffcc;
+}
+
+
+.lsb {
+    background: none repeat scroll center bottom transparent;
+    border: medium none;
+    color: #000000;
+    cursor: pointer;
+    font: 10pt arial,sans-serif;
+    margin: 0;
+    outline: 0 none;
+    vertical-align: top;
+}
+
+.lsbb {
+    -moz-border-bottom-colors: none;
+    -moz-border-image: none;
+    -moz-border-left-colors: none;
+    -moz-border-right-colors: none;
+    -moz-border-top-colors: none;
+    background: none repeat scroll 0 0 #EEEEEE;
+    border-color: #CCCCCC #999999 #999999 #CCCCCC;
+    border-style: solid;
+    border-width: 1px;
+    display: block;
+}
+
+.lsb, .lsbb {
+	height: 20px;
+}
+
+.ds {
+    border-bottom: 0 solid #E7E7E7;
+    border-right: 0 solid #E7E7E7;
+    display: inline-block;
+    margin: 3px 0 4px 4px;
+}
+
+#save_result_btn {
+	float: right;
+	padding-right: 20px;
+}
+
+#form-wrapper fieldset{
+	border:1px solid #ccc;
+	background-color:#eee;
+}
+
+#form-wrapper {
+	text-align: left;
+}
+
+#form-wrapper fieldset p textarea,	#form-wrapper fieldset p input,#form-wrapper fieldset p select {
+	border: solid 1px #ccc;
+}
+
+#form-wrapper fieldset p input,#form-wrapper fieldset p textarea,#form-wrapper fieldset p select {
+	display: block;
+	padding: 4px;
+	width: 400px;		
+	margin: 0;
+}
+
+#form-wrapper #tab {
+		padding: 5px 12px 0 7px;
+		margin-left:0px;
+		text-transform: uppercase;
+		font-weight:bold;
+		font-size:12px;
+		line-height:20px;
+	}
+
+#form-wrapper #tab span {
+	padding: 5px 10px 0 10px;
+	background-color:#49166D;
+	width:auto;
+	margin-left:-6px;
+	margin-top:-25px;
+	position:absolute;
+	border:1px solid #ccc;
+	border-bottom:0;
+	color:white;
+}
+
+#form-wrapper fieldset div.button {
+	padding:0 0 0 10px;
+}
+
+#form-wrapper fieldset #login_Btn, #form-wrapper fieldset #change_password_Btn, #form-wrapper fieldset #change_preferences_Btn {
+	float: left;
+	padding-right: 20px;
+}	
+
+#form-wrapper fieldset #login_result_msg, #form-wrapper fieldset #change_password_result_msg, #form-wrapper fieldset #change_preferences_result_msg {
+	float: left;
+	padding-top: 10px;
+	color: red;
+	font-weight: bold;
+}
+
+#content-list-wrapper table tbody tr td div.project_control {
+	float: right;
+}
+
+.pastResult {
+	font-size: small;
+	border-collapse: collapse;
+	text-align: left;
+
+}
+
+.pastResult th {
+	background-color: #49166D;
+	color: #ffffff;
+	padding-left: 5px;
+	text-align: left;
+}
+
+.pastResult td {
+	padding-left: 5px;
+	border: 1px solid #ccc;
+	word-wrap:break-word;
+}
+
+td.reqHeader {
+	text-align: left; 
+	font-weight: bold;
+	background-color: #eee;
+	border: 1px solid #ccc;
+	border-left: 0; 
+	border-top: 0;
+	padding-left: 10px;
+}
+
+#content-list-wrapper table tbody tr td.req_id, #content-list-wrapper table tbody tr td.req {
+	background-color: #F2EFFB;
+	border: 1px solid #ccc;
+	border-left: 0; 
+	border-top: 0;
+}
+
+#content-list-wrapper table tbody tr td.req {
+	background-color: #fff;
+	padding: 0;
+}
+
+.dev_tabs {
+	float: left;
+	padding: 2px 5px;
+	margin: 0 5px;
+	border: 1px solid #ccc;
+	border-bottom: 0px;
+	cursor: pointer;
+}
+
+.tabrow {
+    text-align: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    line-height: 24px;
+	float: left;
+}
+.tabrow li {
+    margin: 0 10px;
+    padding: 0 10px;
+    border: 1px solid #AAA;
+	border-bottom: 0;
+    background: #FFF;
+	color: #666;
+    display: inline-block;
+	cursor: pointer;
+}
+
+.tabrow li.selected {
+    background: #66CC00;
+    color: #FFF;
+}
+
+.group:before,
+.group:after {
+    content: "";
+    display: table;
+}
+.group:after {
+    clear: both;
+}
+.group {
+    zoom: 1;
+}
+
+#content-list-wrapper table.noTop {
+	border-top: 0;
+}
+
+
+
+

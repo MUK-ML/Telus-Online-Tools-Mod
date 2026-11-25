@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Test Mootools QTabs</title>
+<link href="qtabs.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="mootools.js"></script>
+<script type="text/javascript" src="qtabs.js"></script>
+</head>
+<body>
+<h1>QTabs Demo</h1>
+Examples are also available online at:<br />
+<a href="http://www.latenight-coding.com/mootools/classes/qtabs.html">www.latenight-coding.com/mootools/classes/qtabs.html</a>
+<!-- Example 1 -->
+<h2>Example 1: fixed height tabs</h2>
+<div class="qtwrapper qtwrap-basic">
+  <div class="qthead-basic">
+    <ul class="qtabs" id="qtabs-ex1">
+    <li><span>First Tab</span></li>
+    <li><span>Second Tab</span></li>
+    <li><span>Third Tab</span></li>
+    </ul>
+  </div>
+  <div class="qtcurrent current-basic" id="current-ex1">
+    <div class="qtcontent">
+      This is the <b>First Tab</b> content
+    </div>
+    <div class="qtcontent">
+      This is  the <b>Second Tab</b> content
+    </div>
+    <div class="qtcontent">
+      <img src="images/strawberry.jpg" align="left" alt="">This is the <b>Third Tab</b> content<br />
+       <b>flexHeight</b> is not set in class options (default value is <i>false</i>): container height is fixed and image is not fully visible
+    </div>
+  </div>
+  <div style="clear: both;"></div>
+</div>
+<script type="text/javascript">
+<!--
+window.addEvent('domready', function(){ 
+  var t1 = new QTabs('ex1'); 
+})
+//-->
+</script>
+<!-- Example 2 -->
+<h2>Example 2: flexible height tabs</h2>
+<div class="qtwrapper qtwrap-round1">
+  <div class="qthead-round1">
+    <ul class="qtabs"  id="qtabs-ex2">
+    <li><span>First Tab</span></li>
+    <li><span>Second Tab</span></li>
+    <li><span>Third Tab</span></li>
+    </ul>
+  </div>
+  <div class="qtcurrent current-round1" id="current-ex2">
+    <div class="qtcontent">
+      This is the <b>First Tab</b> content
+    </div>
+    <div class="qtcontent">
+      This is  the <b>Second Tab</b> content
+    </div>
+    <div class="qtcontent">
+      <img src="images/apple.jpg" align="left" alt="An apple">This is the <b>Third Tab</b> content<br />
+       <b>flexHeight</b> is <i>true</i> in class options: container height is increased to fit content.
+    </div>
+  </div>
+  <div style="clear: both;"></div>
+</div>
+<script type="text/javascript">
+<!--
+window.addEvent('domready', function(){ 
+  var opt = {
+    flexHeight: true		
+  };
+  var t2 = new QTabs('ex2', opt); 
+})
+//-->
+</script>
+
+<!-- Example 3 -->
+<h2>Example 3: vertical tabs</h2>
+<div class="qtwrapper qtwrap-lft-blue1" id="qtwrap-ex3">
+  <div class="qthead-lft-blue1">
+    <ul class="qtabs" id="qtabs-ex3">
+    <li><span>First Tab</span></li>
+    <li><span>Second Tab</span></li>
+    <li><span>Third Tab</span></li>
+    </ul>
+  </div>
+  <div class="qtcurrent current-lft-blue1" id="current-ex3">
+    <div class="qtcontent">
+      An example where tabs are left aligned and look more like buttons. A scrolling effect is also activated.
+    </div>
+    <div class="qtcontent">
+      This is  the <b>Second Tab</b>  content
+    </div>
+    <div class="qtcontent">
+      This is the <b>Third Tab</b> content<br />
+      <img src="images/strawberry.jpg" alt="">
+    </div>
+  </div>
+  <div style="clear: both;"></div>
+</div>
+<script type="text/javascript">
+<!--
+window.addEvent('domready', function(){ 
+  var opt = {
+    scrolling: 'rl'
+  };
+  var t=new QTabs('ex3', opt); 
+})
+//-->
+</script>
+<!-- Example 4 -->
+<h2>Example 4: vertical tabs with autoplay</h2>
+<p>Exactly as Example 3, but with autoplay activated</p>
+<div class="qtabs-wrapper qtwrap-lft-blue1" id="qtwrap-ex4">
+  <div class="qthead-lft-blue1">
+    <ul class="qtabs" id="qtabs-ex4">
+    <li><span>First Tab</span></li>
+    <li><span>Second Tab</span></li>
+    <li><span>Third Tab</span></li>
+    </ul>
+  </div>
+  <div class="qtcurrent current-lft-blue1" id="current-ex4">
+    <div class="qtcontent">
+      An example where tabs are left aligned and look more like buttons. A scrolling effect and autoplay are also activated.
+    </div>
+    <div class="qtcontent">
+      This is  the <b>Second Tab</b> content
+    </div>
+    <div class="qtcontent">
+      This is the <b>Third Tab</b> content<br />
+      <img src="images/strawberry.jpg" alt="">
+    </div>
+  </div>
+  <div style="clear: both;"></div>
+</div>
+<script type="text/javascript">
+<!--
+window.addEvent('domready', function(){ 
+  var opt = {
+    autoplay: true,
+    delay: 2500,
+    duration: 600,
+    scrolling: 'lr'
+  };
+  var t=new QTabs('ex4', opt); 
+})
+//-->
+</script>
+<br /><br />
+</body>
+</html>

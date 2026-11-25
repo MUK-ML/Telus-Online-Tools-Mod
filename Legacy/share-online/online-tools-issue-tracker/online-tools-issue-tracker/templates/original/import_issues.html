@@ -1,0 +1,62 @@
+<script type="text/javascript" src="templates/original/javascript/import_issues.telus"></script>
+<!-- FANCY UPLOAD -->
+<script type="text/javascript" src="javascript/fancyupload/Swiff.Uploader.telus"></script>
+<script type="text/javascript" src="javascript/fancyupload/Fx.ProgressBar.telus"></script>
+<script type="text/javascript" src="javascript/fancyupload/FancyUpload3.telus"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>	
+</div>
+<div id="toolbar">
+	<div id="my-toolbar">
+		<ul>
+			<li><b>{import_change_project}</b> <select class="toolbar" name="project_id" id="project_id">%import.box.projects%</select></li>
+			<li><a href="#" id="demo-attach"><img src="templates/original/images/upload.png" class="" border="0" />{import_upload_file_issues}</a></li>
+			<li><a href="#" id="get-data-issues" style="display:none"><img src="templates/original/images/preview.png" class="" border="0" />{import_preview_data_issues}</a></li>
+			<li><a href="#" id="save-data-issues" style="display:none"><img src="templates/original/images/import.png" class="" border="0" />{import_send_data_issues}</a></li>
+			<li><a href="#" id="start-data-issues" style="display:none"><img src="templates/original/images/start-over.png" class="" border="0" />{import_start_over}</a></li>
+		</ul>
+	</div>
+</div>
+<ul id="demo-list"></ul>
+<a href="#" id="demo-attach-2" style="display: none;"></a>
+<div id="frontpage">
+	<!-- ERROR MESSAGE -->
+	%system.message%
+	<!-- ERROR MESSAGE -->	
+	<div id="project-results">
+		<div id="tbl-container">
+		<table id="list-table" name="list-table" border="0" width="4660px" class="list-table" cellpadding="0" cellspacing="1">
+			<thead>
+				<tr>
+					<td colspan="18" class="subtitle" align="center">{import_issues_in_file}</td>
+				</tr>
+				<tr>
+					<th width="450px">{import_header_brief}</th>
+					<th width="450px">{import_header_description}</th>
+					<th width="100px">{import_header_category}</th>
+					<th width="150px">{import_header_area}</th>
+					<th width="150px">{import_header_discovered_date}</th>
+					<th width="150px">{import_header_found_phase}</th>
+					<th width="200px">{import_header_found_version}</th>
+					<th width="150px">{import_header_test_case}</th>
+					<th width="150px">{import_header_technology}</th>
+					<th width="100px">{import_header_band}</th>
+					<th width="130px">{import_header_carrier}</th>
+					<th width="100px">{import_header_tech_impact}</th>
+					<th width="130px">{import_header_tech_probability}</th>
+					<th width="450px">{import_header_impact_description}</th>
+					<th width="450px">{import_header_reporter_comments}</th>
+					<th width="450px">{import_header_telus_actions}</th>
+					<th width="450px">{import_header_isv_actions}</th>
+					<th width="450px">{import_header_oem_actions}</th>
+				</tr>
+			</thead>
+			<tbody id="list-table-body">
+			<!-- IMPORTED ROWS (JAVASCRIPT GENERATED)-->
+			
+			<!-- IMPORTED ROWS (JAVASCRIPT GENERATED)-->
+			</tbody>
+		</table>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,174 @@
+/**
+* @ignore
+* Main javascript file for Fields page, uses mootools library
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		IssuesTracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+window.addEvent('domready', function(){
+	// Profiles
+	// For every width textbox add event
+	$$('.profile-textbox-width').each(function(el) {
+		el.addEvent('focus', function() {
+			el.select();
+		});
+	});
+	//For Order Arrows	
+	$$('.arrow-up').each(function(el) {
+		el.addEvent('click', function(e) {	
+			e.stop();
+			var icon = el.getChildren('img');
+			var parent = el.getParent('li');
+			var check = parent.getElement('input[type=checkbox]');
+			var moveToObj = parent.getPrevious();
+			if( moveToObj==null ){
+				alert('This field is already at the top of the list');
+			}else{
+				parent.inject(moveToObj,'before');
+			}
+			sortOrder();
+			setIconsOpacity();
+			resetRowsColors();
+		});
+	});
+	$$('.arrow-down').each(function(el) {
+		el.addEvent('click', function(e){
+			e.stop();
+			var icon = el.getChildren('img');
+			var parent = el.getParent('li');
+			var check = parent.getElement('input[type=checkbox]');
+			var moveToObj = parent.getNext();
+			if( moveToObj==null ){
+				alert('This field is already at the bottom of the list');
+			}else{
+				parent.inject(moveToObj,'after');
+			}
+			sortOrder();
+			setIconsOpacity();
+			resetRowsColors();
+		});
+	});	
+	// Delete icon for profiles
+	$$('.profile-delete').each(function(el) {
+		el.addEvent('click', function(e) {
+			e.stop();
+			var parent = el.getParent('ul');
+			var parentRow = el.getParent('tr');
+			var profileId = el.get('rel');
+			var request = new Request({
+				url: 'index.php',
+				link: 'chain',
+				method: 'post',
+				data: {
+					ajax: 1,
+					module:'fields',
+					action:'delete_profile',
+					id:profileId
+				},
+				onRequest: function() {
+				},
+				onSuccess: function(response) {						
+					var json = new Hash(JSON.decode(response, true) || {});
+					if (json.get('status') == false || json.get('status')==null) {
+						if( json.get('message')==null ){
+							alert('Could not process your request.');
+						}else{
+							alert(json.get('message'));
+						}
+						return false;
+					}
+					parent.dispose();
+					//Clean information in case in case this profile was selected
+					$('profile_id').value = 0;						
+				}
+			}).send();
+		});
+	});	
+	setIconsOpacity();
+	/**
+	* For profiles module
+	*/
+	if($defined($('save_profile'))){
+		// For selecting all the checkboxes		
+		$('ucuc').addEvent('click', function() {
+			if($('ucuc').get('rel') == 'yes'){
+				do_check = false;
+				$('ucuc').set('src','templates/original/images/uncheck.jpg').set('rel','no');
+				$('ucuctext').set('rel','no');
+			}else{
+				do_check = true;
+				$('ucuc').set('src','templates/original/images/check.jpg').set('rel','yes');
+				$('ucuctext').set('rel','yes');
+			}
+			$$('.check-me').each(function(el) { el.checked = do_check; });
+		});
+		// For selecting all the checkboxes		
+		$('ucuctext').addEvent('click', function() {
+			if($('ucuctext').get('rel') == 'yes'){
+				do_check = false;
+				$('ucuc').set('src','templates/original/images/uncheck.jpg').set('rel','no');
+				$('ucuctext').set('rel','no');
+			}else{
+				do_check = true;
+				$('ucuc').set('src','templates/original/images/check.jpg').set('rel','yes');
+				$('ucuctext').set('rel','yes');
+			}
+			$$('.check-me').each(function(el) { el.checked = do_check; });
+		});	
+		//
+		var el = $('save_profile');
+		var pName = $('profile_name');
+		el.addEvent('click', function(e){
+			e.stop();
+			if( pName.value=='' ){
+				alert(pName.get('message'));
+				pName.focus();
+				return false;				
+			}
+			$('myForm').submit();
+		});		
+	}	
+});
+/**
+*
+*/
+function sortOrder(){
+	//build a string of the order
+	var sort_order = '';
+	$$('#sortable-list li').each(function(li) { sort_order = sort_order +  li.get('rel')  + '|'; });
+	$('field_order_string').value = sort_order;		
+	return true;
+}
+/**
+*
+*/
+function setIconsOpacity(){
+	var firstElement = $('sortable-list').getFirst('li');	
+	var lastElement = $('sortable-list').getLast('li');
+	$$('.arrow-img-up').each(function(el) {
+		el.setStyle('opacity',1);
+	});
+	$$('.arrow-img-down').each(function(el) {
+		el.setStyle('opacity',1);
+	});	
+	
+	var found = firstElement.getElement('.arrow-img-up');
+	found.setStyle('opacity',0.2);
+	var found = lastElement.getElement('.arrow-img-down');
+	found.setStyle('opacity',0.2);
+	return true;
+}
+/**
+*
+*/
+function resetRowsColors(){
+	var i = 0;
+	$$('#sortable-list li').each(function(li) {	
+		var color = (i%2)?'bg-blue':'bg-white';
+		li.removeClass(li.getProperty('class')).addClass(color).addClass('sort-arrows');
+		i++;
+	});	
+	return true;
+}

@@ -1,0 +1,572 @@
+/**
+* @ignore
+* Main javascript file for export page, uses mootools library
+*
+* @author Alexander Guevara (Alexander.Guevara@telus.com)
+* @package IssuesTracker
+* @subpackage Javascript
+* @copyright Copyright (C) 2009 TELUS. All rights reserved.
+*/
+var commited = false;
+var isMSIE = /*@cc_on!@*/0;
+
+window.addEvent('domready', function() {
+	// Set all the required fields (colouring)
+	setRequiredFields();	
+	//
+	if( $('inpage').value=='true' ){
+		var selectedTabExport = Cookie.read('selectedTabExport');
+		if (!selectedTabExport) { selectedTabExport = 0; }	
+	}else{
+		selectedTabExport = 0;
+	}
+ 	/**
+	 * 
+	 */
+	var tabs = new SimpleTabs('tabs-blocks', {
+		selector: 'h4',
+		show:selectedTabExport,
+		onSelect: function(toggle, container, index) {
+			toggle.addClass('tab-selected');
+			container.setStyle('display', '');
+		}
+	});
+	// Get every index when selecting a tab and save cookie
+	$$('.tab-index').each(function(el){
+		el.addEvent('click', function(){
+			var cookie = Cookie.write('selectedTabExport', el.get('rel'), {duration: 30});
+		});
+	});
+	//
+	if($defined($('myForm'))){
+		$('myForm').addEvent('submit', function(e) {
+			//Prevents the default submit event from loading a new page.
+			//e.stop();			
+			//Set the options of the form's Request handler.
+			this.set('send',{onComplete:function(response){
+				if(!$defined(response)){
+					alert('Could not process your request, please try again later.');
+					return false;
+				}
+				var json = new Hash(JSON.decode(response, true) || {});				
+				if (json.get('status') == false || json.get('status')==null) {
+					if( json.get('message')==null ){
+						alert('Could not process your request.');
+					}else{
+						alert(json.get('message'));
+					}
+					return false;
+				}else{
+					if( json.get('saving')== true ){
+						alert('The data has been saved.');
+						window.location.href = window.location.href+'&inpage=true';
+						return;
+					}else{
+						location.href = json.get('fileUrl');
+						SqueezeBox.close();
+					}
+				}
+			}});
+			//Send the form.
+			this.send();
+		});
+		// Focus on textboxes
+		$$('.std-textbox').each(function(el) {
+			el.addEvent('focus', function() {
+				el.select();
+			});
+		});
+	}
+	//
+	$('tip_releases_description').addEvent('keydown', function(event){
+		if (event.key == "enter") $('add-device').fireEvent('click');
+	});
+	// Adding extra devices
+	var myTable = $('tip-div-devices');
+	var control = 0;
+	$('add-device').addEvent('click', function(e){
+		const title = $('tip_releases_title').value;
+		const description = $('tip_releases_description').value;
+		const scriptRegex = /(?:<script|<\/script|&lt;script|&lt;\/script|&#60;script|&#60;\/script|&#x3c;script|&#x3c;\/script).*?(?:>|&gt;|&#62;|&#x3e;)/i;
+
+		//Validate
+		if( title =='' ){
+			alert( $('tip_releases_title').get('message') );
+			$('tip_releases_title').focus();
+			return false;
+		}
+		if(scriptRegex.test(title)){
+			alert("Item name contains script tag which is not allowed.");
+			$('tip_releases_title').focus();
+			return false;
+		}
+		
+		if( description =='' && $('tip_releases_header').checked == false ){
+			alert($('tip_releases_description').get('message'));
+			$('tip_releases_description').focus();
+			return false;
+		}
+
+		if(scriptRegex.test(description)){
+			alert("Item description contains script tag which is not allowed.");
+			$('tip_releases_description').focus();
+			return false;
+		}
+
+		//		
+		control++;
+		var device = {
+			dHeader:$('tip_releases_header').checked,
+			dTitle:title,
+			dDesc:description
+		};		
+		//Create a new Row
+		var newTr = new Element('div', {
+			id: 'ntr',
+			'class':((control%2)?'bg-white':'bg-blue')+' height-25 releases-extra'+( (device.dHeader)?' subtitle_header':'' )
+		});		
+		var dImage = (device.dHeader)?new Element('img',{'src':'templates/original/images/tick.png'}):new Element('img',{'src':'templates/original/images/untick.png'});
+		//Create every Cell
+		var newTd = new Element('div', {
+			'id': 'ntd',
+			'align':'center',
+			'class':'content',
+			'rel':device.dHeader,
+			'html':'&nbsp;'
+		});
+		newTd.setStyle('width', '10%');
+		newTd.setStyle('float', 'left');
+		//dImage.inject(newTd);//Push Image
+		newTd.inject(newTr);
+		var newTd = new Element('div', {
+			'id': 'ntd',
+			'html':device.dTitle,
+			'align':'center',
+			'class':'content',
+			'rel':device.dTitle
+		});
+		newTd.setStyle('width', '35%');
+		newTd.setStyle('float', 'left');
+		newTd.setStyle('padding-top', '5px');
+		newTd.inject(newTr);
+		var newTd = new Element('div', {
+			'id': 'ntd',
+			'html':device.dDesc,
+			'align':'center',
+			'class':'content',
+			'rel':device.dDesc
+		});
+		newTd.setStyle('width', '35%');
+		newTd.setStyle('float', 'left');
+		newTd.setStyle('text-align', 'center');
+		newTd.setStyle('padding-top', '5px');
+		newTd.inject(newTr);
+		var newTd = new Element('div', {
+			'id': 'del'+control,
+			'html':'[Remove]',
+			'align':'center',
+			'class':'pointer content',
+			'events': {
+				'click': function(e){
+					this.getParent('div').dispose();
+				}
+			}
+		});
+		newTd.setStyle('width', '19%');
+		newTd.setStyle('float', 'left');
+		newTd.setStyle('padding-top', '5px');
+		newTd.inject(newTr);
+		newTr.inject(myTable);		
+		//Clean
+		$('tip_releases_header').checked=false;
+		$('tip_releases_title').value='';
+		$('tip_releases_description').value='';
+		//focus
+		$('tip_releases_title').focus();
+	});	
+	// Export button
+	if($defined($('export'))){
+		$('export').addEvent('click', function(e) {
+			if ($('mb_brand').value != '' && $('mb_brand').value.indexOf(';') > -1) {
+				if($('brand').value==0) {
+					alert("Please select a brand to export.");
+					$('brand').focus();
+					return false;
+				}
+			}
+
+			if( !setAllVars(true) ) return false;
+
+			//check s/w and h/w versions selection before exporting
+			if ($('mb_brand').value != '' && $('mb_brand').value.indexOf(';') > -1) {
+				if ($('sw_version.'+$('brand').value).value ==0) {
+					alert("Please select a Firmware Version for "+$('brand').options[$('brand').selectedIndex].text);
+					return false;
+				}
+				
+				if ($('hw_version.'+$('brand').value).value ==0) {
+					alert("Please select a Hardware Version for "+$('brand').options[$('brand').selectedIndex].text);
+					return false;
+				}
+			}
+			else {
+				if ($('sw_version').value =='') {
+					alert("Please select a Firmware Version.");
+					return false;
+				}
+				
+				if ($('hw_version').value =='') {
+					alert("Please select a Hardware Version.");
+					return false;
+				}
+			}
+			
+			$('module').value = 'tip';
+			$('doaction').value = 'excel';
+			//format all inputs that will have brand unique data
+			format_mb_info();
+			//
+			SqueezeBox.initialize({
+				size: {x: 500, y: 500},
+				onOpen: function(){
+					$('myForm').fireEvent('submit','',2000);
+				},
+				onClose: function(){
+					return false;
+				}				
+			});
+			SqueezeBox.open('templates/original/process_excel_file.html');
+			
+		});
+	}
+	// Every row for releases
+	$$('.remove').each(function(el) {
+		el.addEvent('click', function() {
+			this.getParent('div').dispose();
+		});
+	});
+	// For SqueezeBox
+	SqueezeBox.assign($$('a[rel=boxed]'), {
+		size: {x: 500, y: 500},
+		ajaxOptions: {
+			method: 'post'
+		},
+		onUpdate: function(){
+			setForm();
+		},
+		onClose: function() {
+			if( commited==true ){					
+				//Refresh the page!
+				window.location.href = window.location.href;
+				commited = false;
+			}
+		}
+	});
+	// Save all data
+	if($defined($('save'))){
+		// Focus on textboxes
+		$$('.std-textarea-unsize').each(function(el) {
+			el.addEvent('focus', function() {
+				el.select();
+			});
+		});
+		/**/
+		$('save').addEvent('click', function(e) {
+			//format all inputs that will have brand unique data
+			format_mb_info();		
+			if( !setAllVars( false ) ){
+				return false;
+			}
+			//
+			$('module').value = 'tip';
+			$('doaction').value = 'save';
+			$('myForm').fireEvent('submit');
+		});
+	}
+	// Autocomplete
+	var tokens = ['Software Version','Firmware Version','Hardware Version','Device','Module','Chipset','Application Version','Platform Version'];
+	new Autocompleter.Local('tip_releases_title', tokens, {
+		'minLength': 2, // We need at least 1 character
+		'selectMode': 'type-ahead', // Instant completion
+		'multiple': false // Tag support, by default comma separated
+	});	
+});
+/**
+*
+*/
+function setForm(){
+	$('myFormModify').addEvent('submit', function(e) {
+		e.stop();
+	});
+	$('submitFormModify').addEvent('click', function(el){		
+		var request = new Request({
+			url: 'index.php?module=projects&action=savetip',
+			link: 'chain',
+			method: 'post',
+			data: {
+				'id':$('myFormModify').id.value,
+				'model':$('myFormModify').model.value,
+				'model_number':$('myFormModify').model_number.value
+			},
+			onSuccess: function(response) {					
+				var json = new Hash(JSON.decode(response, true) || {});
+				if(!$defined(response)){
+					alert('Could not process your request, please try again later.');
+					return false;
+				}
+				var json = new Hash(JSON.decode(response, true) || {});
+				if (json.get('status') == false || json.get('status')==null) {
+					if( json.get('message')==null ){
+						alert('Could not process your request.');
+					}else{
+						alert(json.get('message'));
+					}
+					return false;
+				}
+				commited=true;
+				SqueezeBox.close();
+			}
+		}).send();
+	});
+}
+/**
+* return the value of the radio button that is checked
+* return an empty string if none are checked, or
+* there are no radio  
+*/
+function getCheckedValue(radioObj) {
+	if(!radioObj)
+		return "";
+	var radioLength = radioObj.length;
+	if(radioLength == undefined)
+		if(radioObj.checked)
+			return radioObj.value;
+		else
+			return "";
+	for(var i = 0; i < radioLength; i++) {
+		if(radioObj[i].checked) {
+			return radioObj[i].value;
+		}
+	}
+	return "";
+}
+/**
+*
+*/
+function setAllVars( validateData ){
+	if( validateData ){
+		// check if any fields in preview issues tab is still empty
+		$('no_data').value = 1;
+		var no_data_arr = [];
+		//check Client Impact Description fields
+		$$('.data-client').each(function(item) {
+			item.value = item.value.trim();
+			if(item.value=='' || item.value=='** NO DATA **') {
+				var relValue;
+				$('no_data').value = 0;
+				if(isMSIE) 
+					relValue = item.parentNode.parentNode.rel;
+				else 
+					relValue = item.parentNode.parentNode.get('rel');
+				if (no_data_arr.indexOf(relValue) < 0) {
+					no_data_arr.push(relValue);
+				}
+			}
+		});
+		//check Likelihood of Occuring fields
+		$$('.data-likelihood').each(function(item) {
+			item.value = item.value.trim();
+			if(item.value=='' || item.value=='** NO DATA **') {
+				var relValue;
+				$('no_data').value = 0;
+				if(isMSIE) 
+					relValue = item.parentNode.parentNode.rel;
+				else 
+					relValue = item.parentNode.parentNode.get('rel');
+				if (no_data_arr.indexOf(relValue) < 0) {
+					no_data_arr.push(relValue);
+				}
+			}
+		});
+		//check Work Around fields
+		$$('.data-workaround').each(function(item) {
+			item.value = item.value.trim();
+			if(item.value=='' || item.value=='** NO DATA **') {
+				var relValue;
+				$('no_data').value = 0;
+				if(isMSIE) 
+					relValue = item.parentNode.parentNode.rel;
+				else 
+					relValue = item.parentNode.parentNode.get('rel');
+				if (no_data_arr.indexOf(relValue) < 0) {
+					no_data_arr.push(relValue);
+				}
+			}
+		});
+		// remove red font class on tr if all fields has been filled
+		$$('.tip-data').each(function(tr) {
+			if (no_data_arr.indexOf(tr.get('rel')) > -1 ) {
+				tr.addClass('font-color-red');
+			}
+			else {
+				tr.removeClass('font-color-red');
+			}
+		});
+		// Check for data readiness	
+		if( $('no_data').value==0 ){
+			alert("Preview Issues Tab:\nPlease fill out Client Impact Description, Likelihood of Occuring, and Work Around information for all issues.")
+			return false;
+		}
+		if( $('enabled').value==0 ){
+			alert("TIP Information Tab:\nThe Model Number is missing.\nPlease click on the 'edit' icon and modify the project information.")
+			return false;
+		}
+		// Check basic releases info
+		if( $('hw_sw').value==0 ){
+			alert("Releases Tab:\nEither the Firmware Version or Hardware Version is missing.\nPlease click on the 'Projects' Menu and modify the project information.")
+			return false;
+		}
+	}
+	var extraDevices = [];
+	$('devices').value = '';
+	//
+	$$('.releases-extra').each(function(el) {
+		cells = el.getChildren('div');
+		var device = {
+			dHeader:cells[0].get('rel'),
+			dTitle:cells[1].get('rel'),
+			dDesc:cells[2].get('rel')
+		};
+		//Push to array
+		extraDevices.push(device);
+	});
+	var frm = $('myForm');
+	//Convert table data into JSON
+	if( extraDevices.length>0 ){
+		$('devices').value=JSON.encode(extraDevices);
+	}
+	// Form validation 
+	if( validateData ){
+		if (!validateForm() ){
+			return false;
+		}
+	}
+	/*
+	// Check TIP number format
+	if( validateData ){
+		if ( !/[0-9]{3}\.[0-9]+\.[0-9]$/.test($('tip_number').value) && $('mb_brand').value == ''){
+			alert( $('tip_number').get('format') );
+			$('tip_number').focus();
+			return false;
+		}
+		else if ($('mb_brand').value != '') {
+			var pass = true;
+			$$('input[name^="tip_number."]').each(
+				function (tip) {
+					if ( !/[0-9]{3}\.[0-9]+\.[0-9]$/.test(tip.value) && pass){
+						alert( tip.get('format') );
+						tip.focus();
+						pass = false;
+						return false;
+					}
+				}
+			);
+			if (!pass)
+				return false;
+		}
+	}
+	*/
+	if( validateData ){
+		var featureClicked = false;
+		var ibreak;
+		var featMsg='No Profile Selected';
+		$$('.tip-features').each(function(el) {
+			if (ibreak)return; 
+			featMsg = el.get('message');
+			if (el.checked){featureClicked = true; ibreak=true;}
+		});
+		if( !featureClicked ){
+			alert(featMsg);
+			return false;
+		}
+		//
+		var fields = new Array('tip_system','tip_element','tip_stock');			
+		for(var i = 0; i < fields.length; i++) {
+			var obj = eval('frm.'+fields[i]);
+			if ( getCheckedValue(obj)==='' ){
+				alert( $(obj[0].id).get('message') );
+				return false;
+			}
+		}	
+	}
+	return true;
+}
+/**
+*
+*/
+function format_mb_info() {
+	if ($('mb_brand').value != '' && $('mb_brand').value.indexOf(';') > -1) {
+		/*
+		var tip_numbers = '';
+		$$('input[name^="tip_number."]').each(function(tip) {
+			tip_numbers += tip.value+';';
+		});
+		if (tip_numbers.length>1)
+			tip_numbers = tip_numbers.substring(0,tip_numbers.length-1);
+		$('tip_number').value = tip_numbers;
+		*/
+		var tip_comments = '';
+		$$('textarea[name^="tip_comment."]').each(function(comment) {
+			tip_comments += comment.value+'{::}';
+		});
+		if(tip_comments.length>4)
+			tip_comments = tip_comments.substring(0,tip_comments.length-4);
+		$('tip_comment').value = tip_comments;
+		
+		var release_sw = '';
+		$$('select[name^="sw_version."]').each(function(sw) {
+			release_sw += sw.value+'{::}';
+		});
+		if(release_sw.length>4)
+			release_sw = release_sw.substring(0,release_sw.length-4);
+		$('sw_version').value = release_sw;
+		
+		var release_hw = '';
+		$$('select[name^="hw_version."]').each(function(hw) {
+			release_hw += hw.value+'{::}';
+		});
+		if(release_hw.length>4)
+			release_hw = release_hw.substring(0,release_hw.length-4);
+		$('hw_version').value = release_hw;
+	}
+	
+	// save preview issues info
+	$('allinfo').value = '';		
+	
+	var textAreas = [];
+	$$('.tip-data').each(function(el) {
+		cells = el.getChildren('td');
+		if ($('mb_brand').value == '' || $('mb_brand').value.indexOf(';') < 0) {
+			var myData = {
+				iId:el.get('rel'),
+				iClient:cells[2].getChildren('textarea').get('value'),
+				dLike:cells[3].getChildren('textarea').get('value'),
+				dWork:cells[4].getChildren('textarea').get('value')
+			};
+		}
+		else {
+			var myData = {
+				iId:el.get('rel'),
+				iClient:cells[3].getChildren('textarea').get('value'),
+				dLike:cells[4].getChildren('textarea').get('value'),
+				dWork:cells[5].getChildren('textarea').get('value')
+			};
+		}
+		//Push to array
+		textAreas.push(myData);
+	});
+	//Convert table data into JSON
+	if( textAreas.length>0 ){
+		$('allinfo').value=JSON.encode(textAreas);
+	}	
+}

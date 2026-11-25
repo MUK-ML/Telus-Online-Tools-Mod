@@ -1,0 +1,184 @@
+<script type="text/javascript">
+<!--
+	// Set the dictionary for javascript validation
+	var js_lang_error_numeric = '{system_error_numeric}';
+	var js_lang_error_freemask = '{system_error_freemask}';
+	var js_lang_error_minlenght = '{system_js_error_minlenght}';
+	var js_lang_error_prepend = '{system_js_error_prepend}';
+-->
+</script>
+<script type="text/javascript" src="templates/original/javascript/projects.telus"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+</div>
+<br class="clear" />
+<div id="container">
+	<!-- SYSTEM MESSAGE -->
+	%system.message%
+	<!-- SYSTEM MESSAGE -->
+	<div id="left-side-full">
+		<fieldset class="fieldset" style="">
+			<legend class="" id="">%projects.page.title% %projects.project_title%</legend>
+			<a name="view"></a>
+			<form id="myForm" name="issueForm" action="%system.siteurl%?module=projects" method="post">
+			%projects.input.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			%system.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<br class="clear" />
+			<div id="tabs-blocks">
+				<!-- BASIC INFO TAB -->
+				<h4 title="">{projects_tab_basic_information}</h4>
+				<div id="form-basic-height">
+					<div id="">
+						<div class="">
+							<div class="field-label">
+								<label for="projectname" name="label_projectname" id="label_projectname" required="1" class="spacer">{projects_name}</label>
+							</div>
+							<div class="field-input">
+								<input type="text" name="projectname" id="projectname" class="std-textbox" value="%projects.name%" maxlength="90" required="1" message="{projects_error_name}" minlength="1" />
+							</div>
+						</div>
+						<br class="clear" />
+						<div class="">
+							<div class="field-label">
+								<label for="device" name="label_device" id="label_device" required="1" class="spacer">{projects_device}</label>
+							</div>
+							<div class="field-input">
+								<select name="device" class="std-select" id="device" required="1"  message="{projects_error_device}">%projects.box.devices%</select>
+							</div>
+						</div>
+						<br class="clear" />
+						<div class="" id="brand" style="display: none;">
+							<div class="field-label">
+								<label for="device" name="label_device" id="label_device" required="1" class="spacer">{projects_brand}</label>
+							</div>
+							<div class="field-input" style="padding-top: 8px;">
+								%projects.checkbox.brands%
+							</div>
+							<br class="clear" />
+						</div>						
+						<div class="">
+							<div class="field-label">
+								<label for="prime" name="label_prime" id="label_prime" required="1" class="spacer">{projects_prime}</label>
+							</div>
+							<div class="field-input">
+								<select name="prime" class="std-select" id="prime" required="1"  message="{projects_error_prime}">%projects.box.primes%</select>
+							</div>
+						</div>
+						<br class="clear" />
+						<div class="">
+							<div class="field-label">
+								<label for="oem" name="label_oem" id="label_oem" required="1" class="spacer">{projects_oem}</label>
+							</div>
+							<div class="field-input">
+								<select name="oem" class="std-select" id="oem" required="1"  message="{projects_error_oem}">%projects.box.oems%</select>
+							</div>
+						</div>
+					</div>
+					<br class="clear" />
+					<div class="">
+						<div class="field-label">
+							<label for="model" name="label_model" id="label_model" class="spacer">{projects_model}</label>
+						</div>
+						<div class="field-input">
+							<input type="text" name="model" id="model" class="std-textbox" value="%projects.model%" maxlength="45" message="{projects_error_model}" />
+						</div>
+					</div>
+					<br class="clear" />
+					<div class="">
+						<div class="field-label">
+							<label for="model_number" name="label_model_number" id="label_model_number" class="spacer">{projects_model_number}</label>
+						</div>
+						<div class="field-input">
+							<input type="text" name="model_number" id="model_number" class="std-textbox" value="%projects.model_number%" maxlength="45" message="{projects_error_model_number}" />
+						</div>
+					</div>
+					<br class="clear" />
+					<div class="">
+						<div class="field-label">
+							<label for="prime" name="label_prime" id="label_prime" required="0" class="spacer">{projects_trp_name}</label>
+						</div>
+						<div class="field-input">
+							<select name="trp" class="std-select" id="trp" message="{projects_error_trp}">%projects.box.trp%</select>
+						</div>
+					</div>
+					<br class="clear" />
+				</div>
+				<!-- USERS TAB -->
+				<h4 title="">{projects_tab_users_information}</h4>
+				<div id="form-basic-height">
+					<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+						<thead>
+							<tr>
+								<td width="20%" class="subtitle" align="center"><img src="templates/original/images/uncheck.jpg" id="ucuc" /><span id="ucuctext" class="pointer"> {system_select_unselect_all}</span></td>
+								<td width="80%" class="subtitle" align="center">{projects_user_name}</td>
+							</tr>
+						</thead>						
+						<tbody>
+							%projects.users%
+						</tbody>
+					</table>
+				</div>
+				<!-- SOFTWARE VERSION TAB -->
+				<h4 title="">{projects_tab_versions}</h4>
+				<div id="form-basic-height">
+					<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+						<thead>
+							<tr>
+								<td width="20%" class="subtitle" align="center">{projects_phase}</td>
+								<td width="40%" class="subtitle" align="center">{projects_found_sw_vesion}</td>
+								<td width="40%" class="subtitle" align="center">{projects_found_hw_vesion}</td>
+								<!--<td width="20%" class="subtitle" align="center">{projects_still_sw_vesion}</td>
+								<td width="20%" class="subtitle" align="center">{projects_fixed_sw_vesion}</td>-->
+							</tr>
+						</thead>						
+						<tbody>
+							%projects.phases%
+						</tbody>
+					</table>
+				</div>				
+			</div>
+			<br class="clear" />
+			<div class="">
+				<div id=""><button type="button"" onclick="handleAssetFormValidation()">{system_button_save}</button></div>
+			</div>
+			</form>
+		</fieldset>
+		<div id="loading-indicator"><!-- spanner --></div>
+	</div>
+	<br class="clear" />
+</div>
+<script src="/issues/javascript/modal.js"></script>
+<script src="/issues/javascript/validations/addProjectValidator.js"></script>
+<script>
+	function syncVisibleVersionInputsForSubmit() {
+		const versionRows = document.querySelectorAll('tr.single-brand-version-box, tr.multi-brand-version-box');
+
+		versionRows.forEach((row) => {
+			const isRowHidden = row.style.display === 'none';
+			const inputs = row.querySelectorAll('input[name^="found_software["] , input[name^="found_hardware["]');
+
+			inputs.forEach((input) => {
+				input.disabled = isRowHidden;
+			});
+		});
+	}
+
+	function handleAssetFormValidation() {
+		const {isValid, errors} = window.AddProjectValidator.validate();
+		if(!isValid) {
+			const errorHtml = `
+				<ol>
+					${errors.map((error) => `<li>${error}</li>`).join('')}
+				</ol>
+			`;
+			document.getElementById('modal-body').innerHTML = errorHtml;
+			openModal();
+			return false;
+		}
+
+		syncVisibleVersionInputsForSubmit();
+		document.getElementById('myForm').submit();
+	}
+</script>

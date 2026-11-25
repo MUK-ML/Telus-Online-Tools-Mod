@@ -1,0 +1,156 @@
+/**
+ * FancyUpload Showcase
+ *
+ * @license		MIT License
+ * @author		Harald Kirschner <mail [at] digitarald [dot] de>
+ * @copyright	Authors
+ */
+/* CSS vs. Adblock tabs */
+.current-title,.current-text,.overall-title{
+	font-size: 0.8em;
+}
+.swiff-uploader-box a {
+	display: none !important;
+}
+/* .hover simulates the flash interactions */
+a:hover, a.hover {
+	color: red;
+}
+#attach-status {
+	padding: 10px 15px;
+	width: 450px;
+	border: 1px solid #eee;
+}
+#attach-status .progress {
+	background: url(../images/upload/progress.gif) no-repeat;
+	background-position: +50% 0;
+	margin-right: 0.5em;
+	vertical-align: middle;
+}
+#attach-status .progress-text {
+	font-size: 0.7em;
+	font-weight: bold;
+}
+#attach-list {
+	list-style: none;
+	width: 450px;
+	margin: 0;
+}
+#attach-list li.validation-error {
+	padding-left: 44px;
+	display: block;
+	clear: left;
+	line-height: 40px;
+	color: #8a1f11;
+	cursor: pointer;
+	border-bottom: 1px solid #fbc2c4;
+	background: #fbe3e4 url(../images/upload/failed.png) no-repeat 4px 4px;
+}
+
+#attach-list li.file , .file-db {
+	border-bottom: 1px solid #eee;
+	background: url(../images/upload/file.png) no-repeat 4px 4px;
+	overflow: auto;
+}
+#attach-list li.file.file-uploading {
+	background-image: url(../images/upload/uploading.png);
+	background-color: #D9DDE9;
+}
+#attach-list li.file.file-success {
+	background-image: url(../images/upload/success.png);
+}
+#attach-list li.file.file-failed {
+	background-image: url(../images/upload/failed.png);
+}
+.file-name-db a:visited {
+	text-decoration:none;
+}
+#attach-list li.file .file-name , .file-name-db{
+	font-size: 0.7em;
+	margin-left: 44px;
+	display: block;
+	clear: left;
+	line-height: 40px;
+	height: 40px;
+	font-weight: bold;
+}
+
+span.file-info-db{
+	padding: 0 0 0 43px !important;
+	font-size: 0.7em;
+	margin-top:-10px;
+	position:absolute;
+}
+
+#attach-list li.file .file-size,.file-size-db {
+	font-size: 0.7em;
+	line-height: 18px;
+	float: right;
+	margin-top: 2px;
+	margin-right: 6px;
+}
+#attach-list li.file .file-info {
+	display: block;
+	margin-left: 44px;
+	font-size: 0.7em;
+	line-height: 20px;
+	clear
+}
+#attach-list li.file .file-remove,.file-remove-db {
+	clear: right;
+	float: right;
+	line-height: 18px;
+	margin-right: 6px;
+}
+.attach-title{
+	padding: 10px 10px;
+	border-bottom: 1px solid #eee;
+}
+a.hover {
+	color: red;
+}
+ 
+#demo-list {
+	padding: 0;
+	list-style: none;
+	margin: 0;
+}
+ 
+#demo-list .file-invalid {
+	cursor: pointer;
+	color: #514721;
+	padding-left: 48px;
+	line-height: 24px;
+	background: url(../images/upload/error.png) no-repeat 24px 5px;
+	margin-bottom: 1px;
+}
+#demo-list .file-invalid span {
+	background-color: #fff6bf;
+	padding: 1px;
+}
+ 
+#demo-list .file {
+	line-height: 2em;
+	padding-left: 22px;
+	background: url(../images/upload/attach.png) no-repeat 1px 50%;
+}
+ 
+#demo-list .file span,
+#demo-list .file a {
+	padding: 0 4px;
+}
+ 
+#demo-list .file .file-size {
+	color: #666;
+}
+ 
+#demo-list .file .file-error {
+	color: #8a1f11;
+}
+ 
+#demo-list .file .file-progress {
+	width: 125px;
+	height: 12px;
+	vertical-align: middle;
+	background-image: url(../images/upload/progress.gif);
+}

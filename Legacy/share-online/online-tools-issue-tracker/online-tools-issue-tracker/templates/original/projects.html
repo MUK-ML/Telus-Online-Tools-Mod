@@ -1,0 +1,41 @@
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+	<div id="quick-search">
+			<form name="quicksearch" id="quicksearch" action="%system.siteurl%?module=projects&action=main" method="post">
+				<img src="templates/original/images/search.png" class="" border="0" /><input type="text" name="searchtext" id="searchtext" class="intext" /> <input type="submit" class="gobutton" value="{system_search}" />			
+		</form>
+	</div>
+</div>
+<div id="frontpage">
+	<!-- ERROR MESSAGE -->
+	%system.message%
+	<!-- ERROR MESSAGE -->
+	<div id="toolbar">
+		<div id="my-toolbar">
+			<li class="img-padding-right"><a href="%system.siteurl%?module=projects&action=add"><img src="templates/original/images/add.png" class="" border="0" />{projects_add_new}</a></li>
+			<li class="no-border align-right pagination-links">%system.page.total%{system_total_records} %system.page.first%%system.page.previous%%system.page.links%%system.page.next%%system.page.last%</li>
+		</div>
+	</div>
+	<div id="simple-results">
+		<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+			<thead>
+				<tr>
+					<th>{projects_oem}</th>
+					<th>{projects_name}</th>
+					<th>{projects_model}</th>
+					<th>{projects_model_number}</th>
+					<th>{projects_prime}</th>					
+					<th>{projects_device}</th>
+					<th>{projects_total_issues}</th>
+					<th>{system_edit}</th>
+					<th>{system_delete}</th>
+				</tr>
+			</thead>
+			<tbody>
+			<!-- PROJECT LIST (SEE projects_list.html) -->
+			%project.list%
+			<!-- PROJECT  LIST (SEE projects_list.html) -->
+			</tbody>
+		</table>
+	</div>
+</div>

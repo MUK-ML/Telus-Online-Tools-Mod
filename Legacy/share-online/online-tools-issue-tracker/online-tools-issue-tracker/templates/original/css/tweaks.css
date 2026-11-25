@@ -1,0 +1,23 @@
+/* Form styles */
+html>body dd label input { vertical-align: text-bottom; }	/* Align checkboxes/radio buttons nicely */
+
+html { overflow-y:scroll; }
+
+* html input.button1, * html input.button2 {
+	padding-bottom: 0;
+	margin-bottom: 1px;
+}
+/* Nice method for clearing floated blocks without having to insert any extra markup (like spacer above)
+   From http://www.positioniseverything.net/easyclearing.html */
+.navbar:after, fieldset dl:after {
+	content: "."; 
+	display: block; 
+	height: 0; 
+	clear: both; 
+	visibility: hidden;
+}
+.navbar, fieldset dl {
+	height: 1%;
+}
+/*input{-moz-border-radius:10px; -webkit-border-radius:10px;}*/
+input[type=submit],label,select,.pointer    { cursor:pointer; }

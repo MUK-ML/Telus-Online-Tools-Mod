@@ -1,0 +1,132 @@
+<script type="text/javascript">
+<!--
+	// Set the dictionary for javascript validation
+	var js_lang_error_numeric = '{system_error_numeric}';
+	var js_lang_error_freemask = '{system_error_freemask}';
+	var js_lang_error_minlenght = '{system_js_error_minlenght}';
+	var js_lang_error_prepend = '{system_js_error_prepend}';
+-->
+</script>
+<script type="text/javascript" src="templates/original/javascript/groups.telus"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+</div>
+<br class="clear" />
+<div id="container">
+	<!-- SYSTEM MESSAGE -->
+	%system.message%
+	<!-- SYSTEM MESSAGE -->
+	<div id="left-side-full">
+		<fieldset class="fieldset" style="">
+			<legend class="" id=""><a href="index.php?module=groups&action=main" class="legend">{groups_groups_list_nav}</a> :: %group.page.title% %group.group_title%</legend>
+			<a name="view"></a>
+			<form id="myForm" name="issueForm" action="%system.siteurl%?module=groups" method="post">
+			%group.input.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			%system.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<br class="clear" />
+			<div id="tabs-blocks">
+				<!-- BASIC INFO TAB -->
+				<h4 title="">{group_tab_basic_information}</h4>
+				<div id="form-basic-height">
+					<div id="">
+						<div class="">
+							<div class="field-label">
+								<label for="groupname" name="label_groupname" id="label_groupname" required="1" class="spacer">{group_name}</label>
+							</div>
+							<div class="field-input">
+								<input type="text" name="groupname" id="groupname" class="std-textbox" value="%group.groupname%" maxlength="50" required="1" message="{group_error_name}" minlength="2" />
+							</div>
+						</div>
+						<br class="clear" />
+						<div class="">
+							<div class="field-label">
+								<label for="prime" name="label_prime" id="label_prime" required="1" class="spacer">{group_prime}</label>
+							</div>
+							<div class="field-input">
+								<input type="radio" name="prime" id="prime" class="std-radio" value="1" %group.prime.yes% />{system_yes}
+								<input type="radio" name="prime" id="prime" class="std-radio" value="0" %group.prime.no% />{system_no}
+							</div>
+						</div>
+						<br class="clear" />
+						<div class="">
+							<div class="field-label">
+								<label for="categories" name="label_categories" id="label_categories" required="1" class="spacer">{groups_categories}</label>
+							</div>
+							<div class="field-input">
+								{groups_selecting_categories}
+								<br />
+								<select name="categories[]" class="std-select" id="categories" required="1"  message="{groups_error_categories}" multiple>%group.box.categories%</select>
+							</div>
+						</div>
+					</div>					
+					<br class="clear" />
+				</div>
+				<!-- MODULES TAB -->
+				<h4 title="">{group_tab_module_information}</h4>
+				<div id="form-basic-height">
+					<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+						<thead>
+							<tr>
+								<td width="20%" class="highlight" align="center">{system_select}</td>
+								<td width="80%" class="highlight" align="center">{system_module_name}</td>
+							</tr>
+						</thead>						
+						<tbody>
+							%group.modules%
+						</tbody>
+					</table>
+				</div>
+				<!-- VIEW TAB -->
+				<h4 title="">{group_tab_view_information}</h4>
+				<div id="form-basic-height">
+					<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+						<thead>
+							<tr>
+								<td width="20%" class="highlight" align="center"><img src="templates/original/images/uncheck.jpg" id="ucuc" /><span id="ucuctext" class="pointer"> {system_select_unselect_all}</span></td>
+								<td width="80%" class="highlight" align="center">{system_field}</td>
+							</tr>
+						</thead>						
+						<tbody>						
+							%group.fields.view%
+						</tbody>
+					</table>
+				</div>
+				<!-- FIELDS TAB -->
+				<h4 title="">{group_tab_fields_access}</h4>
+				<div id="form-basic-height">
+					<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+						%group.fields.form%
+					</table>
+				</div>
+			</div>
+			<br class="clear" />
+			<div class="">
+				<div id=""><button type="button"" onclick="handleAssetFormValidation()">{system_button_save}</button></div>
+			</div>
+			</form>
+		</fieldset>
+		<div id="loading-indicator"><!-- spanner --></div>
+	</div>
+	<br class="clear" />
+</div>
+<script src="/issues/javascript/modal.js"></script>
+<script src="/issues/javascript/validations/addGroupValidator.js"></script>
+<script>
+	function handleAssetFormValidation() {
+		const {isValid, errors} = window.AddGroupValidator.validate();
+		if(!isValid) {
+			const errorHtml = `
+				<ol>
+					${errors.map((error) => `<li>${error}</li>`).join('')}
+				</ol>
+			`;
+			document.getElementById('modal-body').innerHTML = errorHtml;
+			openModal();
+			return false;
+		}
+		
+		document.getElementById('myForm').submit();
+	}
+</script>

@@ -1,0 +1,46 @@
+/*
+CSS for Mocha UI
+*/
+#formWrapper legend {    
+position: relative;    
+left: -7px;    
+top: -0.75em;    
+}
+#formWrapper fieldset {    
+position: relative;    
+}
+#formWrapper fieldset ol {    
+padding-top: 0.25em;    
+}
+#formWrapper fieldset fieldset legend {      
+top: 0;      
+}
+#formWrapper fieldset.nob-space{
+	margin-top: 15px;    
+}
+/* Search Panel */  
+#formSearchWrapper ol {  
+	padding: 0 0 0 0;
+}
+/* */
+.pdf { padding:0 0 0 20px; background:transparent url(../images/icons/pdf.png) no-repeat center left; }
+.jpg { padding:0 0 0 20px; background:transparent url(../images/icons/image.png) no-repeat center left; }
+.gif { padding:0 0 0 20px; background:transparent url(../images/icons/image.png) no-repeat center left; }
+.png { padding:0 0 0 20px; background:transparent url(../images/icons/image.png) no-repeat center left; }
+.zip { padding:0 0 0 20px; background:transparent url(../images/icons/zip.png) no-repeat center left; }
+.mp3,.wma { padding:0 0 0 20px; background:transparent url(../images/icons/audio.png) no-repeat center left; }
+.flv { padding:0 0 0 20px; background:transparent url(../images/icons/video.png) no-repeat center left; }
+.txt { padding:0 0 0 20px; background:transparent url(../images/icons/txt.png) no-repeat center left; }
+.doc { padding:0 0 0 20px; background:transparent url(../images/icons/doc.png) no-repeat center left; }
+.docx { padding:0 0 0 20px; background:transparent url(../images/icons/docx.png) no-repeat center left; }
+.xls { padding:0 0 0 20px; background:transparent url(../images/icons/xls.png) no-repeat center left; }
+.xlsx { padding:0 0 0 20px; background:transparent url(../images/icons/xlsx.png) no-repeat center left; }
+.js { padding:0 0 0 20px; background:transparent url(../images/icons/javascript.png) no-repeat center left; }
+.wmv { padding:0 0 0 20px; background:transparent url(../images/icons/video.png) no-repeat center left; }
+
+em.info{
+	padding:5px 0 0 17px;
+}
+/* Project related */
+#imagePanel .project-image, #imagePanel .project-image-selected{cursor:pointer;margin:0 3px;float:left;border:0px solid #000;padding-bottom:3px;}
+#imagePanel .project-image-selected{background:#6DD009;}

@@ -1,0 +1,255 @@
+/* Sticky footer styles
+-------------------------------------------------- */
+html {
+  position: relative;
+  min-height: 100%;
+}
+body {
+  /* Margin bottom by footer height */
+  margin-bottom: 60px;
+}
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  /* Set the fixed height of the footer here */
+  height: 60px;
+  line-height: 60px; /* Vertically center the text there */
+  background-color: #f5f5f5;
+}
+
+/*nav*/
+.navbar {
+	background-color: transparent;
+	border-bottom: 1px solid #D8D8D8;
+	padding: 0 20px;
+}
+
+.dropdown-menu {
+  min-width:inherit;
+}
+
+.pill-purple.nav-link, .nav-item.pill-purple .nav-link {
+	background-color: transparent;
+	border-bottom: 3px solid transparent;
+	color: #2a2c2e;
+}
+
+.pill-purple.nav-link.active, .nav-item.pill-purple.show .nav-link {
+	border-color: #4b286d;
+}
+
+a.pill-purple.dropdown-item {
+	background-color: transparent;
+	border-left: 3px solid transparent;
+	color: #2a2c2e;
+}
+
+a.pill-purple.dropdown-item.active {
+	border-color: #4b286d;
+}
+
+a.pill-purple, .nav-item.pill-purple a.nav-link {
+	color: #2a2c2e;
+}
+
+.navbar .navbar-brand, .navbar a.navbar-brand:hover {
+	color: #4b286d;
+	padding: 16px 0 21px 0;
+}
+
+.nav-link {
+	padding-top: 20px;
+	padding-bottom: 20px;
+	font-size: 16px;
+}
+
+/*breadcrumb*/
+.breadcrumb-wrapper {
+	background-color: #f7f7f8;
+}
+
+.breadcrumb-item {
+	font-size: 16px;
+}
+
+.breadcrumb-item.active{
+	font-weight: bold;
+}
+
+.breadcrumb-item a {
+	color: #2a2c2e;
+}
+
+/*tooltip*/
+.tooltip-inner {
+    max-width: 600px !important;
+	text-align: left;
+	white-space: pre-line;
+}
+
+/*table*/
+table thead th, table thead th a {
+	font-size: 16px;
+	color: #2a2c2e;
+}
+
+.chamber-schedule td {
+	padding: 0;
+	padding-left: 3px;
+	border-top: 1px solid #e9ecef;
+	height: 50px;
+}
+
+.chamber-schedule td.booking-tentative, .chamber-schedule td.booking-confirmed {
+
+	border: 1px solid #e9ecef;
+	border-top-width: 5px;
+
+}
+
+.chamber-schedule td.booking-tentative {
+	border-top-color: #ffc107;
+}
+
+.chamber-schedule td.booking-confirmed {
+	border-top-color: #fd7e14;
+}
+
+.booking-available, .chamber-schedule td.booking-available {
+	background-color: #cff4fc;
+}
+
+.booking-not_available, .chamber-schedule td.booking-not_available {
+	background-color: #dee2e6;
+	background-image: linear-gradient(to top right,  transparent calc(48% - 1px), white, transparent calc(48% + 1px));
+}
+
+.booking-tentative, .chamber-schedule td.booking-tentative {
+	background-color: #fff3cd;
+}
+
+.booking-confirmed, .chamber-schedule td.booking-confirmed {
+	background-color: #feb272;
+}
+
+.booking-cancelled, .booking-cancel_pending, .booking-reject, .chamber-schedule td.booking-cancelled, .chamber-schedule td.booking-cancel_pending, .chamber-schedule td.booking-reject {
+	background-color: #f1aeb5;
+}
+
+#booking_conflict_table th{
+	font-size: 14px;
+}
+
+/*custom*/
+.bd-example {
+    padding: 1.5rem;
+    margin-right: 0;
+    margin-left: 0;
+    border-top-left-radius: .25rem;
+    border-top-right-radius: .25rem;
+	border: 1px solid #dee2e6;
+}
+
+.bd-callout {
+	padding: 1rem;
+	border: 1px solid #e9ecef;
+	border-left-width: 6px;
+	border-radius: 3px;
+}
+
+.bd-callout-warning {
+	border-left-color: #f0ad4e;
+}
+
+.bd-callout-danger {
+    border-left-color: #d9534f;
+}
+
+.bd-callout-info {
+    border-left-color: #5bc0de;
+}
+
+.bd-callout-tentative {
+    border-left-color: #fff3cd;
+}
+
+table.table-striped tbody tr.disabled {
+	color: #888888;
+}
+
+.flex {
+	display: flex;
+}
+
+.mandatory-star {
+	display: inline-block;
+  font-size: 15px;
+  margin-left: 3px;
+	color: #454545;
+}
+
+.breadcrumb-divider {
+	--bs-breadcrumb-divider: '>';
+}
+
+.schedule-calendar,
+.schedule-panel {
+	width: 900px;
+}
+
+.schedule-column-narrow {
+	width: 110px;
+}
+
+.schedule-panel {
+	height: 700px;
+	overflow-y: scroll;
+}
+
+.schedule-button {
+	line-height: 20px;
+}
+
+.edit-booking-error {
+	margin: 0 2rem 1rem 2rem;
+	display: none;
+}
+
+.text-justify {
+	text-align: justify;
+}
+
+.comment-width-90 {
+	width: 90px;
+}
+
+.pre-line {
+	white-space: pre-line;
+}
+
+.vertical-middle {
+	vertical-align: middle;
+}
+
+.booking-restriction {
+	color: red;
+}
+
+.width-10 { width: 10px; }
+.width-15-percent { width: 15%; }
+.width-80 { width: 80px; }
+.width-90 { width: 90px; }
+.width-100 { width: 100px; }
+.width-110 { width: 110px; }
+.width-140 { width: 140px; }
+.width-150 { width: 150px; }
+.width-200 { width: 200px; }
+.width-300 { width: 300px; }
+.booking-hidden-select { display: none; }
+.schedule-generated-table {
+	border-collapse: separate;
+	border-spacing: 0;
+	display: none;
+}
+.schedule-generated-table .ran-label { font-size: 14px; }

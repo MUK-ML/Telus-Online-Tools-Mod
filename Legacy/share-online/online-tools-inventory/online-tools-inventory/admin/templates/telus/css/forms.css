@@ -1,0 +1,138 @@
+	/* Form wrapper */	
+	form {
+		padding: 0 20px 20px 20px;
+	}
+	form legend {
+		color: #333;
+		padding: 5px 12px 22px 7px;
+		margin-left:-1px;
+		text-transform: uppercase;
+		background-color:#eee;
+		border-top:1px solid #ccc;
+		border-left:1px solid #ccc;
+		font-weight:bold;		
+	}
+	form fieldset{
+		border:1px solid #ccc;
+		background-color:#eee;
+	}
+	form fieldset h2{
+		border-bottom:1px solid #ccc;
+		padding:0 15px;
+	}
+	form fieldset h2.noborder{
+		border-bottom:0px solid #ccc;
+		padding:0 15px;
+	}
+	form, form fieldset input, form fieldset textarea, form label,form fieldset p select {
+		font-family: Helvetica, Arial;
+		font-size: 12pt;
+	}
+	form fieldset input.medium, form fieldset textarea.medium, form label.medium,form fieldset select.medium {
+		width:300px !important;
+	}
+	form fieldset input.small, form fieldset textarea.small, form label.small,form fieldset select.small {
+		width:180px !important;
+	}
+	form fieldset input.small{width:170px !important;}
+	form fieldset input.left, form fieldset textarea.left, form label.left,form fieldset select.left {
+		float:left;margin:0 10px 0 0;
+	}
+	form fieldset input.auto{
+		width:auto !important;
+	}
+	form p { position: relative; margin: 10px 0;}
+	form p label { position: absolute; top: 0; left: 15px;}
+	
+	form fieldset { position:relative !important;}
+	form fieldset.regular p { position: relative; margin: 10px 0;}
+	form fieldset.regular p span.info {top:32px;}
+	form fieldset.regular p span.icon {position:absolute;top:32px;left:435px;}
+	form fieldset.regular p span.icon-medium {position:absolute;top:32px;left:335px;}
+	form fieldset.regular p label {position: relative !important;margin-left:-12px !important;}
+	form fieldset.regular p label em{
+		display:inline;color:red;
+	}
+	
+	form p br {display: none;}
+	form fieldset p input,form fieldset p textarea,form fieldset p select {
+		display: block;
+		padding: 4px;
+		width: 400px;		
+		margin: 0;
+	}
+	form fieldset p select {
+		width: 410px !important;	 	
+	}
+	form fieldset p label {
+		width: 380px;
+		display: block;
+		margin: 5px 5px 5px 6px;
+		padding: 0;
+	}
+	form fieldset p textarea {
+		padding: 2px;
+		width: 404px;
+	}
+	form fieldset p textarea,
+	form fieldset p input,form fieldset p select {
+		border: solid 1px #ccc;
+	}
+	form fieldset p label {
+		color: #777;
+	}
+	form fieldset p span.info {
+		position: absolute;top:8px;left:430px;font-size:0.8em;
+	}
+	form fieldset p span.info em{
+		display:inline;color:red;margin-top:18px;position:absolute;
+	}
+	form fieldset div.button {
+		padding:0 0 0 12px;
+	}
+	/* Button */
+	.ds{border-bottom:solid 0px #e7e7e7;border-right:solid 0px #e7e7e7;display:inline-block;margin:3px 0 4px;margin-left:4px}
+	.sblc{padding-top:5px}
+	.sblc a{display:block;margin:2px 0;margin-left:13px;font-size:11px;}
+	.lsbb{background:#eee;border:solid 1px;border-color:#ccc #999 #999 #ccc;height:30px;display:block}
+	.lsb{background:transparent bottom;font:15px arial,sans-serif;border:none;color:#000;cursor:pointer;height:30px;margin:0;outline:0;vertical-align:top;padding:5px;}
+	a.lsb {color:black;padding:7px;line-height:32px;text-decoration:none;}
+	a.lsb.disabled{color:#ccc !important;}
+	input.text{width:20%;background: none repeat scroll 0% 0% rgb(255, 255, 255); border-width: 1px; border-style: solid; border-color: rgb(204, 204, 204) rgb(153, 153, 153) rgb(153, 153, 153) rgb(204, 204, 204); color: rgb(0, 0, 0); font: 16px arial,sans-serif bold; height: 25px; margin: 0pt; padding: 0px 8px 0pt 6px; vertical-align: top;}	
+	.default { }
+	.default-active { color:#a1a1a1 !important;font-weight:none !important; }			
+	/*Search*/
+	div #search-section{float:right;margin-top:-10px;}
+	input.search{background: none repeat scroll 0% 0% rgb(255, 255, 255); border-width: 1px; border-style: solid; border-color: rgb(204, 204, 204) rgb(153, 153, 153) rgb(153, 153, 153) rgb(204, 204, 204); color: rgb(0, 0, 0); font: 16px arial,sans-serif bold; height: 30px; margin: 0pt; padding: 0px 8px 0pt 6px; vertical-align: top;margin-top:-1px;}
+	/* Options Section */
+	#form-wrapper #options{margin:0 0 5px 15px;}
+	#form-wrapper #options div{padding:10px 0 0 5px;}
+	#form-wrapper #options div.item{width:auto;display:inline;float:left;padding:0 10px;border-right:1px solid #ccc;}
+	#form-wrapper #options div.item.first{padding-left:0 !important;padding:0 10px  0 5px!important;}
+	#form-wrapper #options div.item.last{border:0 !important;}
+	#form-wrapper #options div.item.unique{border:0 !important;padding:0 !important}
+	#form-wrapper #options div.item label{position:relative;}
+	#form-wrapper #options input{margin:10px 5px;}
+	#form-wrapper #options span{color:#098ED1;}
+	#form-wrapper #options label{color:#098ED1;position:absolute;width:auto;margin:8px 0px;}
+	#form-wrapper #options div.recover{margin:-15px 0 0 18px;}
+	#form-wrapper #information {width:450px;background-color:#fff;}
+	#form-wrapper #tab {
+		padding: 5px 12px 0 7px;
+		margin-left:0px;
+		text-transform: uppercase;
+		font-weight:bold;
+		font-size:12px;
+		line-height:20px;
+	}
+	#form-wrapper #tab span {
+		padding: 5px 10px 0 10px;
+		background-color:#49166D;
+		width:auto;
+		margin-left:-7px;
+		margin-top:-25px;
+		position:absolute;
+		border:1px solid #ccc;
+		border-bottom:0;
+		color:white;
+	}

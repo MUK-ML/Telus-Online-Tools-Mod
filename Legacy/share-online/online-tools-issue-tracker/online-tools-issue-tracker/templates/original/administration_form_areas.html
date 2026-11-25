@@ -1,0 +1,92 @@
+	<div id="left-side-full">
+		<fieldset class="fieldset" style="">
+			<legend class="" id="">%tables.page.title%</legend>
+			<a name="view"></a>
+			<form id="myForm" name="myForm" action="%system.siteurl%?module=administration" method="post">
+			%tables.input.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<div class="">
+				<div class="field-label">
+					<label for="area_name" name="label_area_name" id="label_area_name" required="1" class="spacer">{administration_area_name}</label>
+					<br />
+					<input type="text" name="area_name" id="area_name" class="std-textbox" value="%table.area.name%" maxlength="100" required="1" message="{administration_error_area_name}" minlength="1" />
+				</div>
+				<div class="field-label">
+					<label for="area_desc" name="label_area_desc" id="label_area_desc" required="1" class="spacer">{administration_area_desc}</label>
+					<br />
+					<input type="text" name="area_desc" id="area_desc" class="std-textbox" value="%table.area.desc%" maxlength="100" required="1" message="{administration_error_area_desc}" minlength="1" />
+				</div>
+				<div class="field-label">
+					<label for="category_id" name="label_category_id" id="label_category_id" required="1" class="spacer">{administration_area_category}</label>
+					<br />
+					<select name="category_id" class="std-select" id="category_id" required="1"  message="{administration_error_area_category}">%table.area.category%</select>
+				</div>
+				<div class="field-label">
+					<label for="active" name="label_active" id="label_active" required="0" class="spacer">{administration_area_active}</label>
+					<br />
+					<select name="disabled" class="std-select" id="active" required="0"  message="">%table.area.disabled%</select>
+				</div>
+			</div>	
+			<br class="clear" />
+			<br class="clear" />
+			<div class="">
+				<div id="">
+					<input name="submit" type="button" value="{system_button_save}" class="buttons" onclick="handleFormValidation();"/>
+					<input type="button" id="submit" style="display: none;"/>
+				</div>
+			</div>
+			</form>
+		</fieldset>
+		<div id="loading-indicator"><!-- spanner --></div>
+	</div>
+	<script>
+		function handleFormValidation() {
+			const areaName = document.getElementById('area_name').value;
+			const areaDesc = document.getElementById('area_desc').value;
+			const category = document.getElementById('category_id').value;
+			const active = document.getElementById('active').value;
+			
+			const scriptRegex = /(?:<script|<\/script|&lt;script|&lt;\/script|&#60;script|&#60;\/script|&#x3c;script|&#x3c;\/script).*?(?:>|&gt;|&#62;|&#x3e;)/i;
+			const categoryRegex = /^(1|2|3|4)$/;
+			const activeRegex = /^(0|1)$/;
+			
+			const errors = [];
+
+			// Area Name
+			if(!areaName) {
+				errors.push("Functional Area Name is required.");
+			} else if(scriptRegex.test(areaName)) {
+				errors.push("No script tags allowed.");
+			}
+			
+			// Area Description
+			if(!areaDesc) {
+				errors.push("Functional Area Description is required.");
+			} else if(scriptRegex.test(areaDesc)) {
+				errors.push("No script tags allowed.");
+			}
+
+			// Category
+			if(!category) {
+				errors.push("Category is required.");
+			} else if(!categoryRegex.test(category)) {
+				errors.push("Invalid category selection. Please select and option from the dropdown menu.");
+			}
+			
+			// Active
+			if(!category) {
+				errors.push("Active is required.");
+			} else if(!active.test(active)) {
+				errors.push("Invalid active selection. Please select and option from the dropdown menu.");
+			}
+			
+			if(errors.length > 0) {
+				let errorMessage = errors.map((error, index) => `${index + 1}. ${error}`).join('\n');
+				alert(errorMessage);
+				return false;
+			}
+
+			document.getElementById("submit").click();
+		}
+	</script>

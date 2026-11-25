@@ -1,0 +1,17 @@
+
+name: Static Analysis
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  prepare:
+    permissions:
+      contents: 'read'
+      id-token: 'write'       
+    uses: telus/ep-cicd-generator/.github/workflows/reusable-pass-sq-scan.yaml@main
+    secrets:
+      gh_idp_project_id: ${{ secrets.GH_IDP_PROJECT_ID }}
+      cdo_eptools_helper_project_id: ${{ secrets.CDO_EPTOOLS_HELPER_PROJECT_ID }}

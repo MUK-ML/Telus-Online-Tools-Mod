@@ -1,0 +1,24 @@
+Hello %prime%,
+<br />
+<br />
+The Issue number <b>%number%</b>, for project <b>%project%</b>, has been modified by <b>%username%</b>.
+<br />
+<br />
+The following fields wer changed:
+<br />
+%history%
+<hr />
+<br />
+Click on the following link to see the issue (you must be logged in into the application): %siteurl%
+<br />
+<br />
+This is an auto generated email, do not try to reply to this address.
+<br />
+Regards,
+<br />
+<b>TCSG Team.</b>
+<br />
+<br />
+<font style="font-size:8pt;color:gray;">This email may be private or confidential.  Any use of this email by an unintended recipient is prohibited. 
+<br />
+If you receive this email in error, please delete the contents and any attachments.</font>

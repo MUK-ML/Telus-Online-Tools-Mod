@@ -1,0 +1,740 @@
+/**
+* @ignore
+* Issues javascript  file
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		IssuesTracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+var isChanged = false;
+var request = null;
+window.addEvent('domready', function() {
+	// Set all the required fields (colouring)
+	setRequiredFields();
+	//
+	var selectedTabIssues = Cookie.read('selectedTabIssues');
+	if (!selectedTabIssues || $('tab_reset').value==1) { selectedTabIssues = 0; }	
+
+ 	/**
+	 * Create tabs for the issues page (SimpleTabs javascript must be included see wrapper.html)
+	 */
+	var tabs = new SimpleTabs('tabs-blocks', {
+		selector: 'h4',
+		show:selectedTabIssues
+	});	
+	// Get every index when selecting a tab and save cookie
+	$$('.tab-index').each(function(el) {
+		el.addEvent('click', function() {
+			var cookie = Cookie.write('selectedTabIssues', el.get('rel'), {duration: 30}); 
+		});
+	});	
+	//change brands selection.  select/deselect N/A accordingly
+	$$('input[name="brand[]"]').addEvent('change',function() {
+		$box_value = this.value;
+		$box_checked = this.checked;
+		$$("input[name='brand[]']").each(function (ele) {
+			if ($box_checked && $box_value > -1 && ele.value==-1) {
+				ele.checked = false;
+			}
+			else if ($box_checked && $box_value == -1 && ele.value > -1) {
+				ele.checked = false;
+			}
+		});
+		//update SW/HW info
+		isChanged = true;
+		setVersionFound($('found_phase_id').options[$('found_phase_id').selectedIndex].value);
+		if ($defined($('still_phase_id'))) {
+			setVersionStill($('still_phase_id').options[$('still_phase_id').selectedIndex].value);
+		}
+		if ($defined($('fixed_phase_id'))) {
+			setVersionFixed($('fixed_phase_id').options[$('fixed_phase_id').selectedIndex].value)
+		}		
+	});
+	
+	// When we change the combo (sme group now called categories)
+	if($defined($('category_id'))){	
+		// If is selected, auto populate on load
+		smeSelectedId = ($('category_id').options[$('category_id').selectedIndex].value);
+		if( smeSelectedId>0 ){
+			popFunctionalArea(smeSelectedId);
+		}	
+		$('category_id').addEvent('change', function() {			
+			var selIdx=this.options[this.selectedIndex].value;
+			popFunctionalArea(selIdx);
+			return false;
+		});
+	}	
+	// Change Found in phase combo?
+	if($defined($('found_phase_id'))){
+		// If is selected, auto populate on load
+		svFoundSelectedId = ($('found_phase_id').options[$('found_phase_id').selectedIndex].value);
+		if( svFoundSelectedId>0 ){
+			setVersionFound(svFoundSelectedId);
+		}	
+		$('found_phase_id').addEvent('change', function() {			
+			isChanged = true;
+			setVersionFound(this.options[this.selectedIndex].value);
+			return false;
+		});		
+	}	
+	// Change Still in phase combo?
+	if($defined($('still_phase_id'))){	
+		// If is selected, auto populate on load
+		svStillSelectedId = ($('still_phase_id').options[$('still_phase_id').selectedIndex].value);		
+		if( svStillSelectedId>0 ){
+			setVersionStill(svStillSelectedId);
+		}	
+		$('still_phase_id').addEvent('change', function() {
+			isChanged = true;
+			setVersionStill(this.options[this.selectedIndex].value);
+			return false;
+		});
+	}	
+	// Change Fixed in phase combo?
+	if($defined($('fixed_phase_id'))){	
+		// If is selected, auto populate on load
+		svStillSelectedId = ($('fixed_phase_id').options[$('fixed_phase_id').selectedIndex].value);		
+		if( svStillSelectedId>0 ){
+			setVersionFixed(svStillSelectedId);
+		}	
+		$('fixed_phase_id').addEvent('change', function() {
+			isChanged = true;
+			setVersionFixed(this.options[this.selectedIndex].value);
+			return false;
+		});
+	}	
+	
+	// When we change the combo (project)
+	if($defined($('project_id'))){	
+		$('project_id').addEvent('change', function() {
+			svFoundSelectedId = ($('found_phase_id').options[$('found_phase_id').selectedIndex].value);
+			if( svFoundSelectedId>0 ){
+				setVersionFound(svFoundSelectedId);
+			}
+		});
+	}	
+	// Change Technical impact combo?
+	if($defined($('technical_impact'))){	
+		// If is selected, auto populate on load
+		tiSelectedId = ($('technical_impact').options[$('technical_impact').selectedIndex].value);
+		
+		$('technical_impact').addEvent('change', function() {			
+			setTechnicalPriority();
+			setTelusPriority();
+			return false;
+		});	
+	}	
+	// Change Technical probability combo?
+	if($defined($('technical_probability'))){	
+		// If is selected, auto populate on load
+		tiSelectedId = ($('technical_probability').options[$('technical_probability').selectedIndex].value);
+		
+		$('technical_probability').addEvent('change', function() {			
+			setTechnicalPriority();
+			return false;
+		});
+	}
+	// Change Technical probability combo?
+	if($defined($('telus_bussiness_impact'))){	
+		// If is selected, auto populate on load
+		tiSelectedId = ($('telus_bussiness_impact').options[$('telus_bussiness_impact').selectedIndex].value);
+		
+		$('telus_bussiness_impact').addEvent('change', function() {			
+			setTelusPriority();
+			return false;
+		});
+	}
+	// disable out-of-scope brands checkboxes when Project change
+	if($defined($('project_id'))) {
+		$('project_id').addEvent('change', function() {
+			updateBrands();
+		});
+		// set once on intial selected project_id
+		if(!$defined($('issueID')) || $('issueID').value=='') {
+			updateBrands();
+		}
+	}
+	else {
+		if ($$("input[name='brand[]']").length < 2) {
+			$$("input[name='brand[]']").each(function(key) {
+				key.disabled=true;
+			});
+		}
+	}
+	/* Assign Timestamps includes to textarea objects */
+	var setTimeStamp = ($('issueID').get('value'))?true:false;	
+	//var TS1 = new Timestamp('telus_impact_description',js_issues_timestamp_message,{dateFormat:'%Y/%m/%d',edition:setTimeStamp});		
+	var TS2 = new Timestamp('reporter_comments',js_issues_timestamp_message,{dateFormat:'%Y/%m/%d',edition:setTimeStamp});	
+	var TS3 = new Timestamp('telus_actions',js_issues_timestamp_message,{dateFormat:'%Y/%m/%d',edition:setTimeStamp});	
+	var TS4 = new Timestamp('isv_actions',js_issues_timestamp_message,{dateFormat:'%Y/%m/%d',edition:setTimeStamp});	
+	var TS5 = new Timestamp('oem_actions',js_issues_timestamp_message,{dateFormat:'%Y/%m/%d',edition:setTimeStamp});	
+	//var TS6 = new Timestamp('client_impact_description',js_issues_timestamp_message,{dateFormat:'%Y/%m/%d',edition:setTimeStamp});	
+	
+	// Add function to ADD TIMESTAMP button
+	$$('.timestamp').each(function(el) {
+		el.addEvent('click', function() {
+			var TB = $(el.get('ref'));
+			var breakLine = (TB.value=='')?'':'\n';
+			TB.value += breakLine+js_issues_timestamp_message;
+			if (TB.createTextRange){
+				var FieldRange = TB.createTextRange();
+				FieldRange.moveStart('character', TB.value.length);
+				FieldRange.collapse();
+				FieldRange.select();
+			}			
+		});
+	});	
+	// Focus on textboxes
+	$$('.std-textbox').each(function(el) {
+		el.addEvent('focus', function() {
+			el.select();
+		});
+	});
+	// Autocomplete
+	if($defined($('reported_by')) ){
+		new Autocompleter.Local('reported_by', tokens, {
+			'minLength': 1, // We need at least 1 character
+			'selectMode': 'type-ahead', // Instant completion
+			'multiple': false // Tag support, by default comma separated
+		});
+	}
+	// Status changes
+	if($defined($('status_id')) ){
+		var el = $('status_id');
+		SetValidationFields(el);		
+		el.addEvent('change', function() {
+			SetValidationFields(el);
+		});
+	}
+	// For SqueezeBox
+	SqueezeBox.assign($$('input[rel=boxed]'), {
+		size: {x: 500, y: 500},
+		onUpdate: function(){
+		},
+		onClose: function(){
+			request.cancel();
+			return false;
+		}
+	});
+	// AJAX request for PDF button	
+	$$('.icon-pdf').each(function(el) {
+		el.addEvent('click', function(){	
+			request = new Request({
+				url: el.get('pdfurl'),
+				link:'chain',
+				method:'post',
+				data: {
+					ajax:1
+				},
+				onRequest: function(){
+					// Open progress window
+				},
+				onSuccess: function(response) {						
+					var json = new Hash(JSON.decode(response, true) || {});
+					if (json.get('status') == false || json.get('status')==null) {
+						if( json.get('message')==null ){
+							alert('Could not process your request.');						
+						}else{
+							alert(json.get('message'));
+						}
+						SqueezeBox.close();
+						return false;
+					}else{
+						location.href = 'index.php?module=attachments&action=downloadpdf&file='+json.get('fileName');					
+						SqueezeBox.close();
+					}
+				}
+			}).send();
+		});
+	});
+	setTelusPriority();
+});
+/**
+* Set the validation fields enabled/disabled, depending on the chosen state
+*/
+function SetValidationFields(el){	
+	// Enable all
+	if( $defined($('future_fix')) ) $('future_fix').disabled = false;
+	if( $defined($('fixed_sw_version')) ) $('fixed_sw_version').disabled = false;
+	if( $defined($('fixed_phase_id')) ){
+		$('fixed_phase_id').set('required',1);
+		$('fixed_phase_id').disabled = false;
+	}
+	if( $defined($('waived_by')) ){
+		$('waived_by').set('required',1);
+		$('waived_by').disabled = false;
+	}
+	if( $defined($('waived_phase_id')) ){
+		$('waived_phase_id').set('required',1);
+		$('waived_phase_id').disabled = false;
+	}
+	if( $defined($('date_closed')) ) $('date_closed').disabled = false;
+	// Delete
+	if( $defined($('delete_comments')) ){
+		$('delete_comments').set('required',1);
+		$('delete_comments').disabled = false;
+	}
+	//
+	if( el.value != '2' ){		
+		if( $defined($('fixed_sw_version')) ) $('fixed_sw_version').disabled = true;
+		if( $defined($('fixed_phase_id')) ){
+			$('fixed_phase_id').set('required',0);
+			$('fixed_phase_id').disabled = true;
+		}
+	}
+	if( el.value != '3' ){
+		if( $defined($('future_fix')) ) $('future_fix').disabled = true;
+		if( $defined($('waived_by')) ){
+			$('waived_by').set('required',0);
+			$('waived_by').disabled = true;
+		}
+		if( $defined($('waived_phase_id')) ){
+			$('waived_phase_id').set('required',0);
+			$('waived_phase_id').disabled = true;
+		}
+	}	
+	if( el.value != '4' ){
+		if( $defined($('delete_comments')) ){
+			$('delete_comments').set('required',0);
+			$('delete_comments').disabled = true;
+		}
+	}			
+	if( el.value != '2' && el.value != '3' ){
+		if( $defined($('date_closed')) ) $('date_closed').disabled = true;
+	}
+	return true;
+}
+/**
+*
+*/
+function setTechnicalPriority(){
+ 
+ if(!$defined($('technical_probability'))){	
+	return true;
+ }
+ ti = ($('technical_impact').options[$('technical_impact').selectedIndex].value);
+ tp = ($('technical_probability').options[$('technical_probability').selectedIndex].value);
+ 
+ var myTI = eval('technicalImpact_' + ti + '_' + tp );
+ if($defined($('technical_total_impact')))
+	$('technical_total_impact').set('html',myTI);
+ if($defined($('read_technical_total_impact')))
+	$('read_technical_total_impact').set('html',myTI);
+return true; 
+}
+/**
+*
+*/
+function setTelusPriority(){
+	if ($defined($('telus_bussiness_impact'))){
+		teli = ($('telus_bussiness_impact').options[$('telus_bussiness_impact').selectedIndex].value);
+	}
+	else {
+		teli = 0;
+	}
+ //teci = $('technical_total_impact').get('html').trim();
+ teci = ($('technical_impact').options[$('technical_impact').selectedIndex].value);
+  
+	if (teci != 0 && teli != 0) {
+		var myTelImpact = eval('telusImpact_' + teci + '_' + teli );
+		if($defined($('priority')))
+			$('priority').set('html',myTelImpact);
+		if($defined($('read_priority')))
+			$('read_priority').set('html',myTelImpact); 
+			
+		/* Set the Impact Description to required if priority is 1 or 2 */
+		if( myTelImpact == 1 || myTelImpact == 2 ){
+			if( $defined($('telus_impact_description')) ){
+				$('telus_impact_description').set('required',1);
+				//$('client_impact_description').set('required',1);
+			}
+		}else{
+			$('telus_impact_description').set('required',0);
+			//$('client_impact_description').set('required',0);
+		}		
+	}
+		
+return true; 
+}
+/**
+* Submits the issues form
+*
+* @param int Detemrines if is for continuing or exiting
+*/
+function submitForm( saveAction ){
+		
+		obj = window.document.issueForm;
+		// if we have a message just destroy it
+		if ( log = $('error-message') )
+			log.destroy();
+		
+		// Form validation 
+		if (!handleAssetFormValidation() ){
+			return false;
+		}
+		
+		// Form validation 
+		if (!validateForm() ){
+			return false;
+		}
+		
+		//validate brands selection
+		if ($$('input[name="brand[]"]').length > 0) {
+			if ($$('input[name="brand[]"]:checked').length < 1) {
+				alert('Please select one or more brands.  (Select "N/A" if not applicable)');
+				return false;
+			}
+		}
+
+		obj.saveAction.value = saveAction;
+		
+		// Submit the form
+		obj.submit();
+		return true;
+}
+/**
+* Populates the Functional area combo
+*/
+function popFunctionalArea(selIdx){
+
+	theSelection = 0;
+	// Do we have already a functional area selected?
+	fId = $('issueForm').functionalSelectedId.value;
+
+	var el = $('functional_area_id');
+	for(var i = $('functional_area_id').options.length-1; i>=1; i--) {
+		el.options[i] = null;
+	}
+	// This array is created on exec time within the php
+	var myCategory = eval('myCategory_' + selIdx );
+
+	myCategory.each(function(item, index){	
+		
+		myVal = item.split('::')[0];
+		myText = item.split('::')[1];
+				
+		var option = new Element('option');
+		option.set('text', myText);
+		option.set('value',myVal); 
+		el.adopt(option);
+		// Select default		
+		if( fId == myVal ){
+			theSelection = el.options.length-1;
+		}
+	});
+	setTimeout("SetDefault('functional_area_id',theSelection)",100);
+}
+/**
+* Populates the Vendor combo
+*/
+function popVendor(selIdx){
+	return false;
+	theSelection = 0;
+	// Do we have already a oem selected?
+	pId = $('issueForm').oemSelectedId.value;
+
+	var el = $('oem_id');
+	for(var i = $('oem_id').options.length-1; i>=1; i--) {
+		el.options[i] = null;
+	}
+	// This array is created on exec time within the php
+	var myProject = eval('myProject_' + selIdx );
+	myProject.each(function(item, index){	
+		
+		myVal = item.split('::')[0];
+		myText = item.split('::')[1];
+				
+		var option = new Element('option');
+		option.set('text', myText);
+		option.set('value',myVal); 
+		el.adopt(option);
+		// Select default
+		if( pId == myVal ){
+			theSelection = el.options.length-1;
+		}
+	});
+	setTimeout("SetDefault('oem_id',theSelection)",100);	
+}
+function setVersionFound(selIdx){
+	// 
+	if( !isChanged ) return true;
+	
+	var el = $('found_sw_version');
+	var el2 = $('found_hw_version');
+	// Do we have already a oem selected?
+	pId = $('issueForm').svFoundSelectedId.value;
+	
+	if($defined($('project_id')) && ( $('project_id').type =='select-one' ))	
+		tempProjectId = ($('project_id').options[$('project_id').selectedIndex].value);
+	else
+		tempProjectId = $('projectIdModify').value;
+	
+	if ( tempProjectId == 'undefined' ){
+		alert('Choose a project first');
+		return false;
+	}
+	// check which brands are being selected
+	var myFoundVersion = '';
+	var myFoundHardware = '';
+	if (selIdx != 0) {
+		var visible_brand = 0;
+		var NA_checked = false;
+		$$("input[name='brand[]']").each(function(key) {
+			if (key.parentNode.style.display != 'none')
+				visible_brand++;
+				
+			if (key.value==-1 && key.checked)
+				NA_checked = true;
+		});
+		if (NA_checked && visible_brand > 1) {
+			myFoundVersion = '';
+			myFoundHardware = '';
+		}
+		else if ($$('input[name="brand[]"]').length < 3 || visible_brand < 3) {
+			//check if object exist
+			if (typeof(window['myFoundVersion_' + tempProjectId + '_' + selIdx + '_0']) != "undefined") {
+				if (eval('myFoundVersion_' + tempProjectId + '_' + selIdx + '_0') != '')
+					myFoundVersion += eval('myFoundVersion_' + tempProjectId + '_' + selIdx + '_0')+', ';
+			}
+			
+			//check if object exist
+			if (typeof(window['myFoundHardware_' + tempProjectId + '_' + selIdx + '_0']) != "undefined") {
+				if (eval('myFoundHardware_' + tempProjectId + '_' + selIdx + '_0') != '')
+					myFoundHardware += eval('myFoundHardware_' + tempProjectId + '_' + selIdx + '_0')+', ';
+			}
+		}
+		else {
+			$$("input[name='brand[]']").each(function(key) {
+				if(key.checked && key.value != -1) {
+					//check if object exist
+					if (typeof(window['myFoundVersion_' + tempProjectId + '_' + selIdx + '_' + key.value]) != "undefined") {
+						if (eval('myFoundVersion_' + tempProjectId + '_' + selIdx + '_' + key.value) != '')
+							myFoundVersion += eval('myFoundVersion_' + tempProjectId + '_' + selIdx + '_' + key.value)+', ';
+					}
+					//check if object exist
+					if (typeof(window['myFoundHardware_' + tempProjectId + '_' + selIdx + '_' + key.value]) != "undefined") {
+						if (eval('myFoundHardware_' + tempProjectId + '_' + selIdx + '_' + key.value) != '')
+							myFoundHardware += eval('myFoundHardware_' + tempProjectId + '_' + selIdx + '_' + key.value)+', ';
+					}
+				}
+				else if (key.checked && key.value == -1) {
+					//check if object exist
+					if (typeof(window['myFoundVersion_' + tempProjectId + '_' + selIdx + '_0']) != "undefined") {
+						if (eval('myFoundVersion_' + tempProjectId + '_' + selIdx + '_0') != '')
+							myFoundVersion += eval('myFoundVersion_' + tempProjectId + '_' + selIdx + '_0')+', ';
+					}
+					//check if object exist
+					if (typeof(window['myFoundHardware_' + tempProjectId + '_' + selIdx + '_0']) != "undefined") {
+						if (eval('myFoundHardware_' + tempProjectId + '_' + selIdx + '_0') != '')
+							myFoundHardware += eval('myFoundHardware_' + tempProjectId + '_' + selIdx + '_0')+', ';
+					}
+				}
+			});
+		}
+	}
+	// This array is created on exec time within the php	
+	el.value = myFoundVersion.substring(0,myFoundVersion.length-2);
+	el2.value = myFoundHardware.substring(0,myFoundHardware.length-2);
+	return true;
+}
+function setVersionStill(selIdx){
+	// 
+	if( !isChanged ) return true;
+	
+	var el = $('still_sw_version');
+	// Do we have already a oem selected?
+	pId = $('issueForm').svStillSelectedId.value;
+	
+	if($defined($('project_id')) && ( $('project_id').type =='select-one' ))	
+		tempProjectId = ($('project_id').options[$('project_id').selectedIndex].value);
+	else
+		tempProjectId = $('projectIdModify').value
+	
+	if ( tempProjectId == 'undefined' ){
+		alert('Choose a project first');
+		return false;
+	}
+	// check which brands are being selected
+	var myFoundVersion = '';
+	if (selIdx != 0) {
+		var visible_brand = 0;
+		var NA_checked = false;
+		$$("input[name='brand[]']").each(function(key) {
+			if (key.parentNode.style.display != 'none')
+				visible_brand++;
+				
+			if (key.value==-1 && key.checked)
+				NA_checked = true;
+		});
+		if (NA_checked && visible_brand > 1) {
+			myFoundVersion = '';
+			myFoundHardware = '';
+		}
+		else if ($$('input[name="brand[]"]').length < 3 || visible_brand < 3) {
+			//check if object exist
+			if (typeof(window['myStillVersion_' + tempProjectId + '_' + selIdx + '_0']) != "undefined") {
+				if (eval('myStillVersion_' + tempProjectId + '_' + selIdx + '_0') != '')
+					myFoundVersion += eval('myStillVersion_' + tempProjectId + '_' + selIdx + '_0')+', ';
+			}
+		}
+		else {
+			$$("input[name='brand[]']").each(function(key) {
+				if(key.checked && key.value != -1) {
+					//check if object exist
+					if (typeof(window['myStillVersion_' + tempProjectId + '_' + selIdx + '_' + key.value]) != "undefined") {
+						if (eval('myStillVersion_' + tempProjectId + '_' + selIdx + '_' + key.value) != '')
+							myFoundVersion += eval('myStillVersion_' + tempProjectId + '_' + selIdx + '_' + key.value)+', ';
+					}
+				}
+				else if (key.checked && key.value == -1) {
+					//check if object exist
+					if (typeof(window['myStillVersion_' + tempProjectId + '_' + selIdx + '_0']) != "undefined") {
+						if (eval('myStillVersion_' + tempProjectId + '_' + selIdx + '_0') != '')
+							myFoundVersion += eval('myStillVersion_' + tempProjectId + '_' + selIdx + '_0')+', ';
+					}
+				}
+			});	
+		}
+	}
+	// This array is created on exec time within the php	
+	if (myFoundVersion!=''){
+		el.value = myFoundVersion.substring(0,myFoundVersion.length-2);
+	}
+	else {
+		el.value = '';
+	}
+	
+	return true;
+}
+function setVersionFixed(selIdx){
+	// 
+	if( !isChanged ) return true;
+	
+	var el = $('fixed_sw_version');
+	// Do we have already a oem selected?
+	pId = $('issueForm').svStillSelectedId.value;	
+	if($defined($('project_id')) && ( $('project_id').type =='select-one' ))	
+		tempProjectId = ($('project_id').options[$('project_id').selectedIndex].value);
+	else
+		tempProjectId = $('projectIdModify').value
+	
+	if ( tempProjectId == 'undefined' ){
+		alert('Choose a project first');
+		return false;
+	}
+	// check which brands are being selected
+	var myFoundVersion = '';
+	if (selIdx != 0) {
+		var visible_brand = 0;
+		var NA_checked = false;
+		$$("input[name='brand[]']").each(function(key) {
+			if (key.parentNode.style.display != 'none')
+				visible_brand++;
+				
+			if (key.value==-1 && key.checked)
+				NA_checked = true;
+		});
+		if (NA_checked && visible_brand > 1) {
+			myFoundVersion = '';
+		}
+		else if ($$('input[name="brand[]"]').length < 3 || visible_brand < 3) {
+			//check if object exist
+			if (typeof(window['myFixedVersion_' + tempProjectId + '_' + selIdx + '_0']) != "undefined") {
+				if (eval('myFixedVersion_' + tempProjectId + '_' + selIdx + '_0') != '')
+					myFoundVersion += eval('myFixedVersion_' + tempProjectId + '_' + selIdx + '_0')+', ';
+			}
+		}
+		else {
+			$$("input[name='brand[]']").each(function(key) {
+				if(key.checked && key.value != -1) {
+					//check if object exist
+					if (typeof(window['myFixedVersion_' + tempProjectId + '_' + selIdx + '_' + key.value]) != "undefined") {
+						if (eval('myFixedVersion_' + tempProjectId + '_' + selIdx + '_' + key.value) != '')
+							myFoundVersion += eval('myFixedVersion_' + tempProjectId + '_' + selIdx + '_' + key.value)+', ';
+					}
+				}
+				else if (key.checked && key.value == -1) {
+					//check if object exist
+					if (typeof(window['myFixedVersion_' + tempProjectId + '_' + selIdx + '_0']) != "undefined") {
+						if (eval('myFixedVersion_' + tempProjectId + '_' + selIdx + '_0') != '')
+							myFoundVersion += eval('myFixedVersion_' + tempProjectId + '_' + selIdx + '_0')+', ';
+					}
+				}
+			});		
+		}
+	}
+	// This array is created on exec time within the php	
+	if (myFoundVersion!=''){
+		el.value = myFoundVersion.substring(0,myFoundVersion.length-2);
+	}
+	else {
+		el.value = '';
+	}
+	return true;
+}
+/**
+* Work around for IE to set the default value
+*/
+function SetDefault(obj,t){
+	var obj = $(obj);	
+	obj.options.selectedIndex = t;
+	return true;
+}
+/**
+* enable/disable brands checkboxes according to selected project
+*/
+function updateBrands() {
+	var selectedProject_id = $('project_id').value;
+	var project_brands = $('project_brands').value;
+	var projects_arr = project_brands.split(',');
+	var project_id, mb_brands, inArr;
+	projects_arr.each(function(index) {
+		inArr = index.split("::");
+		project_id = inArr[0];
+		if (inArr[1] != undefined && inArr[1] != '') {
+			mb_brands = inArr[1].split(";");
+		}
+		else {
+			mb_brands = '';
+		}
+		$readOnly = false;
+		if (project_id==selectedProject_id) {
+			//hide brands that are not in mb_brands
+			$$("input[name='brand[]']").each(function(key) {
+				key.checked = false;
+				if (key.disabled && key.value != -1)
+					$readOnly = true;
+					
+				if (mb_brands.indexOf(key.value) < 0 && key.value != -1) {
+					//key.disabled = true;
+					$("brand_span."+key.value).hide();
+				}
+				else if (key.value != -1) {
+					//key.disabled = false;
+					$("brand_span."+key.value).style.display='inline-block';
+					
+					if(mb_brands.length==1) {
+						key.checked = true;
+					}
+				}				
+				
+				if (key.value == -1) {
+					key.checked = false;
+					if (mb_brands.length < 1) {
+						key.disabled = true;
+						key.checked = true;
+					}
+					else {
+						if (!$readOnly)
+							key.disabled = false;
+						else {
+							key.checked = true;
+						}
+					}
+				}
+			});				
+			return false;
+		}
+	});
+}

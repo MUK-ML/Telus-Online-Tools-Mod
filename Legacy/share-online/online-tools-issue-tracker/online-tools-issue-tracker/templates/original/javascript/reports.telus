@@ -1,0 +1,302 @@
+/**
+* @ignore
+* $Id: reports.telus 129 2009-11-19 17:57:06Z x124246 $
+* Reports javascript file
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		Issues Tracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+var myProjectList = [];
+var myReportList = [];
+var myOemList = [];
+var selectedMenu = 'report-project-menu';
+var selectedType = 'projects';
+var contentDiv = null;
+var previousContent = null;
+window.addEvent('domready', function() {
+
+	// Alert box
+	Sexy = new SexyAlertBox({'closeDuration':'0'});
+	// Project List menu effect
+	var myFxProjects = new Fx.Slide('report-project-menu', {
+		duration: 500,
+		transition: Fx.Transitions.Pow.easeOut
+	});
+	var myFxOem = new Fx.Slide('report-oem-menu', {
+		duration: 500,
+		transition: Fx.Transitions.Pow.easeOut
+	});	
+	var myFxReports = new Fx.Slide('report-list-menu', {
+		duration: 500,
+		transition: Fx.Transitions.Pow.easeOut
+	});	
+	// Export menu
+	$$('.arrow-down').each(function(el,idx) {
+		el.addEvent('click', function(){
+			$('reports-export-menu').toggle();
+			if( $('reports-export-menu').getStyle('display') !='none' ){
+				$('arrow-down-id').src='templates/original/images/arrow-up.gif';
+			}else{
+				$('arrow-down-id').src='templates/original/images/arrow-down.gif';
+			}		
+		});
+	});	
+	// Each export button
+	$$('.export-saveas').each(function(el,idx) {
+		el.addEvent('click', function(){
+			console.log(el.get('rel'));
+		});
+		el.addEvent('mouseover', function(){
+			el.setStyle('opacity',1);
+		});
+		el.addEvent('mouseout', function(){
+			el.setStyle('opacity',0.6);
+		});
+	});
+	// Project List menu
+	$('report-project-title-container').addEvent('click', function(){
+		/*if( selectedMenu == 'report-project-menu' ){
+			myFxProjects.toggle();
+		}else{
+			myFxOem.toggle();
+		}
+		$('report-project-title-container').toggleClass('report-project-title-container-up');*/
+	});
+	$$('.plist').each(function(el,idx) {
+		el.addEvent('click', function(){
+			if( el.hasClass('report-project-list-selected') )
+				el.removeClass('report-project-list-selected');
+			else
+				el.addClass('report-project-list-selected');
+			
+			// Add to projects array
+			if( myProjectList.contains(el.get('rel')) )
+				myProjectList.erase(el.get('rel'));
+			else
+				myProjectList.include(el.get('rel'));
+		});
+		// Fix for mouse over on IE
+		el.addEvent('mouseover', function(){
+			el.addClass('report-project-list');
+		});
+		el.addEvent('mouseout', function(){
+			el.removeClass('report-project-list');
+		});
+	});	
+	$('show-project').addEvent('click', function(e){
+		e.stop();
+		$('report-project-menu').show();		
+		$('report-oem-menu').hide();
+		selectedMenu = 'report-project-menu';
+		selectedType = 'projects';
+	});	
+	$('show-oem').addEvent('click', function(e){
+		e.stop();		
+		$('report-oem-menu').show();
+		$('report-project-menu').hide();
+		selectedMenu = 'report-oem-menu';
+		selectedType = 'oems';
+	});
+	// Report list
+	$$('.rlist').each(function(el,idx) {
+		el.addEvent('click', function(){
+			$$('.rlist').removeClass('report-project-list-selected');
+			el.addClass('report-project-list-selected');
+			myReportList.empty();
+			myReportList.include(el.get('rel'));
+		});
+		// Fix for mouse over on IE
+		el.addEvent('mouseover', function(){
+			el.addClass('report-project-list');
+		});
+		el.addEvent('mouseout', function(){
+			el.removeClass('report-project-list');
+		});
+	});
+	// Reports List menu
+	$('report-list-title').addEvent('click', function(){
+		//myFxReports.toggle();
+	});	
+	// Oem list
+	$$('.olist').each(function(el,idx) {
+		el.addEvent('click', function(){
+			if( el.hasClass('report-project-list-selected') )
+				el.removeClass('report-project-list-selected');
+			else
+				el.addClass('report-project-list-selected');
+			// Add to projects array
+			if( myOemList.contains(el.get('rel')) )
+				myOemList.erase(el.get('rel'));
+			else
+				myOemList.include(el.get('rel'));
+		});
+		// Fix for mouse over on IE
+		el.addEvent('mouseover', function(){
+			el.addClass('report-project-list');
+		});
+		el.addEvent('mouseout', function(){
+			el.removeClass('report-project-list');
+		});
+	});
+	// Init variables
+	contentDiv = $('report-content');
+	// Clicking on show report
+	$('show-report').addEvent('click',function(e){
+		if( myProjectList.length<1 ){
+			/*Sexy.alert('Please choose at least one project from the list.')
+			return false;*/
+		}
+		if( myReportList.length<1 ){
+			Sexy.alert('Please choose one type of report from the list.')
+			return false;
+		}
+		// Make the request via ajax
+		var request = new Request({
+			url: 'index.php?module=reports&action=get',
+			link: 'ignore',
+			method: 'post',
+			data: {
+				ajax: 1,
+				type: selectedType,
+				ref: myReportList[0],
+				projects: myProjectList,
+				oems: myOemList
+			},
+			onRequest: function() {
+				contentDiv.set('html','');
+				contentDiv.addClass('report-content-loading').setStyle('opacity',0.3);				
+			},
+			onSuccess: function(response) {						
+				var json = new Hash(JSON.decode(response, true) || {});
+				if (json.get('status') == false || json.get('status')==null) {
+					if( json.get('message')==null ){
+						Sexy.alert('Could not process your request.');
+					}else{
+						Sexy.alert(json.get('message'));
+					}
+					contentDiv.removeClass('report-content-loading').setStyle('opacity',1);
+				}else{
+					$('report-content').set('html',json.get('data'));
+					/* preloading */
+					var images = ['graphs.php?type=report&id='+myReportList[0]+'&projects='+myProjectList+'&oems='+myOemList+'&filter='+selectedType];	
+					var loader = new Asset.images(images, {
+						onProgress: function(counter,index) {
+							//progressBar.set((counter + 1) * (100 / images.length));
+						},
+						onComplete: function() {
+							images.each(function(im) {
+								new Element('img',{ src:im}).inject($('images-holder'));
+								//new Element('img',{ src:im, width:200, style:'width:200px;margin:20px 20px 20px 0;' }).inject($('images-holder'));
+							});
+							$('images-holder').removeClass('report-content-loading');
+						}
+					});					
+					contentDiv.removeClass('report-content-loading').setStyle('opacity',1);
+				}
+			}
+		}).send();
+	});
+});
+/**
+*
+*/
+function reportViewDetail(id){	
+	$('images-holder').set('html','');
+	$('images-holder').addClass('report-content-loading');
+	/* preloading */
+	var images = ['graphs.php?type=report&id='+$(id).get('rel')+'&projects='+myProjectList+'&oems='+myOemList+'&filter='+selectedType];	
+	var loader = new Asset.images(images, {
+		onProgress: function(counter,index) {
+			
+		},
+		onComplete: function() {
+			images.each(function(im) {
+				new Element('img',{ src:im}).inject($('images-holder'));
+			});
+			$('images-holder').removeClass('report-content-loading');
+		}
+	});
+	return true;
+}
+/**
+*
+*/
+function getQualityDetail(areaId){
+	var qualityDetailReportId = 24;
+	previousContent = (previousContent==null||previousContent=='')?contentDiv.get('html'):previousContent;
+	// Make the request via ajax
+	var request = new Request({
+		url: 'index.php?module=reports&action=get',
+		link: 'ignore',
+		method: 'post',
+		data: {
+			ajax: 1,
+			type: selectedType,
+			ref: qualityDetailReportId,
+			projects: myProjectList,
+			oems: myOemList,
+			area: areaId
+		},
+		onRequest: function() {
+			contentDiv.set('html','');
+			contentDiv.addClass('report-content-loading').setStyle('opacity',0.3);				
+		},
+		onSuccess: function(response) {						
+			var json = new Hash(JSON.decode(response, true) || {});
+			if (json.get('status') == false || json.get('status')==null) {
+				if( json.get('message')==null ){
+					Sexy.alert('Could not process your request.');
+				}else{
+					Sexy.alert(json.get('message'));
+				}
+				contentDiv.removeClass('report-content-loading').setStyle('opacity',1);
+			}else{
+				$('report-content').set('html',json.get('data'));
+				/* preloading */
+				var images = ['graphs.php?type=report&id='+qualityDetailReportId+'&projects='+myProjectList+'&oems='+myOemList+'&filter='+selectedType+'&area='+areaId];	
+				var loader = new Asset.images(images, {
+					onProgress: function(counter,index) {
+						//progressBar.set((counter + 1) * (100 / images.length));
+					},
+					onComplete: function() {
+						images.each(function(im) {
+							new Element('img',{ src:im}).inject($('images-holder'));
+						});
+						$('images-holder').removeClass('report-content-loading');
+					}
+				});					
+				contentDiv.removeClass('report-content-loading').setStyle('opacity',1);
+			}
+		}
+	}).send();	
+	return false;
+}
+/**
+*
+*/
+function setPreviousContent(){
+	//contentDiv.set('html',previousContent);
+	$('show-report').fireEvent('click');
+	return true;
+}
+/**
+*
+*/
+function reportDeleteRow(rowId){
+	return true;
+	$(rowId).fade(0.1);
+	(function(){ $(rowId).dispose() }).delay(400);
+}
+/**
+*
+*/
+function reportDeleteColumn(colId){
+	$('report-content').addClass('report-content-loading');
+	$$('.'+colId).each(function(el) {
+		el.fade(0.1);
+		(function(){ el.dispose() }).delay(400);
+	});
+	$('report-content').removeClass('report-content-loading');
+}

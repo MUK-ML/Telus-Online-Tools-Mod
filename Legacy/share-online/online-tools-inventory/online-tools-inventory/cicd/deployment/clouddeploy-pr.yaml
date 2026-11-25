@@ -1,0 +1,34 @@
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+metadata:
+ name: inventory-pr
+ annotations: {}
+ labels: {}
+description: CICD demo deploy pipeline
+serialPipeline:
+ stages: 
+ - targetId: pr
+   profiles: [pr]
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+ name: pr
+ annotations: {}
+ labels: {}
+description: Production environment
+requireApproval: true
+gke:
+ cluster:  projects/cto-ts-sandd-toolsets-pr-8754/locations/northamerica-northeast1/clusters/private-onlinetools-gke-pr
+ internalIp: true
+executionConfigs:
+- privatePool:
+    workerPool:
+      projects/cto-ts-sandd-toolsets-np-70ef/locations/northamerica-northeast1/workerPools/onlinetools-np-cb-worker-pool
+    serviceAccount: cicd-service-account@cto-ts-sandd-toolsets-np-70ef.iam.gserviceaccount.com
+  usages:
+  - DEPLOY
+- defaultPool:
+    serviceAccount: cicd-service-account@cto-ts-sandd-toolsets-np-70ef.iam.gserviceaccount.com
+  usages:
+  - RENDER

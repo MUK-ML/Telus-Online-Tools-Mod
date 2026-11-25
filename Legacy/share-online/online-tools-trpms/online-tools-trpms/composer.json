@@ -1,0 +1,7 @@
+{
+    "require": {
+        "phpoffice/phpspreadsheet": "^2.4.8",
+        "google/cloud-storage": "^1.42",
+        "maennchen/zipstream-php": "^3.1"
+    }
+}

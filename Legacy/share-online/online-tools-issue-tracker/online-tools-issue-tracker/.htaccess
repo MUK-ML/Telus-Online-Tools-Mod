@@ -1,0 +1,21 @@
+#Satisfy Any
+#Order allow,deny
+#Allow from all
+#Deny from none
+#Satisfy Any
+
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /issues/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^webservice/(.+)/(.+)/?.*$ webservice.php?module=$1&id=$2 [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+<FilesMatch "\.(js|css|php|html)$">
+SetOutputFilter DEFLATE
+</FilesMatch>
+</IfModule>

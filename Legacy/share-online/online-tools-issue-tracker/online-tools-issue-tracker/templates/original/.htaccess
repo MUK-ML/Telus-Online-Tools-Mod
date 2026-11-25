@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Allow the Excel loading screen only when reached from an app page under /issues/.
+RewriteCond %{REQUEST_URI} ^/(issues/)?templates/original/process_excel_file\.html$ [NC]
+RewriteCond %{HTTP_REFERER} ^https?://[^/]+/issues/ [NC]
+RewriteRule ^process_excel_file\.html$ - [L,NC]
+
+# Block direct access to HTML files
+RewriteCond %{THE_REQUEST} \s/+.*?\.html[\s?] [NC]
+RewriteRule ^ - [F,L]

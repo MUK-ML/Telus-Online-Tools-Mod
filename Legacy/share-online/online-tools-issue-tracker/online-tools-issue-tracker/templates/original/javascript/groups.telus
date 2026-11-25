@@ -1,0 +1,56 @@
+/**
+* @ignore
+* Main javascript file for users page, uses mootools library
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		IssuesTracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+window.addEvent('domready', function() {
+	// Set all the required fields (colouring)
+	setRequiredFields();	
+ 	/**
+	 * Create tabs for the issues page (SimpleTabs javascript must be included see wrapper.html)
+	 */
+	var tabs = new SimpleTabs('tabs-blocks', {
+		selector: 'h4'
+		//show: selectedTab
+	});	
+	
+	$('myForm').addEvent('submit', function(e) {
+		//Prevents the default submit event from loading a new page.
+		e.stop();
+		
+		// Forma validation 
+		if (!validateForm() ){
+			return false;
+		}
+		// Submit the form
+		this.submit();
+	});
+	// For selecting all the checkboxes		
+	$('ucuc').addEvent('click', function() {
+		if($('ucuc').get('rel') == 'yes'){
+			do_check = false;
+			$('ucuc').set('src','templates/original/images/uncheck.jpg').set('rel','no');
+		}else{
+			do_check = true;
+			$('ucuc').set('src','templates/original/images/check.jpg').set('rel','yes');
+		}
+		$$('.check-me').each(function(el) { el.checked = do_check; });
+	});	
+	// For selecting all the checkboxes		
+	$('ucuctext').addEvent('click', function() {
+		if($('ucuctext').get('rel') == 'yes'){
+			do_check = false;
+			$('ucuc').set('src','templates/original/images/uncheck.jpg').set('rel','no');
+			$('ucuctext').set('rel','no');
+		}else{
+			do_check = true;
+			$('ucuc').set('src','templates/original/images/check.jpg').set('rel','yes');
+			$('ucuctext').set('rel','yes');
+		}
+		$$('.check-me').each(function(el) { el.checked = do_check; });
+	});	
+});

@@ -1,0 +1,74 @@
+<script type="text/javascript">
+//<![CDATA[
+	var js_index_icon_parent='%index.js_index_icon_parent%';
+	var js_index_icon_set='%index.js_index_icon_set%';
+	var filters_headers = new Array();
+	var custom_filters = '%index.custom_filters.data%';
+	var search_filters = '%index.search_filters.data%';
+	%index.filters.data%
+//]]>
+</script>
+<script type="text/javascript" src="javascript/excel-download.js?v=20261029-1"></script>
+<script type="text/javascript" src="templates/original/javascript/index.telus?v=20261029-1"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+	<!--<div id="nav-new-issues" style=""><a href="%index.new.url%">{index_view_recent}</a></div>-->
+	<div id="quick-search">
+		<form name="quicksearch" id="quicksearch" action="%system.siteurl%?module=index&project=%index.project_id%" method="post">
+ 			<span class="" style="margin-top:2px !important;"><span class="">%index.search.clear%</span></span><img src="templates/original/images/search.png" class="" border="0" width="16" height="16" onload="fixPNG(this);"/> <input type="text" name="searchtext" id="searchtext" class="intext" /> <input type="submit" class="gobutton" value="{system_search}" />			
+		</form>
+	</div>
+</div>
+<!-- HEADER MENU OPTIONS -->
+<div id="hidden-options" class="hidden-options">
+<ul>
+	<li class="sort-asc pointer"><a href="#">Asc. Order</a></li>
+	<li class="sort-desc pointer"><a href="#">Desc. Order</a></li>
+</ul>
+</div>
+<!-- HEADER MENU OPTIONS -->
+<div id="frontpage">
+	<!-- ERROR MESSAGE -->
+	%system.message%
+	<!-- ERROR MESSAGE -->
+	<div id="toolbar">
+		<div id="my-toolbar">
+			<li class="font-10"><select class="toolbar" name="project_vendor" id="project_vendor">%issues.box.projects_vendors%</select></li>
+			<li class="font-10"><select class="toolbar" name="project" id="project">%issues.box.projects%</select></li>
+			<li class=""><select class="toolbar" name="profile" id="profile">%issues.box.profiles%</select></li>			
+			<li class="no-border">
+				<select class="toolbar" name="myfilters" id="myfilters">%index.box.filters%</select>				
+			</li>
+			<li class="margin-pad-filter">
+				%index.filter.save%
+			</li>
+			%index.export.buttons%			
+		<li class="no-border align-right pagination-links">%system.page.total%{system_total_records} %system.page.first%%system.page.previous%%system.page.links%%system.page.next%%system.page.last%</li>
+		</div>		
+	</div>
+	<!--<br class="clear" />-->
+	<div id="project-results">
+		<div class="hDiv" style="width: 99.8%;">
+			<!--HEADER -->
+			<div id="tbl-container-header" style="width: %issues.table.width%px; left: 0px;">			
+				<table id="" name="" border="0" width="100%" class="" cellpadding="0" cellspacing="1" style="table-layout:fixed;">					
+					<tr>
+						%issues.header%
+					</tr>					
+				</table>			
+			</div>
+			<!--HEADER -->
+			<div id="tbl-container">
+			<table id="" name="" border="0" width="%issues.table.width%px" class="" cellpadding="0" cellspacing="1" style="table-layout:fixed;">	
+				<!-- ISSUES LIST (SEE index_issues_list.html) -->
+				%issues.list%
+				<!-- ISSUES LIST (SEE index_issues_list.html) -->			
+			</table>
+			</div>
+		</div>
+	</div>
+	<br class="clear" />
+</div>
+<form name="dummy">
+	%index.hiddens%
+</form>

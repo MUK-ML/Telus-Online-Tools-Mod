@@ -1,0 +1,143 @@
+/* For Specific Slides */
+.hone-phone-info             { padding: 10px 30px; }
+.hone-phone-info h3          { font: 20px Georgia, Serif; }
+.hone-phone-info h4          { text-transform: uppercase; font: 15px Georgia, Serif; margin: 10px 0; }
+.hone-phone-info ul          { list-style: disc; margin: 0 0 0 25px; }
+.hone-phone-info ul li       { display: list-item; }
+.rightside             { float: right; margin: 0 0 2px 10px; }
+
+
+/* AnythingSlider v1.41 cs-portfolio
+   By Curtis Scott (http://www.curtisscott.com/portfolio.html)
+   updated to work with the new themes
+*/
+
+/*** Note: the nav-cs-telus.png used for navigation and slideshow buttons uses a semi-transparent png,
+     through which the background color is seen... so colors set will turn out darker than normal ***/
+
+/******* SET DEFAULT DIMENSIONS HERE ********/
+div.anythingSlider {
+	width: 700px;
+	height: 390px;
+	margin: 0 auto;
+	overflow: hidden; /* needed for Opera and Safari */
+}		 
+		 
+/****** SET COLORS HERE *******/
+/* Default/Acitve State */
+div.anythingSlider-cs-telus .thumbNav a, div.anythingSlider-cs-telus.activeSlider .thumbNav a {
+	background-color: #fff;
+}
+div.anythingSlider-cs-telus .thumbNav a:hover, div.anythingSlider-cs-telus .thumbNav a.cur,
+div.anythingSlider-cs-telus.activeSlider .thumbNav a:hover, div.anythingSlider-cs-telus.activeSlider .thumbNav a.cur {
+	background-color: #0d5c9f;
+}
+div.anythingSlider-cs-telus .start-stop, div.anythingSlider-cs-telus .start-stop.hover {
+	background-color: #080;
+}
+div.anythingSlider-cs-telus .start-stop:hover {
+	background-color: #0f0;
+}
+div.anythingSlider-cs-telus .start-stop.playing {
+	background-color: #a00;
+}
+div.anythingSlider-cs-telus .start-stop.playing:hover {
+	background-color: #f00;
+}
+
+/* Overall */
+div.anythingSlider-cs-telus {
+	/*margin-bottom: 50px;  add 50px to fit bar below the slider */
+}
+div.anythingSlider-cs-telus .anythingWindow, div.anythingSlider-cs-telus.activeSlider .anythingWindow {
+	border: 0;
+}
+/* Navigation Arrows */
+div.anythingSlider-cs-telus .arrow {
+	display: block;
+	bottom: -43px;
+	position: absolute;
+	z-index: 100;
+}
+div.anythingSlider-cs-telus .arrow a {
+	display: block;
+	bottom: 50px;
+	position: absolute;
+	height: 35px;
+	width: 35px;
+	outline: 0;
+	background: url(../images/arrows-cs-telus.jpg) no-repeat;
+	text-indent: -9999px;
+}
+div.anythingSlider-cs-telus .forward { right: 70px; }
+div.anythingSlider-cs-telus .back { left: 50px; }
+div.anythingSlider-cs-telus .forward a { background-position: left top; }
+div.anythingSlider-cs-telus .back a { background-position: right top; }
+div.anythingSlider-cs-telus .forward a:hover, div.anythingSlider-cs-telus .forward a.hover { background-position: left bottom; }
+div.anythingSlider-cs-telus .back a:hover, div.anythingSlider-cs-telus .back a.hover { background-position: right bottom; }
+
+/* Navigation Links */
+div.anythingSlider-cs-telus .anythingControls {
+	background: url(../images/bg-cs-telus.jpg) repeat-x bottom center;
+	height: 50px;
+	margin: 0 auto 50px auto;
+	text-align: center;
+	z-index: 100;
+}
+div.anythingSlider-cs-telus .thumbNav {
+	float: none;
+	margin: 0;
+	z-index: 100;
+}
+div.anythingSlider-cs-telus .thumbNav li {
+	display: inline;
+}
+
+div.anythingSlider-cs-telus .thumbNav a, div.anythingSlider-cs-telus.activeSlider .thumbNav a {
+	display: inline-block;
+	width: 18px;
+	height: 15px;
+	margin: 20px 5px 0 0;
+	padding: 0;
+	text-indent: -9999px;
+	outline: 0;
+	border: 0;
+}
+
+div.anythingSlider-cs-telus .thumbNav a, div.anythingSlider-cs-telus.activeSlider .thumbNav a,
+div.anythingSlider-cs-telus .thumbNav a:hover, div.anythingSlider-cs-telus .thumbNav a.cur,
+div.anythingSlider-cs-telus.activeSlider .thumbNav a:hover, div.anythingSlider-cs-telus.activeSlider .thumbNav a.cur {
+	background-image: url(../images/nav-cs-telus.png);
+	background-position: center top;
+	background-repeat: no-repeat;
+}
+
+/* slider autoplay right-to-left, reverse order of nav links to look better */
+div.anythingSlider-cs-telus.rtl .thumbNav a { float: right; } /* reverse order of nav links */
+div.anythingSlider-cs-telus.rtl .thumbNav { float: left; }    /* move nav link group to left */
+/* div.anythingSlider-cs-telus.rtl .start-stop { float: right; } */ /* move start/stop button - in case you want to switch sides */
+
+/* Autoplay Start/Stop button */
+div.anythingSlider-cs-telus .start-stop, div.anythingSlider-cs-telus .start-stop.hover {
+	margin: 18px 50px 0 0;
+	padding: 0;
+	display: inline-block;
+	text-align: center;
+	width: 18px;
+	height: 18px;
+	z-index: 100;
+	text-indent: -9999px;
+	border: 0;
+}
+div.anythingSlider-cs-telus .start-stop, div.anythingSlider-cs-telus .start-stop.hover,
+div.anythingSlider-cs-telus .start-stop:hover, div.anythingSlider-cs-telus .start-stop.playing,
+div.anythingSlider-cs-telus .start-stop.playing:hover {
+	background-image: url(../images/nav-cs-telus.png);
+	background-position: center bottom;
+	background-repeat: no-repeat;
+}
+
+/* Extra - replace defaults */
+div.anythingSlider-cs-telus {
+	padding: 0 23px 50px 0;
+}

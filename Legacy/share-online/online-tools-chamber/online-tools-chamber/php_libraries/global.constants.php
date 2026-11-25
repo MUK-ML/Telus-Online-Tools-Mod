@@ -1,0 +1,9 @@
+<?php
+/**
+*
+*/
+@define('SQL_LIMIT_TOTAL',1001);
+@define('SQL_LIMIT_OFFSET',0);
+@define('SQL_DESC','desc');
+@define('SQL_ASC','asc');
+?>

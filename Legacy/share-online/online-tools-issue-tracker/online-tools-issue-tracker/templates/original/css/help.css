@@ -1,0 +1,72 @@
+#help-wrapper {
+	width:100%; 
+	background:#fff; 
+	margin:0px auto; 
+	text-align:left;
+}
+.help-toolbar-top{
+	width:98%;
+	border-bottom:1px solid #ccc;
+	padding:5px 5px;
+}
+.help-toolbar-bottom{
+	border-top:1px solid #ccc;
+	margin-top:10px;
+	padding:5px 5px;
+}
+#help {
+	padding-left:2px;
+}
+#help h4{
+	font-size:12px;
+	margin:0 0 10px 0;
+}
+#help-subtitle{
+	margin:10px 0 10px 0;
+	font-style:italic;
+	text-decoration:underline;
+}
+.help-release-date{
+	font-weight:bold;
+	font-size:11px;
+}
+#help-feature-list ul{
+	margin-top:2px;
+}
+#help-feature-list li{
+	margin-left:30px;
+	line-height:1.8em;
+}
+.help-feature-user{
+	color:#8a887d;
+	padding:0 5px 0 0;
+}
+.help-feature-admin{
+	color:#f00;
+	padding:0 5px 0 0;
+}
+.help-feature-general{
+	color:#52a832;
+	padding:0 5px 0 0;
+}
+.help-feature-system{
+	color:#000;
+	padding:0 5px 0 0;
+}
+.help-close{
+	float:right;
+	padding-top:7px;
+	cursor:pointer;
+}
+/*Download*/
+#download{
+	display:block;
+	background-color:#fcf9ce;
+	color:#555555;
+	font-weight:bold;
+	height:30px;
+	line-height:29px;
+	margin-bottom:14px;
+	text-decoration:none;
+	width:100%;
+}

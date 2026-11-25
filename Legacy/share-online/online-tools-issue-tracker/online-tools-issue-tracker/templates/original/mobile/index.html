@@ -1,0 +1,24 @@
+<div id="frontpage">
+	<!-- ERROR MESSAGE -->
+	%system.message%
+	<!-- ERROR MESSAGE -->
+	<div id="pagination">
+		<span class="right pagination-links">%system.page.total%{system_total_records} %system.page.first%%system.page.previous%%system.page.links%%system.page.next%%system.page.last%</span>
+	</div>		
+	<div id="header">
+		<h3>Project: %project.name%</h3>
+	</div>
+	<div id="issues">
+		%issues.list%
+	</div>
+	<div id="pagination">
+		<span class="right pagination-links">%system.page.total%{system_total_records} %system.page.first%%system.page.previous%%system.page.links%%system.page.next%%system.page.last%</span>
+	</div>
+	<div id="projects">		
+		<h3>{index_projects_title}</h3>
+		%issues.box.projects%
+	</div>	
+</div>
+<form name="dummy">
+	%index.hiddens%
+</form>

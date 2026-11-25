@@ -1,0 +1,77 @@
+<?php
+  class Database {
+    private $connection;
+    private $result;
+    private $affectedRows;
+
+    public function __construct($server, $username, $password, $database, $port) {
+      // Establish connection
+      $this->connection = new mysqli($server, $username, $password, $database, (int)$port);
+      if ($this->connection->connect_error) {
+        die("Connection failed: " . $this->connection->connect_error);
+      }
+    }
+
+    // Executes a query and stores the result
+    public function query($query, $params = [], $param_types = "") {
+      // Automatically escape 'groups' if it appears as a standalone word (not part of another word)
+      $query = preg_replace(
+        '/\b(groups)\b/i',
+        '`$1`',
+        $query
+      );
+      
+      $stmt = $this->prepare($query);
+
+      if (!empty($params)) {
+        $stmt->bind_param($param_types, ...$params);
+      }
+
+      $stmt->execute();
+      $this->result = $stmt->get_result();
+      $this->affectedRows = $stmt->affected_rows;
+
+      return $this;
+    }
+
+    // Fetch all records from the last query
+    public function findAll() {
+      if ($this->result) {
+        return $this->result->fetch_all(MYSQLI_ASSOC);
+      }
+
+      return [];
+    }
+
+    // Fetch a single record from the last query
+    public function findOne() {
+      if ($this->result) {
+        return $this->result->fetch_assoc();
+      }
+
+      return null;
+    }
+
+    // Get the number of affected rows for non-SELECT queries
+    public function getAffectedRows() {
+      return $this->affectedRows;
+    }
+
+    // Prepare the query
+    private function prepare($query) {
+      $stmt = $this->connection->prepare($query);
+
+      if ($stmt === false) {
+        die("Error preparing the query: " . $this->connection->error);
+      }
+
+      return $stmt;
+    }
+
+    // Close the connection when done
+    public function close() {
+      $this->connection->close();
+    }
+  }
+
+?>

@@ -1,0 +1,14 @@
+This is a test email for the Issues Tracking Tool Application.
+<br />
+The test message was: %message%
+<br />
+This is an auto generated email, do not try to reply to this address.
+<br />
+Regards,
+<br />
+<b>TCSG Team.</b>
+<br />
+<br />
+<font style="font-size:8pt;color:gray;">This email may be private or confidential.  Any use of this email by an unintended recipient is prohibited. 
+<br />
+If you receive this email in error, please delete the contents and any attachments.</font>

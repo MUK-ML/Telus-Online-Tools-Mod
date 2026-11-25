@@ -1,0 +1,120 @@
+/* 
+	Classy yet somehow fancy
+	table style created by Radu Bilei
+	for Chris Heilmann's CSS Table Gallery
+	http://twitter.com/radubilei
+	http://icant.co.uk/csstablegallery
+	last modification by: alexander guevara - alexander.guevara [at] telus.com
+*/
+::-moz-selection{	background:#202020; color:white}
+::selection		{	background:#202020; color:white}
+.pad4{padding-left:4px;}
+/* Issues Table */
+#issuesWrapper table,th,td	{	border:none;border-collapse:collapse; font-family:arial,helvetica,sans-serif; font-size:0.9em; line-height:1.5em}
+#issuesWrapper table		{	background:#4c4c4c; -webkit-border-radius:6px; -moz-border-radius:6px; border-radius:6px; -webkit-box-shadow:1px 1px 10px rgba(0,0,0,0.3); -moz-box-shadow:1px 1px 10px rgba(0,0,0,0.3)}
+#issuesWrapper caption{	text-align:left; text-transform:uppercase; font-size:150%; font-weight:bold; padding:1.5em 0; color:black}
+
+#issuesWrapper thead,tfoot{color:white;}
+
+#issuesWrapper thead th{padding:0.8em 1em; text-transform:uppercase; text-align:left;font-size:0.8em; }
+#issuesWrapper thead th:first-child	{	text-align:center; }
+
+#issuesWrapper tbody td,
+#issuesWrapper tbody th				{	font-size:100%; padding:0.5em 1em; background-color:#e5e5e5; vertical-align:top;}
+#issuesWrapper tbody th				{	color:#222;	text-align:right; background-image:url(tabel.png); background-repeat:repeat-y; border-right:1px solid #ccc}
+#issuesWrapper tbody td:last-child		{	border-right:1px solid black}
+#issuesWrapper tbody td:first-child		{	border-left:0px solid black}
+
+#issuesWrapper tbody tr.odd th, 
+#issuesWrapper tbody tr.odd td			{	background-color:#eee; color:#222}
+
+#issuesWrapper tbody td.deleted{
+	background-image: url(../images/icons/delete.png);
+	background-repeat: no-repeat;
+	background-position: 0% 15%;
+}
+
+#issuesWrapper tfoot td,
+#issuesWrapper tfoot th				{	border:none; padding:0.5em 1em 0.6em; font-size:120%}
+#issuesWrapper tfoot th				{	text-align:right}
+
+#issuesWrapper table a:link	{	line-height:1em; color:black; display:inline-block; padding:3px 7px; margin:-3px -7px}
+#issuesWrapper table a:visited	{	color:#555}
+#issuesWrapper table a:hover	{	padding:0 7px;text-decoration:none; background:black; color:white; -webkit-border-radius:4px; -moz-border-radius:4px; border-radius:4px}
+
+#issuesWrapper thead ::-moz-selection, 
+#issuesWrapper tfoot ::-moz-selection	{	background:white; color:#202020}
+#issuesWrapper thead ::selection, 
+#issuesWrapper tfoot ::selection		{	background:white; color:#202020}
+
+/* Projects Table */
+#projectsWrapper table,th,td	{	border:none;border-collapse:collapse; font-family:arial,helvetica,sans-serif; font-size:1em; line-height:1.5em}
+#projectsWrapper table		{	background:#4c4c4c; -webkit-border-radius:6px; -moz-border-radius:6px; border-radius:6px; -webkit-box-shadow:1px 1px 10px rgba(0,0,0,0.3); -moz-box-shadow:1px 1px 10px rgba(0,0,0,0.3)}
+#projectsWrapper caption{	text-align:left; text-transform:uppercase; font-size:150%; font-weight:bold; padding:1.5em 0; color:black}
+
+#projectsWrapper thead,tfoot{color:white;}
+
+#projectsWrapper thead th{padding:0.8em 1em; text-transform:uppercase; text-align:left;font-size:0.8em; }
+#projectsWrapper thead th:first-child	{	text-align:center; }
+#projectsWrapper thead th.center	{	text-align:center; }
+
+#projectsWrapper tbody td,
+#projectsWrapper tbody th				{	font-size:100%; padding:0.5em 1em; background-color:#e5e5e5; vertical-align:top}
+#projectsWrapper tbody th				{	color:#222;	text-align:right; background-image:url(tabel.png); background-repeat:repeat-y; border-right:1px solid #ccc}
+#projectsWrapper tbody td:last-child		{	border-right:1px solid black}
+
+#projectsWrapper tbody tr.odd th, 
+#projectsWrapper tbody tr.odd td			{	background-color:#eee; color:#222}
+
+#projectsWrapper tfoot td,
+#projectsWrapper tfoot th				{	border:none; padding:0.5em 1em 0.6em; font-size:120%}
+#projectsWrapper tfoot th				{	text-align:right}
+
+#projectsWrapper table a:link	{	line-height:1em; color:black; display:inline-block; padding:3px 7px; margin:-3px -7px}
+#projectsWrapper table a:visited	{	color:#555}
+#projectsWrapper table a:hover	{	text-decoration:none; background:black; color:white; -webkit-border-radius:4px; -moz-border-radius:4px; border-radius:4px}
+
+#projectsWrapper table a.noclass:link	{}
+#projectsWrapper table a.noclass:visited	{	color:#555}
+#projectsWrapper table a.noclass:hover	{	text-decoration:none;background:transparent;}
+
+#projectsWrapper thead ::-moz-selection, 
+#projectsWrapper tfoot ::-moz-selection	{	background:white; color:#202020}
+#projectsWrapper thead ::selection, 
+#projectsWrapper tfoot ::selection		{	background:white; color:#202020}
+
+/* Users Table */
+#usersWrapper table,th,td	{	border:none;border-collapse:collapse; font-family:arial,helvetica,sans-serif; font-size:1em; line-height:1.5em}
+#usersWrapper table		{	background:#4c4c4c; -webkit-border-radius:6px; -moz-border-radius:6px; border-radius:6px; -webkit-box-shadow:1px 1px 10px rgba(0,0,0,0.3); -moz-box-shadow:1px 1px 10px rgba(0,0,0,0.3)}
+#usersWrapper caption{	text-align:left; text-transform:uppercase; font-size:150%; font-weight:bold; padding:1.5em 0; color:black}
+
+#usersWrapper thead,tfoot{color:white;}
+
+#usersWrapper thead th{padding:0.8em 1em; text-transform:uppercase; text-align:left;font-size:0.8em; }
+#usersWrapper thead th:first-child	{	text-align:center; }
+#usersWrapper thead th.center	{	text-align:center; }
+
+#usersWrapper tbody td,
+#usersWrapper tbody th				{	font-size:100%; padding:0.5em 1em; background-color:#e5e5e5; vertical-align:top}
+#usersWrapper tbody th				{	color:#222;	text-align:right; background-image:url(tabel.png); background-repeat:repeat-y; border-right:1px solid #ccc}
+#usersWrapper tbody td:last-child		{	border-right:1px solid black}
+
+#usersWrapper tbody tr.odd th, 
+#usersWrapper tbody tr.odd td			{	background-color:#eee; color:#222}
+
+#usersWrapper tfoot td,
+#usersWrapper tfoot th				{	border:none; padding:0.5em 1em 0.6em; font-size:120%}
+#usersWrapper tfoot th				{	text-align:right}
+
+#usersWrapper table a:link	{	line-height:1em; color:black; display:inline-block; padding:3px 7px; margin:-3px -7px}
+#usersWrapper table a:visited	{	color:#555}
+#usersWrapper table a:hover	{	text-decoration:none; background:black; color:white; -webkit-border-radius:4px; -moz-border-radius:4px; border-radius:4px}
+
+#usersWrapper table a.noclass:link	{}
+#usersWrapper table a.noclass:visited	{	color:#555}
+#usersWrapper table a.noclass:hover	{	text-decoration:none;background:transparent;}
+
+#usersWrapper thead ::-moz-selection, 
+#usersWrapper tfoot ::-moz-selection	{	background:white; color:#202020}
+#usersWrapper thead ::selection, 
+#usersWrapper tfoot ::selection		{	background:white; color:#202020}

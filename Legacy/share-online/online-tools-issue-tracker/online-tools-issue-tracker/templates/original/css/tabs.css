@@ -1,0 +1,41 @@
+.tab-wrapper{
+	padding:				4px;
+	margin:					0;
+	border:					1px solid #eee;
+	clear:					both;
+}
+.tab-menu{
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow: auto;
+}
+.tab-menu li{
+	margin: 0;
+	padding: 0;
+	float: left;
+	line-height: 2em;
+	border-right: 1px solid #000;
+	border-top: 1px solid #ccc;
+	border-bottom: 1px solid #ccc;
+	font-size: 0.75em;
+	background: #efefef url("../images/bg_button.gif") repeat-x top;
+}
+.tab-menu li a{
+	padding: 0 .5em;
+	font-weight: bold;	
+	text-decoration:none;
+}
+.tab-menu li a:hover,
+.tab-menu li a:visited,
+.tab-menu li a:focus{
+	text-decoration:none;
+}
+.tab-menu li.tab-selected a{
+	text-decoration:underline;
+	color: inherit;	
+	background: #efefef url("../images/bg_button.gif") repeat-x top;
+	line-height:2em;
+	padding: 0.3em 0.5em;
+	border-top:0px solid #f00;
+}

@@ -1,0 +1,540 @@
+/*
+
+CSS for Mocha UI
+
+Copyright:
+	Copyright (c) 2007-2008 Greg Houston, <http://greghoustondesign.com/>.
+
+License:
+	MIT-style license.
+
+Note:	
+	If you are adding MochaUI to an existing site, this CSS file may not be necessary.
+
+*/
+/* Reset */
+ul,ol,dl,li,dt,dd,h1,h2,h3,h4,h5,h6,pre,form,body,html,p,blockquote,fieldset,input,object,iframe { margin: 0; padding: 0; }
+a img,:link img,:visited img { border: none; }
+table { border-collapse: collapse; border-spacing: 0; }
+:focus { outline: none; }
+/* Structure */
+body {
+	text-align: left;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 18px;
+	color: #3f3f3f;	
+}
+/* Typography */	
+h2, h3, h4 {
+	margin: 0;
+	padding: 0 0 5px 0;
+	font-size: 12px;
+	font-weight: bold;
+}	
+h2 {
+	font-size: 14px;
+	font-weight: bold;
+}	
+#mochaPage h3 {
+	display: block;
+	font-size: 12px;
+	padding: 6px 0 6px 0;
+	margin: 0 0 8px 0;
+	border-bottom: 1px solid #bbb;
+}
+h4 {
+	font-size: 11px;
+}
+a {
+	color: #098ED1;
+	text-decoration: none;
+	cursor: pointer;
+}
+a:hover {
+	text-decoration: none;
+}
+p {
+	margin: 0;
+	padding: 0 0 9px 0;
+}
+.lite {
+	color: #999;
+}
+em.info{
+	padding:10px 0 0 17px;
+	font-size:0.9em;
+	background: url("../images/info.png") no-repeat left;
+}
+/* List Elements */
+ul {
+	list-style: outside;
+	margin: 0 0 9px 16px;
+	list-style-type: disc;
+}
+dt {
+	font-weight: bold;
+}
+dd {
+	padding: 0 0 9px 0;
+}
+/* Forms */
+textarea, input {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;		
+}	
+/* Code */
+pre {
+	background-color: #f6f6f6;
+	color: #060;
+	display: block;
+	font-family: 'Courier New', Courier, monospace;
+	font-size: 11px;
+	max-height: 250px;
+	overflow: auto;
+	margin: 0 0 10px 0;
+	padding: 0 10px 10px 10px;
+	border: 1px solid #d1d7dc;	
+}
+/* Dividers */
+hr {
+	background-color: #ddd;
+	color: #ccc;
+	height: 1px;
+	border: 0px;
+}
+/* Custom by Alex*/
+.hand{cursor: pointer;}
+#mainPanel .pad{
+	width:98%;
+}
+#formWrapper legend {  
+	margin-left: 1em;    
+	padding: 0;    
+	color: #000;    
+	font-weight: bold;
+}
+#formWrapper legend span.no-strong{  
+	font-weight: normal !important;
+}
+#formWrapper fieldset {  
+	float: left;    
+	clear: both;    
+	width: 100%;    
+	margin: 0 0 1.5em 0;    
+	padding: 0;    
+	border: 1px solid #BFBAB0;    
+	background-color: #F2EFE9;
+	background-image: url(../images/fieldset_gradient.jpg);
+	background-repeat: repeat-x; 
+}
+#formWrapper fieldset.nob{  
+	float: left;    
+	clear: both;    
+	width: 100%;    
+	margin: 0 0 1.5em 0;    
+	padding: 0;    
+	border: 1px solid #BFBAB0;    
+	background: #fff !important;
+	background-repeat: repeat-x;
+}
+#formWrapper fieldset ol {  
+	padding: 1em 1em 0 1em;
+	list-style: none;  
+}  
+#formWrapper fieldset li {  
+	float: left;    
+	clear: left;    
+	width: 100%;    
+	padding-bottom:0.4em;
+} 
+#formWrapper fieldset li span.project, #formWrapper fieldset li span.project-selected{  
+	border:1px solid #BFBAB0;
+	padding:1px 0.5em 1px 1.5em;
+	margin-right:0.7em;
+	cursor:pointer;
+	background:url(../images/uncheck.png) no-repeat;
+}
+#formWrapper fieldset li span.project-selected{  
+	background:url(../images/check.png) no-repeat !important;
+}
+#formWrapper fieldset.submit {  
+	float: none;    
+	width: auto;
+	border: 0 none #FFF;    
+	padding-left: 0em; 	
+}
+#formWrapper input.submit {  
+	background: #efefef url("../images/bg_button.gif") repeat-x top;
+}
+#formWrapper fieldset.alt {      
+/*background-color: #E6E3DD;    */
+}
+#formWrapper label {    
+	position: relative;        
+	float: left;        
+	width: 10em;        
+	margin-right: 1em;  
+}
+#formWrapper label em {        
+	position: absolute;        
+	left: 10em;        
+	top: 0;
+	color:red;  
+}
+#formWrapper label strong {        
+	position: absolute;      
+	left: 27em;      
+	top: 0.2em;      
+	width: 19em;      
+	color: #C00;      
+	font-size: 85%;      
+	font-weight: normal;
+	text-transform: uppercase;     
+}
+/* element subgroups */
+#formWrapper fieldset fieldset {      
+	margin-bottom: -2.5em;      
+	border-style: none;      
+	background-color: transparent;      
+	background-image: none;      
+}      
+#formWrapper fieldset fieldset legend {      
+	margin-left: 0;      
+	font-weight: normal;      
+}      
+#formWrapper fieldset fieldset ol {      
+	position: relative;      
+	top: -1.5em;      
+	margin: 0 0 0 11em;      
+	padding: 0;      
+}      
+#formWrapper fieldset fieldset label {      
+	float: none;      
+	width: auto;      
+	margin-right: auto;      
+}
+#formWrapper .text{
+	width:30%;
+}
+/* Search Panel */  
+#formSearchWrapper ol {  
+	padding: 0 0 0 2em;
+	list-style: none;
+}
+#formSearchWrapper li {  
+	float: left;    
+	clear: left;    
+	width: 100%;    
+	padding-bottom:0.4em;
+	text-align:center;
+} 
+#formSearchWrapper .text{
+	width:97%;
+}
+#formSearchWrapper .submit {  
+	float: none;    
+	width: auto;
+	padding-left: 0em;
+	background: #efefef url("../images/bg_button.gif") repeat-x top;
+}
+/* Login */
+span.applicationTitle {
+	font-size:1.5em;
+	font-weight:bold;
+}
+#loginDesktopFooter{
+	margin:0px 5px;
+}
+#loginHeader{
+	border:0px solid #BFBAB0;
+}
+#loginInformation{
+	margin:5px 5px;
+	width:400px;
+}
+#loginWrapper{
+	width:99%;
+}
+#loginWrapper legend {
+	margin-left: 1em;    
+	padding: 0;    
+	color: #000;    
+	font-weight: bold; 
+}
+#loginWrapper fieldset {  
+	float: left;    
+	clear: both;    
+	width: 100%;    
+	margin: 0 0 1.5em 0;    
+	padding: 0;    
+	border: 1px solid #BFBAB0;
+	background-color: #F2EFE9;    
+	background-image: url(../images/fieldset_gradient.jpg);
+	background-repeat: repeat-x; 
+}  
+#loginWrapper fieldset ol {  
+	padding: 1em 1em 0 1em;  
+	list-style: none;  
+}  
+#loginWrapper fieldset li {  
+	float: left;    
+	clear: left;    
+	width: 100%;    
+	padding-bottom:0.4em;
+} 
+#loginWrapper fieldset li span.project, #loginWrapper fieldset li span.project-selected{  
+	border:1px solid #BFBAB0;
+	padding:1px 0.5em 1px 1.5em;
+	margin-right:0.7em;
+	cursor:pointer;
+	background:url(../images/uncheck.png) no-repeat;
+}
+#loginWrapper fieldset li span.project-selected{  
+	background:url(../images/check.png) no-repeat !important;
+}
+#loginWrapper fieldset.submit {  
+	float: none;    
+	width: auto;
+	border: 0 none #FFF;    
+	padding-left: 0.5em; 	
+}
+#loginWrapper input.submit {  
+	background: #efefef url("../images/bg_button.gif") repeat-x top;	
+}
+#loginWrapper fieldset.alt { 
+/*background-color: #E6E3DD;*/
+}
+#loginWrapper label {    
+	position: relative;        
+	float: left;        
+	width: 10em;        
+	margin-right: 1em;  
+}
+#loginWrapper label em {        
+	position: absolute;        
+	left: 10em;        
+	top: 0;
+	color:red;  
+}
+#loginWrapper label strong {        
+	position: absolute;      
+	left: 27em;      
+	top: 0.2em;      
+	width: 19em;      
+	color: #C00;      
+	font-size: 85%;      
+	font-weight: normal;
+	text-transform: uppercase;     
+}
+#loginWrapper .error{
+	padding:0 0 0 30px;
+	line-height:30px;
+	font-size:1.2em;
+	font-weight:bold;
+	background: #fcf9ce url("../images/warning.png") no-repeat left;	
+	border:1px solid #fffea1;
+	height:30px;
+}
+#loginWrapperOptions{
+	margin:0 0 5px 0;
+}
+#loginWrapperOptions input{
+	margin:0px 5px;
+}
+#loginWrapperOptions span{
+	color:#098ED1;
+}
+/**/
+.word-highlight{
+	background:#fffea1; border-bottom:1px dotted #fc0; padding:2px;
+}
+/* Download */
+#excelDownload{
+	text-align:center;
+}
+#excelDownload h2{
+	font-size:13px;
+}
+/* Icons */
+#menuExportIssue{
+	/*background: #efefef url("../images/icons/excel.gif") no-repeat left;*/
+}
+/**/
+#panelFilter select{
+	font-size:10px;
+}
+#panelFilter label {    
+	position: relative;        
+	float: left;        
+	width: 6em;
+}
+/*Upload form*/ 
+/* CSS vs. Adblock tabs */
+.swiff-uploader-box a {
+	display: none !important;
+} 
+#demo-status {
+	padding: 10px 15px;
+	width: 420px;
+	border: 1px solid #eee;
+} 
+#demo-status .progress {
+	background: url(../scripts/fancyUpload/assets/progress-bar/progress.gif) no-repeat;
+	background-position: +50% 0;
+	margin-right: 0.5em;
+	vertical-align: middle;
+} 
+#demo-status .progress-text {
+	font-size: 0.9em;
+	font-weight: bold;
+} 
+#demo-list {
+	list-style: none;
+	width: 450px;
+	margin: 0;
+} 
+#demo-list li.validation-error {
+	padding-left: 44px;
+	display: block;
+	clear: left;
+	line-height: 40px;
+	color: #8a1f11;
+	cursor: pointer;
+	border-bottom: 1px solid #fbc2c4;
+	background: #fbe3e4 url(../scripts/fancyUpload/assets/failed.png) no-repeat 4px 4px;
+} 
+#demo-list li.file {
+	border-bottom: 1px solid #eee;
+	background: url(../scripts/fancyUpload/assets/file.png) no-repeat 4px 4px;
+	overflow: auto;
+}
+#demo-list li.file.file-uploading {
+	background-image: url(../scripts/fancyUpload/assets/uploading.png);
+	background-color: #D9DDE9;
+}
+#demo-list li.file.file-success {
+	background-image: url(../scripts/fancyUpload/assets/success.png);
+}
+#demo-list li.file.file-failed {
+	background-image: url(../scripts/fancyUpload/assets/failed.png);
+} 
+#demo-list li.file .file-name {
+	font-size: 1.2em;
+	margin-left: 44px;
+	display: block;
+	clear: left;
+	line-height: 40px;
+	height: 40px;
+	font-weight: bold;
+}
+#demo-list li.file .file-size {
+	font-size: 0.9em;
+	line-height: 18px;
+	float: right;
+	margin-top: 2px;
+	margin-right: 6px;
+}
+#demo-list li.file .file-info {
+	display: block;
+	margin-left: 44px;
+	font-size: 0.9em;
+	line-height: 20px;
+	clear
+}
+#demo-list li.file .file-remove {
+	clear: right;
+	float: right;
+	line-height: 18px;
+	margin-right: 6px;
+}
+/**/
+#filePreview{
+	border:0px solid #000;
+	text-align:center;
+}
+#filePreview img{
+	text-align:center;
+}
+/**/
+a[href$='.pdf'] { padding:0 0 0 20px; background:transparent url(../images/icons/pdf.png) no-repeat center left; }
+a[href$='.jpg'] { padding:0 0 0 20px; background:transparent url(../images/icons/image.png) no-repeat center left; }
+a[href$='.gif'] { padding:0 0 0 20px; background:transparent url(../images/icons/image.png) no-repeat center left; }
+a[href$='.png'] { padding:0 0 0 20px; background:transparent url(../images/icons/image.png) no-repeat center left; }
+a[href$='.zip'] { padding:0 0 0 20px; background:transparent url(../images/icons/zip.png) no-repeat center left; }
+a[href$='.wma'] { padding:0 0 0 20px; background:transparent url(../images/icons/audio.png) no-repeat center left; }
+a[href$='.mp3'] { padding:0 0 0 20px; background:transparent url(../images/icons/audio.png) no-repeat center left; }
+a[href$='.flv'] { padding:0 0 0 20px; background:transparent url(../images/icons/video.png) no-repeat center left; }
+a[href$='.txt'] { padding:0 0 0 20px; background:transparent url(../images/icons/txt.png) no-repeat center left; }
+a[href$='.doc'] { padding:0 0 0 20px; background:transparent url(../images/icons/doc.png) no-repeat center left; }
+a[href$='.docx'] { padding:0 0 0 20px; background:transparent url(../images/icons/docx.png) no-repeat center left; }
+a[href$='.xls'] { padding:0 0 0 20px; background:transparent url(../images/icons/xls.png) no-repeat center left; }
+a[href$='.xlsx'] { padding:0 0 0 20px; background:transparent url(../images/icons/xlsx.png) no-repeat center left; }
+a[href$='.js'] { padding:0 0 0 20px; background:transparent url(../images/icons/javascript.png) no-repeat center left; }
+a[href$='.wmv'] { padding:0 0 0 20px; background:transparent url(../images/icons/video.png) no-repeat center left; }
+a.no-icon{ padding:0 !important; background:none !important;}
+/**
+*
+*/
+#previewWrapper{
+	height:auto;
+}
+#previewWrapper ul {  
+	padding: 0 0 0 0;
+	list-style: none;	
+}
+#previewWrapper li {  
+	float: left;    
+	clear: left;
+	width: 100%;
+	padding: 5px 0 0 20px;
+}
+#previewWrapper li img {  
+	margin-bottom:-3px;
+}
+#previewWrapper li.title {
+	padding: 0 !important;
+}
+#previewWrapper h3{
+	font-size:1.3em;
+	padding:0 0 0 20px;
+	background:transparent url(../images/icons/folder_open.gif) no-repeat center left;
+}
+/* Zip Content */
+#zipContent{}
+#zipContent ul {list-style: none;}
+#zipContent h3 {font-size:1.3em;padding:0 0 0 20px;background:transparent url(../images/icons/zip.png) no-repeat center left;float:left;}
+#zipContent .separator{margin:10px 0;border-bottom:1px solid #897f6f;}
+#zipContent .folder{width:140px;font-size:0.9em;}
+/* Media Player Preview */
+#audioPreview{}
+#audioPreview ul {list-style: none;}
+#audioPreview h3 {font-size:1.3em;padding:0 0 0 20px;background:transparent url(../images/icons/audio.png) no-repeat center left;}
+#audioPreview h4 {font-size:1.1em;padding-top:4px;}
+#audioPreview .separator{margin:3px 0;border-bottom:1px solid #897f6f;}
+#audioPreview .separator-no-line{margin:5px 0;border-bottom:0px solid #897f6f;}
+/* Video Player Preview */
+#videoPreview{}
+#videoPreview ul {list-style: none;}
+#videoPreview h3 {font-size:1.3em;padding:0 0 0 20px;background:transparent url(../images/icons/video.png) no-repeat center left;}
+#videoPreview h4 {font-size:1.1em;padding-top:4px;}
+#videoPreview .separator{margin:3px 0;border-bottom:1px solid #897f6f;}
+#videoPreview .separator-no-line{margin:5px 0;border-bottom:0px solid #897f6f;}
+#videoPreview .video{text-align:center;background:#000;}
+/* Text and Code Preview */
+#textPreview{}
+#textPreview ul {list-style: none;}
+#textPreview h3 {font-size:1.3em;padding:0 0 0 20px;background:transparent url(../images/icons/javascript.png) no-repeat center left;}
+#textPreview h4 {font-size:1.1em;padding-top:4px;}
+#textPreview .separator{margin:3px 0;border-bottom:1px solid #897f6f;}
+/* File Management related */
+#folderPanel #folder-container{width:180px;text-align:center;margin:0 15px 15px 0;float:left;border-bottom:1px solid #ccc;}
+#folderPanel #folder-container .image{float:left;border-right:0px solid #000;width:50px;}
+#folderPanel #folder-container .info{text-align:left;float:left;}
+#folderPanel #folder-container .view{cursor: pointer;}
+#folderPanel #folder-container li{font-size:1em;line-height:12px;}
+/* Project related */
+#imagePanel .project-image, #imagePanel .project-image-selected{cursor:pointer;margin:0 3px;float:left;border:0px solid #000;}
+#imagePanel .project-image-selected{background:#6DD009;}
+#issuesWrapper #legend {border-bottom:0px solid #ccc;margin:7px 0 0 0;text-align:left;font-size:0.9em;}
+#issuesWrapper #legend .delete{padding:0 0 0 18px;background:transparent url(../images/icons/delete.png) no-repeat center left;}

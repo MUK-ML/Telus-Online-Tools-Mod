@@ -1,0 +1,51 @@
+	<div id="left-side-full">
+		<div id="header" class="">
+			<!-- LOGO -->
+			<div id="logo">
+				<a accesskey="l" href="index.php?module=index" title="Home Page"><img src="templates/original/images/left-top-logo.gif" alt="Logo" border="0" /></a>				
+			</div>
+				<div style="text-align:right;"><img src="templates/original/images/future.gif" alt="The Future is friendly" border="0" style="vertical-align:top;padding-top:10px;"/></div>			
+			<!-- LOGO --> 
+		</div>
+		<br class="clear" />
+		<br class="clear" />
+		<fieldset class="fieldset" style="">
+			<legend class="" id="">%page.title%</legend>
+			<a name="view"></a>
+			<form id="myFormModify" name="myForm" action="%system.siteurl%?module=projects" method="post">
+			%project.input.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<div class="">
+				<div class="">
+					<div class="field-label">
+						<label for="projectname" name="label_projectname" id="label_projectname" required="1" class="spacer">{projects_name}</label>
+					</div>
+					<div class="field-input">%projects.name%</div>
+				</div>
+				<br class="clear" />
+				<div class="">
+					<div class="field-label">
+						<label for="model" name="label_model" id="label_model" required="0" class="spacer">{projects_model}</label>
+					</div>
+					<div class="field-input">
+						<input type="text" name="model" id="model" class="std-textbox-unsize" value="%projects.model%" maxlength="45" required="0" message="{projects_error_model}" />
+					</div>
+				</div>
+				<br class="clear" />
+				<div class="">
+					<div class="field-label">
+						<label for="model_number" name="label_model_number" id="label_model_number" required="0" class="spacer">{projects_model_number}</label>
+					</div>
+					<div class="field-input">
+						<input type="text" name="model_number" id="model_number" class="std-textbox-unsize" value="%projects.model_number%" maxlength="45" required="0" message="{projects_error_model_number}" />
+					</div>
+				</div>
+			<br class="clear" />
+			<div class="">
+				<div id=""><input name="submitFormModify" id="submitFormModify" type="button" value="{system_button_save}" class="buttons" /></div>
+			</div>
+			</form>
+		</fieldset>
+		<div id="loading-indicator"><!-- spanner --></div>
+	</div>

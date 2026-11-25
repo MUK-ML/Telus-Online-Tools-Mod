@@ -1,0 +1,105 @@
+/**
+* @ignore
+* Login javascript file
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		Issues Tracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+window.addEvent('domready', function() {
+	// Initial login page
+	if($defined($('loginForm'))){
+		// If we have an username, set the cursor in the pass field
+		if( $('username').get('value') ){
+			$('password').focus();
+		}else{
+			$('username').focus();
+		}
+		// Shows the logo remove the menu bar!
+		$('header').removeClass('hide');
+		$('menu').addClass('hide');
+		//		
+		$('forgot').addEvent('click', function(e) {
+			e.stop();		
+			// if we have a message just destroy it
+			if ( log = $('error-message') )
+				log.destroy();
+			if( $('username').value=='' ){
+				alert('Please provide your username');
+				$('username').focus();
+				return false;
+			}
+			var log = $('loading-indicator').empty().addClass('ajax-loading');		
+			var postData = {
+				'module': 'login',
+				'action': 'recover',
+				'username': $('username').get('value')
+			};
+			//save respective record
+			var url = 'index.php';
+			var request = new Request({
+				url:url,
+				method:'post',
+				data:postData,
+				onRequest: function() {
+					log.set('text','Please wait until we process your request....');
+				},					
+				onSuccess: function(response){
+					var response = new Hash(JSON.decode(response, true) || {});
+					if( response.success ){
+						alert(response.message);
+					}else{
+						alert(response.message);
+					}		
+					log.removeClass('ajax-loading');
+					log.empty();
+				},
+				onFailure: function(){
+					alert('Could not recover your Password.');
+				}					
+			}).send();
+			return true;
+		});	
+		$('loginForm').addEvent('submit', function(e) {
+			//Prevents the default submit event from loading a new page.
+			e.stop();
+			// if we have a message just destroy it
+			if ( log = $('error-message') )
+				log.destroy();		
+			// Forma validation 
+			if (!validateForm() ){
+				return false;
+			}		
+			//Empty the log and show the spinning indicator.
+			var log = $('loading-indicator').empty().addClass('ajax-loading');
+			log.set('text',js_lang_login_validating);
+			//Set the options of the form's Request handler.
+			this.set('send', {onComplete: function(response) { 
+				log.removeClass('ajax-loading');
+				log.empty();
+				if(!$defined(response)){
+					log.addClass('standard-error');
+					log.set('html', 'Could not process your request, please try again later.');
+					return false;
+				}
+				var json = new Hash(JSON.decode(response, true) || {});
+				// Get information from requested file				
+				if( !json.status && !json.force ){					
+					log.addClass('standard-error').set('html',json.message);
+					return false;
+				}
+				// The user needs to change his/her password?
+				if( json.status && json.force ){
+					alert(json.message);
+					location.href = 'index.php?module=account&action=main&upadtepw=true';
+					return false;
+				}
+				// reload the page.... we assume that we created a session with a succesful login				
+				location.href = 'index.php?module=index'+json.filter_query_string;
+			}});
+			//Send the form.
+			this.send();
+		});
+	}
+});

@@ -1,0 +1,266 @@
+<link href="javascript/picker/mooRainbow.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+<!--
+	// Set the dictionary for javascript validation
+	var js_lang_error_numeric = '{system_error_numeric}';
+	var js_lang_error_freemask = '{system_error_freemask}';
+	var js_lang_error_minlenght = '{system_js_error_minlenght}';
+	var js_lang_error_prepend = '{system_js_error_prepend}';
+-->
+</script>
+<script type="text/javascript" src="javascript/picker/mooRainbow.telus"></script>
+<script type="text/javascript" src="templates/original/javascript/users.telus"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+</div>
+<br class="clear" />
+<div id="container">
+	<!-- SYSTEM MESSAGE -->
+	%system.message%
+	<!-- SYSTEM MESSAGE -->
+	<div id="left-side-full">
+		<fieldset class="fieldset" style="">
+			<legend class="" id="">{account_change_preferences}</legend>
+			<a name="view"></a>
+			<form id="myPreferencesForm" name="myPreferencesForm" action="%system.siteurl%?module=account&action=save" method="post">
+			%account.input.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			%system.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<br class="clear" />
+			<div id="tabs-blocks">
+				<!-- BASIC INFO TAB -->
+				<h4 title=""><span class="tab-index" rel="0">{account_tab_basic_information}</span></h4>
+				<div id="form-basic-height">
+					<div id="">
+						<br class="clear" />
+						<div class="div-highlight toggler"><img src="templates/original/images/table.png" class="sub-title-image" border="0" width="16px" height="16px" />{account_issues_page}</div>
+						<br class="clear" />
+						<div class="element">
+							<div class="">
+								<div class="field-label">
+									<label for="rpp" name="label_rows" id="label_rows" required="0" class="spacer">{account_rows_per_page}</label>
+								</div>
+								<div class="field-input">
+									<select name="rpp" class="std-select-unsize width-120" id="rpp" required="0"  message="{account_error_rows_per_page}" size="4px" >%account.box.rows%</select>
+								</div>
+							</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">									
+									<label for="colors" name="label_colors" id="label_colors" required="0" class="spacer">{account_colors}</label>
+								</div>
+								<div class="field-input">
+									<div style="float:left;">
+										<label id="col1_column" name="col1_column" class="pointer" style="margin-left:2px;border:1px solid #000;padding:0 55px;">&nbsp;</label>
+										<label id="col2_column" name="col2_column" class="pointer" style="margin-left:2px;border:1px solid #000;padding:0 55px;">&nbsp;</label>
+										<label id="col3_column" name="col3_column" class="pointer" style="margin-left:2px;border:1px solid #000;padding:0 55px;">&nbsp;</label>
+										<label id="col4_column" name="col4_column" class="pointer" style="margin-left:2px;border:1px solid #000;padding:0 55px;">&nbsp;</label>
+									</div>
+									<br/><span class="font-10">{account_colors_click_labels}</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- STARTUP PREFERENCES -->
+				<h4 title=""><span class="tab-index" rel="1">{account_tab_startup}</span></h4>
+				<div id="form-basic-height">
+					<div id="">
+						<div class="element">
+							<div class="div-highlight toggler"><img src="templates/original/images/filter.png" class="sub-title-image" border="0" width="16px" height="16px" />{account_startup_preferences_filters}</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">
+									<label for="startup_project" name="label_startup_project" id="label_startup_project" required="0" class="spacer">{account_startup_project}</label>
+								</div>
+								<div class="field-input">
+									<select name="startup_project" class="std-select" id="startup_project">%startup.box.projects%</select>
+								</div>
+							</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">
+									<label for="language" name="label_header_icon_set" id="label_header_icon_set" required="0" class="spacer">{account_startup_header_icon_set}</label>
+								</div>
+								<div class="field-input pad-top8" style="">
+									<input type="radio" id="header_icon" name="header_icon_set" value="div-icon" %filters.header_icon_set_icon% />&nbsp;{account_startup_header_icon}
+									<input type="radio" id="header_line" name="header_icon_set" value="th-line" %filters.header_icon_set_line% />&nbsp;{account_startup_header_line}
+								</div>
+							</div>
+							<div class="">
+								<div class="field-label-no-bg">
+									&nbsp;
+								</div>
+								<div class="field-input pad-top8 filters-pad" style="">
+									<img src="templates/original/images/pref_headers_icon.gif" />
+									<span style="padding-left:3px;">&nbsp;</span><img src="templates/original/images/pref_headers_line.gif" />
+									<br />									
+								</div>
+							</div>
+							<div class="div-highlight toggler"><img src="templates/original/images/language.png" class="sub-title-image" border="0" width="16px" height="16px" />{account_startup_preferences_language}</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">
+									<label for="language" name="label_startup_language" id="label_language" required="0" class="spacer">{account_startup_language}</label>
+								</div>
+								<div class="field-input">
+									<select name="language" class="std-select" id="language" required="0"  message="{account_error_startup_language}">%startup.box.language%</select>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- FIELDS  TAB -->
+				<h4 title=""><span class="tab-index" rel="2">{account_tab_fields_information}</span></h4>				
+				<div id="form-basic-height">
+					<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+						<thead>
+							<tr id="profile-list-row">
+								<td colspan="4" id="profile-list">
+									%profiles.list%
+								</td>
+							</tr>
+							<tr>
+								<td class="">{account_profile_name}</td>
+								<td colspan="3"><input type="text" name="profile_name" id="profile_name" value="%profiles.name%" maxlength="" class="std-textbox" /></td>
+							</tr>
+							<tr>
+								<td width="15%" class="highlight" align="center"><img src="templates/original/images/uncheck.jpg" id="ucuc" class="sub-title-image"  /><span id="ucuctext" class="pointer"> {system_select_unselect_all}</span></td>
+								<td width="15%" class="highlight" align="center">{account_field_order}</td>
+								<td width="40%" class="highlight" align="center">{system_field}</td>
+								<td width="30%" class="highlight" align="center">{account_field_width}</td>								
+							</tr>
+					</table>
+					<ul id="sortable-list">
+						%account.fields.view%
+					</ul>
+				</div>
+				<!-- FILTERS TAB -->
+				<h4 title=""><span class="tab-index" rel="3">{account_tab_filters_information}</span></h4>				
+				<div id="form-basic-height">
+					<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+						<thead>
+							<tr>
+								<td width="70%" class="highlight" align="center">{account_filters_name}</td>
+								<td width="30%" class="highlight" align="center">{account_filters_delete}</td>								
+							</tr>
+							<tr>
+								%filters.list%
+							</tr>
+					</table>
+				</div>
+				<!-- EXPORT PREFERENCES -->
+				<h4 title=""><span class="tab-index" rel="4">{account_tab_export_information}</span></h4>
+				<div id="form-basic-height">
+					<div id="">						
+						<div class="element">
+							<div class="div-highlight toggler"><img src="templates/original/images/icon-excel.png" class="sub-title-image" border="0" width="16px" height="16px" />{account_export_colors}</div>
+							<br class="clear" />
+							<div class="">
+								<span class="font-10"><img src="templates/original/images/info.png" class="sub-title-image" border="0" width="16px" height="16px" />{account_export_info}</span>
+							</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">
+									<label for="colors" name="label_colors" id="label_colors" required="0" class="spacer">{account_export_color_open}</label>
+								</div>
+								<div class="field-input pad-top8">
+										<span id="col1_export_column" name="col1_export_column" class="pointer" style="margin-left:2px;border:1px solid #000;padding:0 55px;">&nbsp;</span>
+								</div>
+							</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">									
+									<label for="colors" name="label_colors" id="label_colors" required="0" class="spacer">{account_export_color_waived}</label>
+								</div>
+								<div class="field-input pad-top8">
+										<span id="col2_export_column" name="col2_export_column" class="pointer" style="margin-left:2px;border:1px solid #000;padding:0 55px;">&nbsp;</span>
+								</div>
+							</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">									
+									<label for="colors" name="label_colors" id="label_colors" required="0" class="spacer">{account_export_color_fixed}</label>
+								</div>
+								<div class="field-input pad-top8">		
+										<span id="col3_export_column" name="col3_export_column" class="pointer" style="margin-left:2px;border:1px solid #000;padding:0 55px;">&nbsp;</span>		
+								</div>
+							</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">									
+									<label for="colors" name="label_colors" id="label_colors" required="0" class="spacer">{account_export_color_deleted}</label>
+								</div>
+								<div class="field-input pad-top8">		
+										<span id="col4_export_column" name="col4_export_column" class="pointer" style="margin-left:2px;border:1px solid #000;padding:0 55px;">&nbsp;</span>		
+								</div>
+							</div>
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">
+									<label for="" name="label_export_fill" id="label_export_fill" required="0" class="spacer">{account_export_fill_type}</label>
+								</div>
+								<div class="field-input pad-top8" style="" id="field-input-label">
+									<input type="radio" id="export_fill_none" name="export_fill" value="%export_fill_none%" %export.export_fill_none% />&nbsp;{account_export_fill_none}
+									<input type="radio" id="export_fill_column" name="export_fill" value="%export_fill_column%" %export.export_fill_column% />&nbsp;{account_export_fill_column}
+									<input type="radio" id="export_fill_row" name="export_fill" value="%export_fill_row%" %export.export_fill_row% />&nbsp;{account_export_fill_row}
+								</div>
+							</div>
+						</div>
+					</div>					
+				</div>
+				<!-- END EXPORT PREFERENCES -->
+				<!-- FILTERS TAB -->
+				<h4 title=""><span class="tab-index" rel="5">{account_tab_issues}</span></h4>		
+				<div id="form-basic-height">
+					<div id="">						
+						<div class="element">
+							<div class="div-highlight toggler"><img src="templates/original/images/mail.png" class="sub-title-image" border="0" width="16px" height="16px" />{account_issues_notifications}</div>					
+							<br class="clear" />
+							<div class="">
+								<div class="field-label">
+									<label for="issues_notifications" name="label_issues_notifications" id="label_issues_notifications" required="0" class="spacer">{account_issues_notifications_enable}</label>
+								</div>
+								<div class="field-input pad-top8" style="" id="field-input-label">									
+									<input type="checkbox" id="issues_notifications" name="issues_notifications" %issues.notifications% />
+								</div>
+							</div>
+						</div>
+					</div>					
+				</div>
+				<!-- END ISSUES TAB -->	
+				<!-- MY PROJECTS TAB -->
+				<h4 title=""><span class="tab-index" rel="6">{account_tab_my_projects}</span></h4>								
+				<div id="form-basic-height">
+					<div style="padding:10px 0 0 10px;background-color:#fcf9ce;border:1px solid #DEDEDE;height:25px;" class="">Click on the checkbox to select the projects you want to <b>remove</b> from your projects list in the home page.</div>
+					<table id="list-table" name="list-table" border="0" width="100%" class="list-table" cellpadding="0" cellspacing="1">
+						<thead>
+							<tr>
+								<td width="12%" class="highlight" align="center">{account_my_projects_add}</td>
+								<td width="22%" class="highlight" align="center">{account_my_projects_vendor}</td>
+								<td width="22%" class="highlight" align="center">{account_my_projects_name}</td>
+								<td width="22%" class="highlight" align="center">{account_my_projects_model_name}</td>
+								<td width="22%" class="highlight" align="center">{account_my_projects_model_number}</td>																
+							</tr>
+							<tr>
+								%myprojects.list%
+							</tr>
+					</table>
+				</div>			
+				<!-- END MY PROJECTS TAB -->
+			</div>
+			<br class="clear" />
+			<div class="">
+				<div id="">
+					<input name="Submit" type="submit" value="{system_button_save}" class="buttons" />
+					<!--<input name="modify_profile" id="modify_profile" type="button" value="{account_button_modify_profile}" class="buttons hide" />-->
+					<input name="save_profile" id="save_profile" type="button" value="{account_button_save_profile}" class="buttons hide" />
+				</div>
+			</div>
+			</form>
+		</fieldset>
+		<div id="loading-indicator"><!-- spanner --></div>
+	</div>
+	<br class="clear" />
+</div>

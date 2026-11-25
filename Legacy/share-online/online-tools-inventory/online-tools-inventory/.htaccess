@@ -1,0 +1,9 @@
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /inventory/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^webservice/(.+)/(.+)/?.*$ webservice.php?module=$1&id=$2 [L]
+</IfModule>

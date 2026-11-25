@@ -1,0 +1,84 @@
+
+name: Static Analysis
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+jobs:
+  prepare:
+    permissions:
+      contents: 'read'
+      id-token: 'write'       
+    uses: telus/ep-cicd-generator/.github/workflows/reusable-pass-sq-scan.yaml@main
+    secrets:
+      gh_idp_project_id: ${{ secrets.GH_IDP_PROJECT_ID }}
+      cdo_eptools_helper_project_id: ${{ secrets.CDO_EPTOOLS_HELPER_PROJECT_ID }}
+
+  # Run SonarQube scan (given that the previous jobs are successful)
+  # sonar-scan:
+  #   runs-on: ubuntu-latest
+  #   needs: [prepare]
+
+  #   permissions:
+  #     contents: 'read'
+      
+  #   steps:
+  #     - id: 'retrieve'
+  #       run: |-
+  #         VAR_FOLDER="tmp_$GITHUB_RUN_ID"
+  #         echo "path=$VAR_FOLDER" >> $GITHUB_OUTPUT
+  #     - uses: actions/download-artifact@v3
+  #       with:
+  #         name: latest
+  #         path: ${{ steps.retrieve.outputs.path }}  
+  #     - id: 'set-a-secret'
+  #       run: |- 
+  #         SECRET_VALUE="$(cat ${{ steps.retrieve.outputs.path }}/latest.txt)"
+  #         echo ::add-mask::$SECRET_VALUE          
+  #         echo "secretvalue=$SECRET_VALUE" >> $GITHUB_OUTPUT
+  #     - name: Clean up
+  #       run: rm -rf ${{ steps.retrieve.outputs.path }}
+  #     - uses: actions/checkout@v3
+  #       with:
+  #         # Disabling shallow clone is recommended for improving relevancy of reporting
+  #         fetch-depth: 0
+
+  #     # Register if a new project (ensure correct branch names in either case)
+  #     - name: Register Project in SonarQube
+  #       uses: telus/cdo-actions-sonarcloud-register@v1
+  #       with:
+  #         sonar_token: ${{ steps.set-a-secret.outputs.secretvalue }}
+
+  #     # Decorate Github PRs with SQ results
+  #     - name: Decorate PRs
+  #       uses: telus/cdo-actions-sonarcloud-decorate-pr@v1
+  #       with:
+  #         sonar_token: ${{ steps.set-a-secret.outputs.secretvalue }}
+
+  #     # Run SonarQube
+  #     - uses: sonarsource/sonarcloud-github-action@master      
+  #       if: ${{github.event_name == 'pull_request'}}
+  #       env:
+  #         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  #         SONAR_TOKEN: ${{ steps.set-a-secret.outputs.secretvalue }}
+  #         SONARCLOUD_URL: 'https://sonarqube.cloudapps.telus.com'
+  #       with:
+  #         args: >
+  #           -Dsonar.links.scm=${{ github.server_url }}/${{ github.repository }}/tree/${{ github.ref }} 
+  #           -Dsonar.links.ci=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} 
+  #           -Dsonar.pullrequest.branch=${{github.head_ref}} 
+  #           -Dsonar.pullrequest.base=${{github.base_ref}} 
+  #     - uses: sonarsource/sonarcloud-github-action@master      
+  #       if: ${{github.event_name == 'push'}}
+  #       env:
+  #         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  #         SONAR_TOKEN: ${{ steps.set-a-secret.outputs.secretvalue }}
+  #         SONARCLOUD_URL: 'https://sonarqube.cloudapps.telus.com'
+  #       with:
+  #         args: >
+  #           -Dsonar.links.scm=${{ github.server_url }}/${{ github.repository }}/tree/${{ github.ref }} 
+  #           -Dsonar.links.ci=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} 
+  #           -Dsonar.branch.name=${{ github.ref_name }}
+

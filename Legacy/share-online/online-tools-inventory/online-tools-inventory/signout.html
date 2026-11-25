@@ -1,0 +1,509 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="en-ca">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Sign-Out Rules and Policies</title>
+<script language = "javascript">
+var proc = new Array()
+proc[0] = 'new device'
+proc[1] = 'signout'
+proc[2] = 'return device'
+proc[3] = 'modules'
+proc[4] = 'UDM'
+proc[5] = 'return date'
+proc[6] = 'change holder'
+proc[7] = 'flash'
+proc[8] = 'defective'
+proc[9] = 'lost'
+proc[10] = 'leaving'
+
+function showit(id)
+{
+
+document.getElementById(id).style.visibility = 'visible'
+//document.getElementById(id).style.position="relative"
+
+}
+function hideit()
+{
+for (var i=0; i < proc.length; i++) {
+document.getElementById(proc[i]).style.visibility = 'hidden'
+}
+}
+
+function go() 
+{
+hideit()
+showit(document.forms("procmenu").D1.value)
+}
+
+</script>
+<style>
+<!--
+ li.MsoNormal
+	{mso-style-parent:"";
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:Arial;
+	margin-left:0cm; margin-right:0cm; margin-top:0cm}
+-->
+
+
+</style>
+</head>
+
+<body onload="showit('signout')" >
+
+<table border="0" cellpadding="0" cellspacing="0" width="653">
+	<!-- MSTableType="layout" -->
+	<tr>
+		<td>
+		<!-- MSCellType="ContentHead" -->
+		<p  ><i><u><b><font face="Arial Rounded MT Bold" size="5">Inventory Procedures and 
+		Policies</font></b></u></i></td>
+	</tr>
+	<tr>
+		<td>
+		<font face="Arial"><b><font color="#800000"><u>Policies</u></font></b> </font>
+		<ol>
+			<li><font face="Arial" size="2">All devices must be inventoried before being tested.</font></li>
+			<li><font face="Arial" size="2">Only those in TD or those working on TD 
+			projects can sign out devices from inventory.</font></li>
+			<li><font face="Arial" size="2">Return dates are <b>mandatory</b> 
+			with a limit of <u><b>one</b></u> year from the sign-out date.&nbsp; 
+			This is for tracking purposes;&nbsp; if the handset is required for 
+			longer than a year, a request to extend the return - at that time - 
+			can be made.</font></li>
+			<li><font face="Arial" size="2">Any device taken out of inventory 
+			must be assigned to a user.</font></li>
+			<li><font face="Arial" size="2">The one who the phone is assigned to in the inventory database 
+			is solely responsible for that unit, if the owner changes hands, the 
+			Inventory Control Administrator <u><b>must</b></u> be notified <i>
+			(see procedure)</i>.<br>
+			*** If the new owner is not part of TD, the unit will <b>not</b> be 
+			reassigned.&nbsp; It is the original owner's responsibility to 
+			retrieve the device<b>.***</b></font></li>
+			<li><font face="Arial" size="2">When changing owners for a handset, 
+			the new owner <u><b>must</b></u> confirm that they have received the 
+			device before the database is updated. (<i>see procedure)</i></font></li>
+			<li><font face="Arial" size="2">When a device is signed-off, sign-off sheet 
+			<u><b>must</b></u> be given to 
+			Maggie Lam</font></li>
+			<li><font face="Arial" size="2">Each team is allowed to keep only <b>
+			one</b> of each production unit as a reference device (<i>see 
+			procedure)</i></font></li>
+			<li><font face="Arial" size="2">Any PDA/RIMs signed out after 
+			certification is complete need to be approved by Alfred Baghouzian</font></li>
+			<li><font face="Arial" size="2">TMSG does <b>not</b> provision the 
+			handsets given out, provisioning is the owner or project prime's 
+			responsibility</font></li>
+		</ol>
+		<p>
+		
+		</p>
+		<form method="POST"  name="procmenu" action="--WEBBOT-SELF--">
+			<!--webbot bot="SaveResults" U-File="fpweb:///_private/form_results.csv" S-Format="TEXT/CSV" S-Label-Fields="TRUE" -->
+			<font face="Arial"><font color="#800000"><b><u>Procedures</u></b></font>:</font>
+			<select size="1" name="D1" onchange="go()">
+			<option value="signout">Steps to Sign-out a Unit</option>
+			<option value="new device" >New PCS Devices</option>
+			<option value="return device">Returning Handsets</option>
+			<option value="Modules">Storing Modules</option>
+			<option value="UDM">Steps to Sign-out UDM/Cait</option>
+			<option value="return date">Extending Return Date</option>
+			<option value="change holder">Changing Holder of Unit</option>
+			<option value="flash">Flashing Units</option>
+			<option value="Defective">Defective Units</option>
+			<option value="lost">Lost Test Units</option>	
+			<option value="leaving">Leaving Employee</option>
+			</select>
+			</form>
+		</td>
+	</tr>
+	<tr>
+		<td valign="top">
+		<!-- MSCellType="ContentBody" -->
+		<div id="signout" style="visibility:hidden;position:absolute" >
+
+		<p class="MsoNormal"><font face="Arial"><b>
+		<span style="color: #333399"><font size="4">Steps to sign-out a 
+		handset/Module/Data device/Data cables</font></span></b></font></p>
+		<hr noshade color="#808080">
+		<p></p>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Fill out 
+			Sign-out form (<a style="color: blue; text-decoration: underline; text-underline: single" href="../Mail/Signout.html">RFTD 
+			handset request form</a>)</span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Prepare a list 
+			of possible back-up handsets </span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Return form to 
+			Angela Liu (Inventory Control Administrator)</span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">You will 
+			receive an email or phone call when the units are ready to be picked 
+			up.</span></li>
+		</ol>
+		<p class="MsoNormal" style="text-indent:18.0pt"><i>
+		<span style="font-size: 11.0pt; color: red">Paper or online form <u>must</u> be filled out for request to be processed</span></i><span style="font-size: 11.0pt">.&nbsp; </span></p>
+		<p class="MsoNormal"><b><span style="font-size: 11.0pt; color: red">TIP</span></b><span style="font-size: 11.0pt">:
+		<b>Keep a copy of the ESN/serial number of the devices you sign out as 
+		reference</b></span>	
+		</p>
+		<p class="MsoNormal"><b><span style="font-size: 11.0pt; color: #FF6600">
+		***NOTE</span><i><span style="font-size: 11.0pt">: For modules, the 
+		whole package must be signed out even if only one part of the module is 
+		being used</span></i></b></p>
+		<p class="MsoNormal"><span style="font-size: 11pt"><b><i>
+		<font color="#FF0000">**NOTE</font>: For reference units, only one 
+		production unit of each type of phone can be held per team.&nbsp; Please 
+		write reference on the sign-out form</i></b></span></p>
+		</div>
+		
+		<div style="visibility:hidden;position:absolute" id="new device">
+		<p class="MsoNormal">
+		<font face="Arial" size="4">
+		<b><span style="color: #333399">
+		New PCS Devices (New Certification device; alpha / beta samples to be 
+		inventoried) </span></b></font></p>
+		<hr noshade color="#808080">
+		<p class="MsoNormal"></p>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Bring new 
+			handsets to Angela Liu to be inventoried and labelled</span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Email
+			<a style="color: blue; text-decoration: underline; text-underline: single" href="mailto:Angela.liu@telus.com">
+			Angela.liu@telus.com</a> with EDF file containing the ESNs, lock codes and model 
+			version (ie: alpha/beta/production) </span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">If phones need 
+			to be assigned to users immediately, send a list detailing: </span>
+			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Name of 
+				user</span></li>
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Quantity 
+				to be assigned to user</span></li>
+			</ol>
+			</li>
+		</ol>
+		<p class="MsoNormal" style="margin-left:30.0pt">
+		<font face="Arial">
+		<span style="font-size: 11.0pt">The phones will be delivered within 1 -2 
+		hours. <b><span style="color:
+fuchsia"><br>
+		&nbsp;</span></b></span><b><span style="font-size: 11.0pt"><br>
+		Users <i><span style="color:red">must</span></i> &nbsp;sign Terminal 
+		Certification Sign-Out form for units that 
+		are delivered to them.</span></b></font></p>
+		</div>
+		
+		<div style="visibility:hidden;position:absolute" id="return device">
+		<p class="MsoNormal"><b><span style="color: #333399">
+		<font size="4" face="Arial">Returning handsets</font></span></b></p>
+		<hr noshade color="#808080">
+		<br>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Ensure all 
+			handsets are <b><i>deactivated</i></b> and <b><i>turned off</i></b>!</span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Return units
+			<b>with chargers</b> by expected return date to Angela</span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">If you are 
+			returning many units, place units in a box with project name the 
+			handsets were used for and # of phones being returned</span></li>
+		</ol>
+		</div>
+		
+		<div style="visibility:hidden;position:absolute"id="modules">
+		<p class="MsoNormal"><font face="Arial" size="4"><b>
+		<span style="color: #333399">
+		Storing Modules </span></b></font></p>
+		<hr noshade color="#808080">
+		<br>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Place all 
+			parts in a box</span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Label box 
+			with:</span>
+ 			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">
+				Project/Module name</span></li>
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">What is 
+				included in the module</span></li>
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Project 
+				Prime name</span></li>
+			</ol>
+			</li>
+		</ol>
+		<p class="MsoNormal" style="margin-left:60.0pt">
+		<span style="font-size: 11.0pt">
+		<a style="color: blue; text-decoration: underline; text-underline: single" href="Module%20template.doc">
+		Template</a></span></p>
+		</div>
+		
+		<div style="visibility:hidden;position:absolute" id="UDM">
+		<p class="MsoNormal"><font face="Arial" size="4"><b>
+		<span style="color: #333399">
+		Steps to sign-out UDM/Cait </span></b></font></p>
+		<hr noshade color="#808080">
+		<br>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Fill out form 
+			(<a style="color: blue; text-decoration: underline; text-underline: single" href="../Mail/Signout.html">Sign Out form</a>)</span></li>
+			<li class="MsoNormal"><span style="font-size: 11.0pt">For Qualcomm 
+			caits or Empowered Network UDM, email: </span>
+			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Maggie Lam<br>
+				Email:
+				<a style="color: blue; text-decoration: underline; text-underline: single" href="mailto:Maggie.Lam@telusmobility.com">
+				Maggie.Lam@telusmobility.com</a></span></li>
+			</ol>
+			</li>
+		</ol>
+		<p class="MsoNormal" style="text-indent:30.0pt">
+		<font face="Arial">
+		<span style="font-size: 11.0pt">For approval</span></font></p>
+		</div>
+		
+		<div style="visibility:hidden;position:absolute;" id="return date">
+		<p class="MsoNormal"><font face="Arial" size="4"><b>
+		<span style="color: #333399">
+		Extending Return Date</span></b></font></p>
+		<hr noshade color="#808080">
+		<br>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">If you want to 
+			extend the expected return date, email:</span>
+ 			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Angela 
+				Liu, Inventory Control Administrator<br>
+				email:&nbsp;
+				<a style="color: blue; text-decoration: underline; text-underline: single" href="mailto:Angela.liu@telus.com">
+				Angela.liu@telus.com</a></span></li>
+			</ol>
+			</li>
+		</ol>
+		
+		<p class="MsoNormal" style="margin-left:18.0pt;text-indent:18.0pt">
+		<font face="Arial">
+		<span style="font-size: 11.0pt">Stating:</span></font></p>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="3" type="1">
+			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">The new 
+				return date</span></li>
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Handset 
+				model names with ESN/Serial Numbers + accessories</span><br>
+				<font face="Arial" style="font-size: 11pt"><i>**If the list of handsets is long, please give the project 
+		name/business case these handsets are being used for</i></font></li>
+			</ol>
+		</ol>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="3" type="1">
+			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="3" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Reason why 
+				you need the extension</span></li>
+			</ol>
+		</ol>
+		<br>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="2" type="1">
+			<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">If request is 
+			denied, please return units according to the original expected 
+			return date</span></li>
+		</ol>
+		
+		<p class="MsoNormal" style="margin-left:18.0pt"><b>
+		<span style="font-size: 11.0pt; color: #FF6600">***NOTE</span></b><span style="font-size: 11.0pt">:&nbsp;
+		<b><i>For PDA/RIM units, if the unit is signed off, extending the return 
+		date requires approval from Alfred Baghouzian.&nbsp; Send an email request to 
+		Alfred Baghouzian and cc Angela Liu.</i></b></span></p>
+</div>
+
+		<div style="visibility:hidden;position:absolute" id="change holder">
+		<p class="MsoNormal"><b><span style="color: #333399">
+		<font size="4" face="Arial">Changing holder of unit</font></span></b></p>
+		<hr noshade color="#808080">
+	<br>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Email: </span>
+			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Angela 
+				Liu, Inventory Control Administrator<br>
+				email:&nbsp;
+				<a style="color: blue; text-decoration: underline; text-underline: single" href="mailto:Angela.liu@telus.com">
+				Angela.liu@telus.com</a></span></li>
+			</ol>
+			</li>
+		</ol>
+		
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="2" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">New Holder 
+				of the Unit</span></li>
+			</ol>
+		</ol>
+		<p class="MsoNormal" style="margin-left:18.0pt;text-indent:13.0pt">
+		<font face="Arial">
+		<span style="font-size: 11.0pt">Stating:</span></font></p>
+		<ol class="MsoNormal" style="text-indent: -18.0pt; margin-left: 78.0pt" start="1" type="a">
+		<li class="msoNormal" style="font-size:11pt">
+		<font face="Arial">Name, contact number, and department of new holder</font>
+		</li>
+		
+		<li class="msoNormal" style="font-size:11pt"><font face="Arial">Handset model with ESN/Serial Numbers + accessories</font></li>
+		
+		<li class="msoNormal" style="font-size:11pt"><font face="Arial">Project name new holder will be using unit for</font></li>
+		<li class="msoNormal" style="font-size:11pt"><font face="Arial">Expected return date</font></li>
+		</ol>
+		<p class="MsoNormal" style="margin-left:18.0pt"><i><b><font face="Arial"><font color="#FF0000">**Note:</font>
+		<font size="2">&nbsp;The change in owners will not be updated until the 
+		new holder confirms that they have received the handset in question.</font></font></b></i></div>
+	
+	<div style="visibility:hidden;position:absolute" id="flash">
+		<p class="MsoNormal"><font face="Arial" size="4"><b>
+		<span style="color: #333399">
+		Flashing Units</span></b></font></p>
+		<hr noshade color="#808080">
+		<br>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm;" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Send an email 
+			to: </span>
+			<ol style="margin-top: 0cm; margin-bottom: 0cm;font-size:11.0pt" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11.0pt"><span style="font-size: 11.0pt">Angela 
+				Liu, Inventory Control Administrator<br>
+				email:
+				<a style="color: blue; text-decoration: underline; text-underline: single" href="mailto:Angela.liu@telus.com">
+				Angela.liu@telus.com</a></span></li>
+			</ol>
+			</li>
+		</ol>
+		
+		<span style="font-size: 11.0pt">
+		<ol class="MsoNormal" style="margin-left:30.0pt;" starts="1" type="a">
+		<font face="Arial">
+		With the following information:</font></p>
+		<li class="MsoNormal" style="text-indent: -41.0pt; margin-left: 72.0pt;font-size:11.0pt" >
+		<font face="Arial">Model name</font></li>
+		<li class="MsoNormal" style="text-indent: -41.0pt; margin-left: 72.0pt;font-size:11.0pt">
+		<font face="Arial">Expected return date</font></li>
+		</ol>
+		</span>
+		<p class="MsoNormal"><b><span style="font-size: 11.0pt; color: #FF6600">
+		***NOTE</span></b><span style="font-size: 11.0pt; color: #FF6600">:&nbsp;
+		</span><b><i><span style="font-size: 11.0pt">When flashing units from 
+		storage, please return these units <span style="color:red">immediately</span> 
+		after they have been upgraded.</span></i></b><span style="font-size: 11.0pt">&nbsp;&nbsp;
+		<b><i>Do not keep them for further testing.&nbsp; If you require some of the 
+		units for testing, you must go through the sign out steps described 
+		above</i>.</b></span></p>
+		<p class="MsoNormal"><b><span style="font-size: 11.0pt">&nbsp;</span></b></p>
+		</div>
+		
+		<div style="visibility:hidden;position:absolute;"  id="defective">
+		<p class="MsoNormal"><b>
+		<span style="color: #333399"><font size="4" face="Arial">Defective Units</font></span></b></p>
+		<hr noshade color="#808080">
+	<br>
+		<p class="MsoNormal"><span style="font-size: 11.0pt">I<font face="Arial">f units are 
+		defective, please send an email with the ESN/Serial number of the unit 
+		and return to Angela.</font></span></p>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Email:</span>
+ 			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Angela 
+				Liu, Inventory Control Administrator<br>
+				email:&nbsp;
+				<a style="color: blue; text-decoration: underline; text-underline: single" href="mailto:Angela.liu@telus.com">
+				Angela.liu@telus.com</a></span></li>
+			</ol>
+			</li>
+		</ol>
+		<p class="MsoNormal" style="margin-left:30.0pt">
+		<font face="Arial">
+		<span style="font-size: 11.0pt">With ESN/Serial Number of the defective 
+		unit</span></font></p>
+		<p style="margin-left:36.0pt">
+		<font face="Arial">
+		<span style="font-size: 11.0pt; font-style:italic">Or </span></font>
+		<p class="MsoNormal" style="margin-left:30.0pt">
+		<font face="Arial">
+		<span style="font-size: 11.0pt">Place a note with the defective unit</span></font></p>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="2" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Return unit to 
+			Angela</span></li>
+		</ol>
+		</div>
+		
+		<div style="visibility:hidden;position:absolute" id="lost">
+		<p class="MsoNormal"><font face="Arial" size="4"><b>
+		<span style="color: #333399">
+		Lost Test Units</span></b></font></p>
+		<hr noshade color="#808080">
+		<br>
+		<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="1">
+			<li class="MsoNormal"><span style="font-size: 11.0pt">Email the 
+			following people with the phone model, ESN, and project name. The 
+			handset will be de-activated immediately. </span>
+			<ol style="margin-top: 0cm; margin-bottom: 0cm" start="1" type="a">
+				<li class="MsoNormal" style="font-size:11pt"><span style="font-size: 11.0pt">Angela 
+				Liu, Inventory Control Administrator<br>
+				email:&nbsp;
+				<a style="color: blue; text-decoration: underline; text-underline: single" href="mailto:Angela.liu@telus.com">
+				Angela.liu@telus.com</a></span></li>
+			</ol>
+			</li>
+		</ol>
+
+		<p class="MsoNormal"><b><span style="font-size: 11.0pt; color: #FF6600">
+		***NOTE:&nbsp; </span><i><span style="font-size: 11.0pt">This procedure only 
+		applies to test units.&nbsp; If the unit and number were not given by RF TD, 
+		please notify SPOC to flag the phone in Knowbility.</span></i></b></p>
+		</div>
+		
+		<div style="visibility:hidden;position:absolute" id="leaving">
+		<p class="MsoNormal"><font face="Arial" size="4"><b>
+		<span style="color: #333399">
+		Leaving Employee</span></b></font></p>
+		<hr noshade color="#808080">
+		
+			<p><font face="Arial"><span style="font-size: 11pt">Support Person 
+			must:</p>
+		<ol>
+			<li> </span>Send an email to Angela.Liu@telus.com, requesting a 
+			report on all the handsets assigned to the leaving employee</li>
+			<li>Ensure employee returns all handsets (double check with the 
+			report given)</li>
+			<li>If assigning handsets to other employees (employees must be a 
+			member of RFTD), send an email to:</li>
+			<ol type=a>
+			<li><span style="font-size: 11.0pt">Angela 
+				Liu, Inventory Control Administrator<br>email:&nbsp;
+				<a style="color: blue; text-decoration: underline; text-underline: single" href="mailto:Angela.liu@telus.com">Angela.liu@telus.com</a></span></li>
+			<li>
+			<p><span style="font-size: 11pt">Employee handset will be assigned to
+			</span></p></li>
+		</ol>
+		<p><span style="font-size: 11pt">detailing:<br>
+		<br>
+		<ol type="a" start="a">
+		<li>Model and ESN</li>		
+		<li>Employee name</li>
+		<li>New date of return</li>
+		<li>Project<br>
+		<i><b>**Employee must confirm that they have the handset</b></i></li>
+		</ol>
+		<br>
+		
+		<li> Return all other handsets to Angela, if any handsets were 
+		not returned by the employee leaving please send an email to Angela Liu 
+	    with:</li>
+		<ol type=a start=a><li>Model</li>
+		<li>ESN</li></ol></span>
+		<p class="MsoNormal" style="margin-left:60.0pt">&nbsp;</p>
+		<p class="MsoNormal"><b><span style="font-size: 11.0pt; color: #FF6600"></div>
+		</td>
+		
+		</tr>
+	<tr>
+		<td >&nbsp;</td>
+	</tr>
+</table>
+
+</body>
+
+</html>

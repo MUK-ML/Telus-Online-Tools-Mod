@@ -1,0 +1,9 @@
+<tr id="row" rel="%user.id%" class="%system.class%">
+	<td>%user.email%</td>
+	<td>%user.firstname% %user.lastname%</td>
+	<td>%user.group%</td>
+	<td align="center">%user.enabled%</td>
+	<td align="center">%user.issues%</td>
+	<td align="center"><a href="%system.siteurl%?module=users&action=edit&userId=%user.id%&page=%system.page%" class="" title="{users_message_edit} '%user.firstname% %user.lastname%'"><img src="templates/original/images/edit.png" width="16" height="16" border="0" /></a></td>
+	<td align="center"><a href="%system.siteurl%?module=users&action=delete&userId=%user.id%&page=%system.page%&token=%token%" class="confirm" title="{users_message_delete} '%user.firstname% %user.lastname%'"><img src="templates/original/images/delete.png" width="16" height="16" border="0" /></a></td>
+</tr>

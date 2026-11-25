@@ -1,0 +1,155 @@
+# Sample workflow from the Engineering Productivity team.
+# Deploy your application to Google Kubernetes Engine using Cloud Deploy
+# You must have enabled GitHub Actions for your Google Cloud Project as part of the cloud onboarding process to use this workflow.
+name: Cloud Deploy
+on:
+  push:
+    branches: main
+  workflow_dispatch:
+
+env:
+  # Your Google Cloud Non-Prod Project
+  PROJECT_ID: cto-ts-sandd-toolsets-np-70ef
+  
+  # Your Cloud Deploy pipeline name, as defined in clouddeploy.yaml metadata.name for kind:DeliveryPipeline
+  DELIVERY_PIPELINE_NAME: trpms
+  
+  # The Google Cloud Region where you want to deploy; you likely don't have to change this
+  REGION: northamerica-northeast1
+
+  CLUSTER_NAME: private-onlinetools-np
+  
+jobs:
+  cloud-deploy:
+    name: cloud deploy
+    runs-on: [ubuntu-latest]
+    permissions:
+      contents: 'write'
+      pull-requests: 'write'
+      id-token: 'write'
+    steps:
+      # Print EP Banner (totally unnecessary but fun)
+      - name: "Hello action"
+        uses: telus/action-print-unicorn@v1.0
+        
+      # Check out your GitHub repo into the container executing these steps
+      - name: "Cloning repo"
+        uses: actions/checkout@v3
+      
+      # This action follows Semver and automatically bumps your version according to your commit history
+      - id: tagging
+        uses: telus/cdo-actions-github-tag@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          release_branches: master,main
+
+      # We reformat it to match Cloud Deploy's naming convention
+      # Sometimes the output action creates a tag with the branch name which is too long for Cloud Deploy
+      # even though some names are shorter than 63 characters, Cloud Deploy appends 10+ characters to release names (to-<target>-0000)
+      # failing the action with ERROR: (gcloud.deploy.releases.create) INVALID_ARGUMENT
+      # we try to avoid it by trimming the string to 45 characters, but it might not work if you branch name is too long
+      # so take this into account and modify the inputs accordingly https://github.com/telus/cdo-actions-github-tag
+      - name: "Reformat TAG"
+        id: release
+        run: echo "new_tag=$(echo ${TAG//[._]/-} | awk  '{print tolower($0)}' | head -c 40)" >> $GITHUB_OUTPUT
+        env: 
+          TAG: ${{ steps.tagging.outputs.new_tag }}
+          # DB_HOST: ${{ secrets.DB_HOST }}
+          # DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          # DB_PORT: ${{ secrets.DB_PORT }}
+          # DB_NAME_TRP: ${{ secrets.DB_NAME_TRP }}
+          # DB_NAME_SL: ${{ secrets.DB_NAME_SL }}
+      # Authenticate to the Google Cloud platform using Workload Identity Federation, the most secure and preferred
+      # way to connect to our Google Cloud Platform from GitHub.
+      # The workload_identity_provider is managed for the entire cluster and you don't need to worry about it.
+      # The service_account must be setup within your Google Project. This is done by the Cloud CoE as part of
+      # project onboarding, so you don't need to worry about it beyond enabling GitHub actions as part of your
+      # Google Cloud project onboarding request.
+      - id: auth
+        name: Authenticate to Google using WIF
+        uses: google-github-actions/auth@v0
+        with:
+          workload_identity_provider: ${{ secrets.CDO_WORKLOAD_IDENTITY_PROVIDER_GCP }} 
+          service_account:  'cicd-service-account@${{ env.PROJECT_ID }}.iam.gserviceaccount.com'
+          project_id:  ${{ env.PROJECT_ID }}
+          token_format: 'access_token'
+      
+      # The GCloud CLI must be installed and configured in the container to enable subsequent steps
+      - name: Setup gcloud CLI
+        uses: google-github-actions/setup-gcloud@v1
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+          install_components: 'skaffold'
+
+      # Configure docker authorization for access to the Google Artifact Registry
+      - name: Configure Docker
+        run: |-
+          gcloud --quiet auth configure-docker northamerica-northeast1-docker.pkg.dev
+          
+      # Set up Cloud Deploy in your project following the definition in your clouddeploy.yaml file
+      - name: Create or update Cloud Deploy Pipeline
+        run: |-
+          gcloud deploy apply --file cicd/deployment/clouddeploy.yaml --region $REGION --project $PROJECT_ID
+          
+      # Build your application image following the specified profile as defined in your skaffold.yaml file
+      - name: Skaffold build
+        run: |-
+           skaffold build -f cicd/deployment/skaffold.yaml --file-output artifacts.json --tag $TAG 
+        env:
+          TAG: ${{ steps.tagging.outputs.new_tag }}
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_USERNAME: ${{ secrets.DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME_TRPMS: ${{ secrets.DB_NAME_TRPMS }}
+          DB_NAME_SL: ${{ secrets.DB_NAME_SL }}
+          DOMAIN_URL: ${{ secrets.DOMAIN_URL }}
+          DOMAIN_NAME: ${{ secrets.DOMAIN_NAME }}
+          PROJECT_ID: ${{ secrets.PROJECT_ID }}
+          BUCKET_NAME: ${{ secrets.BUCKET_NAME }}
+          
+      # - name: Authenticate with GKE
+      #   id: get-gke-credentials
+      #   uses: google-github-actions/get-gke-credentials@v1
+      #   with:
+      #     cluster_name: ${{ env.CLUSTER_NAME }}
+      #     location: northamerica-northeast1
+      #     project_id: ${{ env.PROJECT_ID }}          
+      # Initiate deployment following the pipeline definition from your clouddeploy.yaml file
+      - name: Create release to dev
+        id: create_release_dev
+        uses: "telus/cdo-actions-cloud-deploy@v1"
+        with:
+          action: "create-release"
+          delivery_pipeline: ${{ env.DELIVERY_PIPELINE_NAME }}
+          release_name: release-${{ steps.release.outputs.new_tag }}
+          region: ${{env.REGION}} 
+          gcs_source_staging_dir: gs://${{ env.PROJECT_ID}}_clouddeploy/source 
+          images: applications/trpms=northamerica-northeast1-docker.pkg.dev/cto-ts-sandd-toolsets-np-70ef/applications/trpms:${{steps.tagging.outputs.new_tag}}
+          target_id: dev
+          skaffold_file: cicd/deployment/skaffold.yaml
+      # Continually poll Cloud Deploy to check on the status of your deployment and pull results back into GitHub
+      - name: Check status
+        id: status_check_dev
+        uses: 'telus/cdo-actions-cloud-deploy-rollout-status@v1'
+        with:
+          delivery_pipeline: ${{env.DELIVERY_PIPELINE_NAME }}
+          release_name: release-${{ steps.release.outputs.new_tag }} 
+          target_id: dev
+      # Continue to ST of release is successful
+      # - name: Promote Release to Production
+      #   id: promote_release_pr
+      #   uses: "telus/cdo-actions-cloud-deploy@v1"
+      #   with:
+      #     action: "promote-release"
+      #     delivery_pipeline: ${{ env.DELIVERY_PIPELINE_NAME }}
+      #     release_name: release-${{ steps.release.outputs.new_tag }} 
+      #     target_id: pr
+      # # Continually poll Cloud Deploy to check on the status of your deployment to staging and pull results back into GitHub
+      # - name: Check status
+      #   id: status_check_staging
+      #   uses: "telus/cdo-actions-cloud-deploy-rollout-status@v1"
+      #   with:
+      #     delivery_pipeline: ${{ env.DELIVERY_PIPELINE_NAME }}
+      #     release_name: release-${{ steps.release.outputs.new_tag }} 
+      #     target_id: st

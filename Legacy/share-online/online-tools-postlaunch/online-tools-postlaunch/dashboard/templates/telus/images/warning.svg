@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Warning">
+  <path d="M8 1.5L15.2 14.5A1 1 0 0 1 14.3 16H1.7a1 1 0 0 1-.9-1.5L8 1.5z" fill="#f4c542"/>
+  <path d="M8 4.2a.9.9 0 0 1 .9.9v4.1a.9.9 0 0 1-1.8 0V5.1A.9.9 0 0 1 8 4.2z" fill="#5a3a00"/>
+  <circle cx="8" cy="11.8" r="1.1" fill="#5a3a00"/>
+</svg>

@@ -1,0 +1,203 @@
+/**
+ * FancyUpload Showcase
+ *
+ * @license		MIT License
+ * @author		Harald Kirschner <mail [at] digitarald [dot] de>
+ * @copyright	Authors
+ */
+var fileId = 0;
+window.addEvent('domready', function() { // wait for the content
+	
+	// Attachment toolbar
+	/*var myFx = new Fx.Slide('atatchments', {
+		duration: 500,
+		transition: Fx.Transitions.Pow.easeOut
+	});
+	// 
+	$('attach-bar').addEvent('click', function() {
+		myFx.toggle();		
+	});*/
+	
+	var myInfoArray = [];
+	var myURI = new URI(window.location.href);	
+	var SID = document.getElementById('current_SID').value;
+	url = myURI.get('scheme') +'://'+ myURI.get('host')+''+ myURI.get('directory')+''+ myURI.get('file');
+	//url = 'https://'+ myURI.get('host')+''+ myURI.get('directory')+''+ myURI.get('file');
+	// our uploader instance 	
+	/*
+	var up = new FancyUpload2($('attach-status'), $('attach-list'), { // options object
+		// we console.log infos, remove that in production!!
+		verbose: false,
+		// Append Session vars
+		appendCookieData:true,		
+		// url is read from the form, so you just have to change one place
+		url: url+'?module=issues&action=upload&SID='+SID,		
+		// path to the SWF file
+		path: 'javascript/fancyupload/Swiff.Uploader.swf',
+		//policyFile:myURI.get('scheme') +'://'+ myURI.get('host')+'/crossdomain.xml',
+		// remove that line to select all files, or edit it, add more items
+		//typeFilter: {
+			//'Documents (*.jpg, *.doc, *.xls, *.pdf, *.txt, *.csv, *.isf, *.zip, *.rar)': '*.jpg; *.doc; *.xls; *.pdf; *.txt; *.csv; *.isf; *.zip; *.rar'
+		//},
+		// Max file size
+		fileSizeMax: 300 * 1024 * 1024,		
+		// Max file count
+		fileListMax:5,
+		// this is our browse button, *target* is overlayed with the Flash movie
+		target: 'attach-browse',		
+		// graceful degradation, onLoad is only called if all went well with Flash
+		onLoad: function() {
+			$('attach-status').removeClass('hide'); // we show the actual UI
+			if($defined($('attach-fallback'))) $('attach-fallback').destroy(); // ... and hide the plain form
+			//$('attach-fallback').destroy(); // ... and hide the plain form
+			// We relay the interactions with the overlayed flash to the link
+			this.target.addEvents({
+				click: function() {
+					return false;
+				},
+				mouseenter: function() {
+					this.addClass('hover');
+				},
+				mouseleave: function() {
+					this.removeClass('hover');
+					this.blur();
+				},
+				mousedown: function() {
+					this.focus();
+				}
+			});
+
+			// Interactions for the 2 other buttons			
+			$('attach-clear').addEvent('click', function() {
+				up.remove(); // remove all files
+				// Remove all files from database as well with ajax request
+				return false;
+			});
+
+			$('attach-upload').addEvent('click', function() {
+				up.start(); // start upload
+				return false;
+			});
+		},		
+		// Edit the following lines, it is your custom event handling		
+		//
+		// Is called when files were not added, "files" is an array of invalid File classes.
+		// 
+		// This creates a list of error elements directly in the file list, which
+		// hide on click.
+		// 
+		onSelectFail: function(files) {
+			files.each(function(file) {
+				new Element('li', {
+					'class': 'validation-error',
+					html: file.validationErrorMessage || file.validationError,
+					title: MooTools.lang.get('FancyUpload', 'removeTitle'),
+					events: {
+						click: function() {
+							this.destroy();
+						}
+					}
+				}).inject(this.list, 'top');
+			}, this);
+		},		
+		//
+		// This one was directly in FancyUpload2 before, the event makes it
+		// easier for you, to add your own response handling (you probably want
+		// to send something else than JSON or different items).
+		//
+		onFileSuccess: function(file, response) {
+			var json = new Hash(JSON.decode(response, true) || {});
+			if (json.get('status') == '1') {
+				file.element.addClass('file-success');
+				file.info.set('html', '<strong>File was uploaded.</strong>');
+				
+				// Collect file info hash in an array
+				myInfoArray.include(json.get('hash'));				
+			} else {
+				file.element.addClass('file-failed');
+				file.info.set('html', '<strong>An error occured:</strong> ' + (json.get('error') ? (json.get('error')) : response));
+			}			
+		},		
+		//
+		// onFail is called when the Flash movie got bashed by some browser plugin
+		// like Adblock or Flashblock.
+		//
+		onFail: function(error) {
+			switch (error) {
+				case 'hidden': // works after enabling the movie and clicking refresh
+					alert('To enable the embedded uploader, unblock it in your browser and refresh (see Adblock).');
+					break;
+				case 'blocked': // This no *full* fail, it works after the user clicks the button
+					alert('To enable the embedded uploader, enable the blocked Flash movie (see Flashblock).');
+					break;
+				case 'empty': // Oh oh, wrong path
+					//alert('A required file was not found, please be patient and we fix this.');
+					break;
+				case 'flash': // no flash 9+ :(
+					alert('To enable the embedded uploader, install the latest Adobe Flash plugin.')
+			}
+		},
+		//
+		//
+		//
+		onFileRemove: function(file) {
+			// Make some AJAX to delete file from server if it exists.
+			//if(  ){
+				//myArray.erase(item);
+			//}
+		} 		
+	});
+	*/
+	
+	//We can use one Request object many times.
+	var req = new Request({
+
+		url: 'index.php?module=attachments&action=delete',
+
+		onSuccess: function(response){
+			var response = JSON.decode(response);
+			if( response === 0 || response=='undefined' ){
+				alert('Could not find the requested data');
+				return false;
+			}
+			
+			if( response.status ){
+				//alert(response.file)
+				return true;
+			}else{
+				alert(response.error);
+				return false;
+			}
+		},
+		// Our request will most likely succeed, but just in case, we'll add an
+		// onFailure method which will let the user know what happened.
+		onFailure: function(){
+			alert('Could not find the requested data');
+			return false;
+		}		
+	});	
+	// Remove buttons for attachments on server
+	$$('.file-remove-db').each(function(el) {
+		el.addEvent('click',function() {
+			if( req.send('fileId='+el.get('rel')) ){
+				new Fx.Reveal(el.getParent('li'),{
+						duration:300,
+						onComplete: function() {
+							el.getParent('li').dispose();
+						}
+				}).dissolve();
+			}
+		});	
+	});	
+	
+	// file browser trigger
+	$('browse-files').addEvent('click', function() {
+		document.getElementById('Filedata').click();
+		return false;
+	});
+	// file upload trigger
+	$('start-upload').addEvent('click', function() {
+		document.getElementById('UploadFileBtn').click();
+		return false;
+	});
+});

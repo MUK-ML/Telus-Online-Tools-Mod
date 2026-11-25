@@ -1,0 +1,918 @@
+/**
+* @ignore
+* $Id: issues-framework-1.0.0.telus 242 2015-01-28 16:56:37Z x119808 $
+* Main javascript file for validation, uses mootools library
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		Issues Tracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+// Patterns
+var message = '';
+var formValidationMasks = new Array();
+formValidationMasks['email'] = /\b[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}\b/gi;	// Email
+formValidationMasks['numeric'] = /^[0-9]+$/gi;	// Numeric
+formValidationMasks['date'] = /^\d{1,2}(\-|\/|\.)\d{1,2}\1\d{4}$/; //Date
+// Add functions after domready
+window.addEvent('domready', function() {
+	// Load extra CSS depending on screen height
+	if(screen.height >= '900'){
+		getcss('templates/original/css/application-1024.css');		
+	}	
+	// Creates the toogle listener for the message
+	toggleOmatic();	
+	// Help click
+	if($defined($('help'))){
+		$('help').addEvent('click', function(e) {
+			e.stop();		
+			href = $('help');		
+			mywindow = window.open(href,'Help','scrollbars=1,status=0,toolbar=0,location=0,menubar=0,directories=0,resizable=1,height=900,width=600');
+			mywindow.moveTo(0,0);
+		});
+	}
+	/* Tool Tips */
+	//store titles and text
+	$$('.Tips').each(function(element,index) {
+		var content = element.get('title').split('::');
+		element.store('tip:title', content[0]);
+		element.store('tip:text', content[1]);
+	});
+	/**/
+	var tips = new Tips('.Tips', {
+		fixed: true
+	});	
+	// Search form
+	if($defined($('quicksearch'))){
+		var searchBox = $('searchtext');
+		$.urlParam = function(name){
+			var results = new RegExp('[\\?&]' + name + '=([^&#]*)').exec(window.location.href);
+			if (!results)
+				return 0;
+			else
+				return results[1];
+		}
+		var module = $.urlParam('module');
+		var default_text;
+		if (module == 'projects') {
+			default_text = 'Vendor / Project Name';	
+		}
+		else {
+			default_text = 'Issue number(s) / Keywords';	
+		}
+		searchBox.value = default_text;	
+		$('quicksearch').addEvent('submit', function(e) {
+			e.stop();
+			if( searchBox.value=='' || searchBox.value==default_text){
+				alert('Please enter a search term.');
+				searchBox.select();
+				return false;
+			}
+			//Send the form.
+			this.submit();
+		});		
+		// Search Box
+		searchBox.addEvent('blur', function(e) {
+			if( this.value=='' )
+				this.value=default_text;
+		});	
+		// Search Box
+		searchBox.addEvent('focus', function(e) {
+			this.value='';
+		});
+	}
+	// For confirm messages
+	$$('.confirm').addEvent('click',function(e){
+		var msg=this.title?'Are you sure you would like to: '+this.title+'?':'Are you sure?';
+		if(!confirm(msg)) e.stop();
+	});		
+	/* User Notification */
+	var roar = new Roar({
+		position: 'lowerRight',
+		duration: 0,
+		onHide: function() {			
+		}
+	});		
+	/* Periodicaly request */
+	/*
+	var requestLoop = new Request({
+		url: 'index.php?module=notifications&action=main&ajax=1',
+		method: 'post',
+		update: 'refresh-me',
+		onComplete: function(response) {
+			var json = new Hash(JSON.decode(response, true) || {});
+			//roar.empty();
+			if(json.status==true){
+				roar.empty();
+				roar.alert('New Message Received',json.message);
+			}
+		}
+	}).send();
+	*/
+	//requestLoop.send.bind(requestLoop).periodical(100000);
+	//requestLoop.send.bind(requestLoop).periodical(50000);
+});
+/**
+* Get a CSS file an attach it to HEAD document
+*/
+function getcss(cssfile){
+	loadcss = document.createElement('link')	
+	loadcss.setAttribute("rel", "stylesheet")
+	loadcss.setAttribute("type", "text/css")
+	loadcss.setAttribute("href", cssfile)
+	loadcss.setAttribute("media", "all")
+	document.getElementsByTagName("head")[0].appendChild(loadcss)
+}
+/**
+* Validate required fields
+*  Set the message container
+*/
+function validateForm(){
+	var isError = false;
+	var log = $('loading-indicator').empty();
+	var inputs = $(document.body).getElements('input');
+	var selects= $(document.body).getElements('select');
+	var textareas= $(document.body).getElements('textarea');
+	var allInputs = inputs.concat(selects,textareas);
+
+	// if we want to disable javascript validation
+	// return true;
+	//	
+	for(i=0;i<allInputs.length;i++) {
+		if( $(allInputs[i]).get('required')=='1'){
+			if( allInputs[i].get('type')=='textarea' || allInputs[i].get('type')=='text' ){
+				$(allInputs[i]).set('value',$(allInputs[i]).get('value').trim());
+			}
+			if ( $(allInputs[i]).get('value')=='' ){
+				// If we do not have a message set on the html we grab the label text and create the predefined error message
+				if ( $(allInputs[i]).get('message') != '' && $(allInputs[i]).get('message') != null ){
+					message = $(allInputs[i]).get('message');
+				}else{
+					if( $('label_'+$(allInputs[i]).get('name')) ){
+						myLabel = $('label_'+$(allInputs[i]).get('name'));
+						message = sprintf(js_lang_error_prepend,myLabel.innerHTML);
+					}else{
+						 message = sprintf(js_lang_error_prepend,$(allInputs[i]).get('name'));
+					}					
+				}
+				isError = true;
+			}
+			// Just get if the object has a mask
+			if( !isError )
+				//isError = getMask( allInputs[i] );
+			// Now check the min lenght
+			if( ( $(allInputs[i]).get('minlength')>allInputs[i].value.length) && !isError ){
+				message = sprintf(js_lang_error_minlenght,$(allInputs[i]).get('minlength'));
+				isError = true;
+			}
+			// Select type control?
+			if( (allInputs[i].get('type') == 'select' || allInputs[i].get('type')=='select-one') && !isError ){
+				if( !allInputs[i].value || allInputs[i].value==0 ){
+					if ( $(allInputs[i]).get('message') != '' && $(allInputs[i]).get('message') != null ){
+						message = $(allInputs[i]).get('message');
+					}else{
+						if( $('label_'+$(allInputs[i]).get('name')) ){
+							myLabel = $('label_'+$(allInputs[i]).get('name'));
+							message = sprintf(js_lang_error_prepend,myLabel.innerHTML);
+						}else{
+							 message = sprintf(js_lang_error_prepend,$(allInputs[i]).get('name'));
+						}
+					}					
+					
+					isError = true;			
+				}
+			}
+		}else{ // Is not required, but maybe it needs validation if is not empty
+			if ( $(allInputs[i]).get('value')!='' && allInputs[i].name != '' ){
+				//isError = getMask( allInputs[i] );
+			}
+		}
+		if( isError ){
+			alert(message);
+			allInputs[i].focus();
+			if( (allInputs[i].get('type') == 'text' || allInputs[i].get('type')=='password') )
+				allInputs[i].select();
+			return false;
+		}
+	}
+	// Remove error class
+	log.removeClass('standard-error');
+	return true;
+}
+/**
+* Get the mask for any input and return true if an error is found
+*/
+function getMask( obj ){
+	var maskError = new Array();
+	maskError['email'] 		= 'Invalid email format.';
+	maskError['numeric'] 	= js_lang_error_numeric;
+	maskError['date'] 		= 'Invalid date format.';
+
+	if ( obj.get('mask') && !obj.value.match(formValidationMasks[obj.get('mask')])){
+		message = maskError[obj.get('mask')];
+		return true;
+	}
+	if( obj.get('freemask') ){
+		var tmpMask = obj.get('freemask');
+		tmpMask = tmpMask.replace(/-/g,'\\-');
+		tmpMask = tmpMask.replace(/S/g,'[A-Z]');
+		tmpMask = tmpMask.replace(/N/g,'[0-9]');
+		tmpMask = eval("/^" + tmpMask + "$/gi");
+		if(!obj.value.match(tmpMask)){
+			message = js_lang_error_freemask;
+			return true;
+		}
+	}	
+	if( obj.get('regexpPattern') ){
+		var tmpMask = eval(obj.get('regexpPattern'));
+		if(!obj.value.match(tmpMask)){
+			message = js_lang_error_freemask;
+			return true;
+		}
+	}
+}
+/**
+* Set all the required fields with the class provided and also adds a *
+*/
+function setRequiredFields(){
+	var labels = $(document.body).getElements('label');
+	for(i=0;i<labels.length;i++) {
+		if( $(labels[i]).get('required')=='1' ){
+			$(labels[i]).addClass('required-field');
+			$(labels[i]).appendText('* ','top');
+		}		
+	}
+}
+/**
+* Toggles a div
+*/
+var toggleOmatic = function() {
+	var toggleAll = $(document.body).getElements('[class$=_toggle]');
+	toggleAll.each(function(item){
+		item.setStyle('cursor', 'pointer');
+		var toggleAllClass = item.getProperty('class');
+		toggleAllClass = toggleAllClass.replace("_toggle", "");
+		var slideAllClass = toggleAllClass + "_slide";
+		var slideAll = $(document.body).getElements('.' + slideAllClass);
+		//slideAll.slide('hide');
+		$(item).addEvent('click', function(){
+			slideAll.slide();
+			$(item).destroy();
+		});
+	});
+}
+/*Search functions*/
+/**
+ * 
+ */
+function doQuickSearch(){
+	var txtObj = window.document.quicksearch.searchtext; 
+	
+	if( txtObj.value=='Quick Search' || txtObj.value=='' ){
+		alert('Please enter a search term.');
+		txtObj.select();
+		return false;
+	}
+	return true;
+}
+/**
+ * 
+ * @return
+ */
+function setSearchText(obj,type){
+	if (type=='set') 
+		obj.className = "intext-enabled";
+	else
+		obj.className = "intext";
+	
+	if( window.document.quicksearch.searchtext.value=='Quick Search' || window.document.quicksearch.searchtext.value=='' ){
+		obj.select();
+	}
+	return true;
+}
+/**
+* Technical Impact
+* impact / prob
+*/
+var technicalImpact_0_0 = 0;
+var technicalImpact_0_1 = 0;
+var technicalImpact_1_0 = 0;
+var technicalImpact_1_1 = 4; //LL
+var technicalImpact_1_2 = 3; //LM
+var technicalImpact_1_3 = 3; //LH
+var technicalImpact_2_1 = 3; //ML
+var technicalImpact_2_2 = 2; //MM
+var technicalImpact_2_3 = 1; //MH
+var technicalImpact_3_1 = 2; //HL
+var technicalImpact_3_2 = 1; //HM
+var technicalImpact_3_3 = 1; //HH
+/**
+ * TELUS Impact (Priority)
+ * impact / telus impact
+ * Notes: 3 = High 
+ *				2 = Medium
+ *				1 = Low
+ */
+var telusImpact_1_1 = 4;
+var telusImpact_1_2 = 3;
+var telusImpact_1_3 = 3;
+var telusImpact_2_1 = 3;
+var telusImpact_2_2 = 2;
+var telusImpact_2_3 = 2;
+var telusImpact_3_1 = 3;
+var telusImpact_3_2 = 2;
+var telusImpact_3_3 = 1;
+/**
+ * SimpleTabs - Unobtrusive Tabs with Ajax
+ *
+ * @example
+ *
+ *	var tabs = new SimpleTabs($('tab-element'), {
+ * 		selector: 'h2.tab-tab'
+ *	});
+ *
+ * @version		1.0
+ *
+ * @license		MIT License
+ * @author		Harald Kirschner <mail [at] digitarald.de>
+ * @copyright	2007 Author
+ */
+var SimpleTabs = new Class({
+	Implements: [Events, Options],
+
+	/**
+	 * Options
+	 */
+	options: {
+		show: 0,
+		selector: '.tab-tab',
+		classWrapper: 'tab-wrapper',
+		classMenu: 'tab-menu',
+		classContainer: 'tab-container',
+		onSelect: function(toggle, container, index) {
+			toggle.addClass('tab-selected');
+			container.setStyle('display', '');
+		},
+		onDeselect: function(toggle, container, index) {
+			toggle.removeClass('tab-selected');
+			container.setStyle('display', 'none');
+		},
+		onRequest: function(toggle, container, index) {
+			container.addClass('tab-ajax-loading');
+		},
+		onComplete: function(toggle, container, index) {
+			container.removeClass('tab-ajax-loading');
+		},
+		onFailure: function(toggle, container, index) {
+			container.removeClass('tab-ajax-loading');
+		},
+		onAdded: Class.empty,
+		getContent: null,
+		ajaxOptions: {},
+		cache: true,
+		/*By alex*/
+		classHide:'hide'
+	},
+
+	/**
+	 * Constructor
+	 *
+	 * @param {Element} The parent Element that holds the tab elements
+	 * @param {Object} Options
+	 */
+	initialize: function(element, options) {
+		this.element = $(element);
+		this.setOptions(options);
+		this.selected = null;
+		this.build();
+	},
+
+	build: function() {
+		this.tabs = [];
+		this.menu = new Element('ul', {'class': this.options.classMenu});
+		this.wrapper = new Element('div', {'class': this.options.classWrapper});
+
+		this.element.getElements(this.options.selector).each(function(el) {
+			var content = el.get('href') || (this.options.getContent ? this.options.getContent.call(this, el) : el.getNext());
+			if( el.get('class') != this.options.classHide)
+				this.addTab(el.innerHTML, el.title || el.innerHTML, content);
+		}, this);
+		this.element.empty().adopt(this.menu, this.wrapper);
+
+		if (this.tabs.length) this.select(this.options.show);
+	},
+
+	/**
+	 * Add a new tab at the end of the tab menu
+	 *
+	 * @param {String} inner Text
+	 * @param {String} Title
+	 * @param {Element|String} Content Element or URL for Ajax
+	 */
+	addTab: function(text, title, content) {
+		var grab = $(content);
+		var container = (grab || new Element('div'))
+			.setStyle('display', 'none')
+			.addClass(this.options.classContainer)
+			.inject(this.wrapper);
+		var pos = this.tabs.length;
+		var evt = (this.options.hover) ? 'mouseenter' : 'click';
+		var tab = {
+			container: container,
+			toggle: new Element('li').grab(new Element('a', {
+				href: '#'/*,
+				title: title*/
+			}).grab(
+				new Element('span', {html: text})
+			)).addEvent(evt, this.onClick.bindWithEvent(this, [pos])).inject(this.menu)
+		};
+		if (!grab && $type(content) == 'string') tab.url = content;
+		this.tabs.push(tab);
+		return this.fireEvent('onAdded', [tab.toggle, tab.container, pos]);
+	},
+
+	onClick: function(evt, index) {
+		this.select(index);
+		return false;
+	},
+
+	/**
+	 * Select the tab via tab-index
+	 *
+	 * @param {Number} Tab-index
+	 */
+	select: function(index) {
+		//var cookie = Cookie.write('selectedTab', index, {duration: 30});
+		if (this.selected === index || !this.tabs[index]) return this;
+		if (this.ajax) this.ajax.cancel().removeEvents();
+		var tab = this.tabs[index];
+		var params = [tab.toggle, tab.container, index];
+		if (this.selected !== null) {
+			var current = this.tabs[this.selected];
+			if (this.ajax && this.ajax.running) this.ajax.cancel();
+			params.extend([current.toggle, current.container, this.selected]);
+			this.fireEvent('onDeselect', [current.toggle, current.container, this.selected]);
+		}
+		this.fireEvent('onSelect', params);
+		if (tab.url && (!tab.loaded || !this.options.cache)) {
+			this.ajax = this.ajax || new Request.HTML();
+			this.ajax.setOptions({
+				url: tab.url,
+				method: 'get',
+				update: tab.container,
+				onFailure: this.fireEvent.pass(['onFailure', params], this),
+				onComplete: function(resp) {
+					tab.loaded = true;
+					this.fireEvent('onComplete', params);
+				}.bind(this)
+			}).setOptions(this.options.ajaxOptions);
+			this.ajax.send();
+			this.fireEvent('onRequest', params);
+		}
+		this.selected = index;
+		return this;
+	}
+});
+/**
+ * ArrowsMenu - Creates and show menu headers for filtering and ordering
+ *
+ * @example
+ *
+ *	var myHeaders = new HeaderMenus('class-name', {
+ *	options
+ *	});
+ *
+ * @version		1.0
+ *
+ * @author		Alexander Guevara <Alexander.Guevara [at] telus.com>
+ * @copyright	2009 Author
+ */
+var HeaderMenus = new Class({
+	Implements: [Events, Options],
+	/**
+	 * Options
+	 */
+	options:{
+		container:'hidden-options',
+		url:'index.php?module=index',
+		action:'',		
+		filters:[],
+		custom_filters:'',
+		search_filters:'',
+		offset_y:9,
+		offset_x:4,
+		boundary_x:130,
+		hideDelay:1000,
+		maxChoices:15,
+		scrollStep:20,
+		iconParent:'div',
+		iconSet:'icon',
+		class_selected:'filter-selected',
+		class_unselected:'filter-unselected',
+		mainTableScrollId:'tbl-container'
+	},
+	/**
+	 * Constructor
+	 *
+	 * @param {Element} 
+	 * @param {Object} Options
+	 */
+	initialize: function(){
+		var params = Array.link(arguments, {options: Object.type, elements: $defined});
+		if (params.options && params.options.offsets) params.options.offset = params.options.offsets;
+		this.setOptions(params.options);
+		this.container = $(this.options.container);
+		this.initialUrl = this.options.url;
+		this.applied_filters = new Array();
+		this.order_by = this.order_type = null;
+		this.options.filters.each(function(item, index){
+			this.options.url += '&'+ item + '=' + $(item).options[$(item).selectedIndex].value;
+		},this);		
+		//Have search? add it!
+		if( this.options.search_filters != '' )
+			this.initialUrl += this.options.search_filters;
+		//Concat filters to URL
+		this.uri = window.location.href + this.options.custom_filters;
+		this.uri = this.uri.parseQueryString();
+		this.vars = new Array();
+		this.hasFilters = false;
+		//
+		$each(this.uri, function(value, key){
+			//patch for Firefox URL encodeUri problem.  remove the encoded []->'%5B%5D' from f_functional_area'
+			key = key.replace("%5B%5D","");
+			if( key.test("f_") ){
+				this.hasFilters = true;
+				this.applied_filters.include(key)
+				this.vars[key]=new Array();
+				if( isArray(value) ){				
+					$each(value, function(v,k){
+						this.options.url += '&' + key + '[]='+v.replace("#","");
+						this.vars[key].include(v.replace("#",""));
+					}.bind(this));
+				}else{				
+					this.options.url += '&' + key + '[]='+value;
+					this.vars[key] = value.replace("#","");					
+				}
+			}else{
+				if( key.test("order") || key.test("order_type") ){
+					this.options.url += '&' + key + '='+value;
+					// Set the order
+					this.order_by = (key=="order")?value:this.order_by;
+					this.order_type = (key=="order_type")?value:this.order_type;
+				}else if(key.test("scrollto")){//Make auto scroll 
+					this.makeScroll(value);
+				}
+			}
+		}.bind(this));
+		if (params.elements) this.build(params.elements);	
+	},
+	/**
+	*
+	*/
+	build: function(elements){		
+		// Add events to container
+		$(this.options.container).addEvent('mouseleave', this['hideMenu'].bindWithEvent(this, this.container));
+		$(this.options.container).addEvent('mouseenter', this['showMenu'].bindWithEvent(this, this.container));
+
+		$$(elements).each(function(element){
+			var events = ['click','mouseleave'];			
+			events.each(function(value){
+				element.addEvent(value, this['element' + value.capitalize()].bindWithEvent(this, element));						
+			}, this);
+		}, this);
+		//
+		this.setIcons(elements,this.applied_filters);
+	},
+	/**
+	*
+	*/
+	elementClick: function(event, element){	
+		var url = '';
+		$clear(this.timer);
+		var offset_x = prev_offset_x = this.options.offset_x;
+		$('hidden-options').hide();		
+		//Close to left margin? set offset to 0 (show on right)
+		if( element.getPosition().x <= this.options.boundary_x ) offset_x = 0; else offset_x = prev_offset_x;
+		//Show context menu and set positions		
+		this.container.show()
+			.setStyle('left',(element.getPosition().x - (offset_x) ))
+			.setStyle('top',(element.getPosition().y + (this.options.offset_y) ));		
+		// Set the real URL without the order
+		localUrl = this.options.url.parseQueryString();
+		$each(localUrl, function(value, key){
+			//patch for Firefox URL encodeUri problem.  remove the encoded []->'%5B%5D' from f_functional_area'
+			key = key.replace("%5B%5D","");
+			if( key.test("f_") ){
+				if( isArray(value) ){				
+					$each(value, function(v,k){
+						url += '&' + key + '[]='+v.replace("#","");						
+					}.bind(this));
+				}else{				
+					url += '&' + key + '[]='+value;
+				}
+			}else{
+				if( key.test("order") || key.test("order_type")|| key.test("index.php") ){
+					//url += '&' + key + '='+value;				
+				}else{
+					url += '&' + key + '='+value;
+				}
+			}
+		}.bind(this));
+		//
+		var orderList = this.container.getElements('li');
+		orderList.each(function(el,index){
+			el.addEvent('click', function() {
+				var scrollTo = this.enableScroll();
+				myUrl = this.initialUrl+( (this.options.action!='')?'&action='+this.options.action:'' )+scrollTo+url+'&order='+element.get('rel')+'&order_type='+((index<1)?'asc':'desc');
+				location.href = myUrl;
+			}.bind(this));
+			el.addEvent('mouseover', function() {
+				el.setStyle('background-color','#ECE5B6');
+			});
+			el.addEvent('mouseout', function() {
+				el.setStyle('background-color','transparent');
+			});
+		},this);		
+		//
+		this.addFilters(element);
+		//prevent firefox issue: "One click fire twice"
+		return false;
+	},
+	/**
+	*
+	*/
+	addFilters: function(element){
+		var mainList = this.container.getElement('ul');
+		this.cleanContainer(mainList);				
+		var url = this.options.url;
+		//		
+		if ( typeof(filters_headers[element.get('rel')])==='undefined' )
+			return false;
+		//
+		totalChoices = filters_headers[element.get('rel')].data.length;		
+		//Filters Cleaner
+		var filtersClear = new Element('ol', {'class':'filters-clear bold pointer','html':'Clear All Filters'}).addEvent('click', this['clearFilters'].bindWithEvent(this, element));
+		filtersClear.addEvent('mouseover', function() {
+			filtersClear.setStyle('background-color','#ECE5B6');
+		});
+		filtersClear.addEvent('mouseout', function() {
+			filtersClear.setStyle('background-color','transparent');
+		});
+		//
+		mainList.adopt(filtersClear);
+		//Filters title
+		var filtersTitle = new Element('ol', {'class':'filters bold','html':'Filters'});
+		mainList.adopt(filtersTitle);
+		//
+		var filtersContainer = new Element('ol', {'class':'','id':'alex'});
+		mainList.adopt(filtersContainer);	
+		//
+		this.enableMouseScroll(filtersContainer);				
+		//Create scroll menu for large options
+		if( totalChoices>=this.options.maxChoices )
+			this.buttonUp( mainList,filtersContainer );		
+		//
+		mainList.adopt(filtersContainer);
+		//Add filters
+		var headerName = element.get('rel');
+		var selectedItem = '';
+		filters_headers[headerName].data.each(function(item, index){		
+			//
+			if ( typeof(this.vars[filters_headers[headerName].name])!='undefined' ){
+				if( isArray(this.vars[filters_headers[headerName].name]) ){
+					selectedItem = (this.vars[filters_headers[headerName].name].contains(item[0]))?' '+this.options.class_selected+'':' '+this.options.class_unselected;
+				}else{
+					selectedItem = ( this.vars[filters_headers[headerName].name] == item[0] )?' '+this.options.class_selected+'':' '+this.options.class_unselected;
+				}
+			}else{
+				// Set the NO SELECTED icon for the items
+				selectedItem = ' '+this.options.class_unselected;
+			}
+			//
+			var el  = new Element('li', {'class':'header-filters pointer'+selectedItem+' ','html':item[1]});
+			filtersContainer.adopt(el);
+			el.addEvent('click', function(){
+				if( !el.hasClass(this.options.class_selected) ){
+					var scrollTo = this.enableScroll();
+					newUrl = url+( (this.options.action!='')?'&action='+this.options.action:'' )+scrollTo+'&'+filters_headers[headerName].name+'[]='+item[0];
+					location.href = newUrl;
+				}else{/*Unselect option*/
+					var myURI = new URI(url);
+					var scrollTo = this.enableScroll();
+					newUrl = myURI.get('scheme')+'://'+myURI.get('host')+''+myURI.get('directory')+myURI.get('file')+'?dummy=true'+scrollTo+( (this.options.action!='')?'&action='+this.options.action:'' );
+					$each(myURI.get('data'), function(value, key){
+						//patch for Firefox URL encodeUri problem.  remove the encoded []->'%5B%5D' from f_functional_area'
+						key = key.replace("%5B%5D","");
+						if( key.test("f_") ){
+							if( isArray(value) ){
+								$each(value, function(v,k){
+									if( key!=filters_headers[headerName].name ){
+										newUrl += '&'+key+'[]='+v;
+									}else if( v != item[0] && key==filters_headers[headerName].name){
+										newUrl += '&'+filters_headers[headerName].name+'[]='+v;
+									}
+								});
+							}else{
+								if( key!=filters_headers[headerName].name ){
+									newUrl += '&'+key+'[]='+value;
+								}else if( value != item[0] && key==filters_headers[headerName].name){
+									newUrl += '&'+key+'[]='+value;
+								}
+							}
+						}else{
+							newUrl += '&'+key+'='+value;
+						}
+					}.bind(this));
+					location.href = newUrl;
+				}
+			}.bind(this));
+			el.addEvent('mouseover', function() {
+				el.setStyle('background-color','#ECE5B6');
+			});
+			el.addEvent('mouseout', function() {
+				el.setStyle('background-color','transparent');
+			});
+		}.bind(this));		
+		// Add scroll down button
+		if( totalChoices>=this.options.maxChoices ){
+			this.buttonDown(filtersContainer);
+		}
+	},
+	/**
+	*
+	*/
+	enableMouseScroll: function(el){		
+		el.addEvent('mousewheel', function(e) {			
+			e = new Event(e).stop();
+			// Mousewheel UP 
+			if (e.wheel > 0) { el.scrollTo(0,( el.getScroll().y )-this.options.scrollStep); }
+			// Mousewheel DOWN
+			else if (e.wheel < 0) { el.scrollTo(0,( el.getScroll().y )+this.options.scrollStep); }
+		}.bind(this));		
+		return this;
+	},
+	/**
+	*
+	*/
+	cleanContainer: function(mainList){
+		//Reset Filter menu
+		mainList.scrollTo(0,0);
+		mainList.setStyle('height','');
+		mainList.setStyle('overflow','');
+		
+		//Remove filters menu
+		this.container.getChildren('ul[class=header-filter-down]').dispose();
+		mainList.getChildren('ul[class=header-filter-up]').dispose();
+		mainList.getChildren('li[class=header-filters pointer]').dispose();
+		mainList.getChildren('ol').dispose();
+		return this;
+	},
+	/**
+	*
+	*/
+	buttonUp: function(mainList,filtersContainer){
+		var el  = new Element('ul', {'class':'header-filter-up','html':''});
+		mainList.adopt(el);
+		el.addEvent('click', function() {
+			filtersContainer.scrollTo(0,( filtersContainer.getScroll().y )-this.options.scrollStep);
+		}.bind(this));		
+	},
+	/**
+	*
+	*/
+	buttonDown: function(filtersContainer){	
+		filtersContainer.setStyle('height',200);
+		filtersContainer.setStyle('overflow','hidden');
+		
+		var el  = new Element('ul', {'class':'header-filter-down','html':''});
+		this.container.adopt(el);
+		
+		el.addEvent('click', function() {
+			filtersContainer.scrollTo(0,( filtersContainer.getScroll().y )+this.options.scrollStep);				
+		}.bind(this));
+	},
+	/**
+	*
+	*/
+	elementMouseleave: function(event, element){
+		$clear(this.timer);
+		this.timer = this.hide.delay(this.options.hideDelay,$(this.options.container),$(this.options.container));
+	},
+	/**
+	*
+	*/
+	setIcons: function(elements,filters){
+		$$(elements).each(function(el){
+			if ( typeof(filters_headers[el.get('rel')])!='undefined' && filters.contains(filters_headers[el.get('rel')].name) ){
+				if( el.get('rel')==this.order_by ){
+					var ascDesc = this.order_type.test('asc')?'asc':'desc';
+					el.getParent(this.options.iconParent).addClass('header-order-'+this.options.iconSet+'-filter-'+ascDesc);
+				}else{
+					el.getParent(this.options.iconParent).addClass('header-filter-'+this.options.iconSet);
+				}
+			}else{
+				// Set order icon
+				if( el.get('rel')==this.order_by ){
+					if ($defined(this.order_type)) {
+						var ascDesc = this.order_type.test('asc')?'asc':'desc';
+						el.getParent(this.options.iconParent).addClass('header-order-'+this.options.iconSet+'-'+ascDesc);
+					}
+				}
+			}
+		}.bind(this));		
+	},
+	/**
+	*
+	*/
+	clearFilters: function(event, element){
+		var myURI = new URI(this.options.url);
+		newUrl = myURI.get('scheme')+'://'+myURI.get('host')+''+myURI.get('directory')+''+myURI.get('file')+'?dummy=true'+this.enableScroll()+( (this.options.action!='')?'&action='+this.options.action:'' );
+		$each(myURI.get('data'), function(value, key){
+			//patch for Firefox URL encodeUri problem.  remove the encoded []->'%5B%5D' from f_functional_area'
+			key = key.replace("%5B%5D","");
+			if( key.test("f_") ){
+				if( isArray(value) ){
+					$each(value, function(v,k){
+						if( key!=filters_headers[element.get('rel')].name ){
+							newUrl += '&'+key+'[]='+v;
+						}
+					});
+				}else{
+					if( key!=filters_headers[element.get('rel')].name ){
+						newUrl += '&'+key+'[]='+value;
+					}
+				}
+			}else{
+				newUrl += '&'+key+'='+value;
+			}
+		}.bind(this));
+		location.href = newUrl;
+		return this;
+	},
+	/**
+	*
+	*/
+	hideMenu: function(event, element){
+		$clear(this.timer);
+		this.timer = this.hide.delay(this.options.hideDelay,element,element);
+	},
+	/**
+	*
+	*/
+	showMenu: function(event, element){
+		$clear(this.timer);
+	},
+	/**
+	*
+	*/
+	hide: function(el){
+		el.hide();
+	},
+	/**
+	* 
+	*/
+	enableScroll: function(){
+		if($defined($(this.options.mainTableScrollId)))
+			return ( $(this.options.mainTableScrollId).getScroll().x>0 )?'&scrollto='+( $(this.options.mainTableScrollId).getScroll().x ):'';
+		else
+			return '';
+	},
+	/**
+	* 
+	*/
+	makeScroll: function(value){
+		if($defined($(this.options.mainTableScrollId)))
+			$(this.options.mainTableScrollId).scrollTo(value,0);
+		else
+			return false;
+	}
+});
+/*
+
+function: fixPNG
+	Bob Osola's PngFix for IE6.
+
+example:
+	(begin code)
+	<img src="xyz.png" alt="foo" width="10" height="20" onload="fixPNG(this)">
+	(end)
+
+note:
+	You must have the image height and width attributes specified in the markup.
+
+*/
+function fixPNG(myImage){
+	if (Browser.Engine.trident4 && document.body.filters){
+		var imgID = (myImage.id) ? "id='" + myImage.id + "' " : "";
+		var imgClass = (myImage.className) ? "class='" + myImage.className + "' " : "";
+		var imgTitle = (myImage.title) ? "title='" + myImage.title  + "' " : "title='" + myImage.alt + "' ";
+		var imgStyle = "display:inline-block;" + myImage.style.cssText;
+		var strNewHTML = "<span " + imgID + imgClass + imgTitle
+			+ " style=\"" + "width:" + myImage.width
+			+ "px; height:" + myImage.height
+			+ "px;" + imgStyle + ";"
+			+ "filter:progid:DXImageTransform.Microsoft.AlphaImageLoader"
+			+ "(src=\'" + myImage.src + "\', sizingMethod='scale');\"></span>";
+		myImage.outerHTML = strNewHTML;		
+	}
+}

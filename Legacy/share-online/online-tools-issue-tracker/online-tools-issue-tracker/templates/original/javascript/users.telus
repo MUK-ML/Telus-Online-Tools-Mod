@@ -1,0 +1,471 @@
+/**
+* @ignore
+* Main javascript file for users page, uses mootools library
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		IssuesTracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+window.addEvent('domready', function() {
+	// Set all the required fields (colouring)
+	setRequiredFields();
+	
+	//Tool Tips
+	$$('.AccountTips').each(function(element,index) {
+		//**Firefox error: unable to get title value.  will return null value
+		if (element.get('title') != null) {
+			var content = element.get('title').split('::');
+			element.store('tip:title', content[0]);
+			element.store('tip:text', content[1]);
+		}
+	});
+	/**/
+	//Set TIPS only if browser is not IE
+	if( Browser.Engine.trident ){
+	
+	}else{
+		var tips = new Tips('.AccountTips', {
+			fixed: true,
+			offset: {x:-165, y:-10}
+		});	
+	}
+	//
+	var selectedTabAccount = Cookie.read('selectedTabAccount');
+	if (!selectedTabAccount || $('tab_reset').value==1) { selectedTabAccount = 0; }	
+ 	/**
+	 * 
+	 */
+	var tabs = new SimpleTabs('tabs-blocks', {
+		selector: 'h4',
+		show:selectedTabAccount,
+		onSelect: function(toggle, container, index) {
+			toggle.addClass('tab-selected');
+			container.setStyle('display', '');			
+			// Remove "save New Profile" button if not "Profiles" tab
+			if( index=='2' ){
+				if($defined($('save_profile'))){
+					$('save_profile').removeClass('hide');
+				}
+			}else{
+				if($defined($('save_profile'))){
+					$('save_profile').addClass('hide');
+				}
+			}
+		}
+	});	
+	// Assume we are on USERS screen
+	if($defined($('myForm'))){
+		$('myForm').addEvent('submit', function(e) {
+			//Prevents the default submit event from loading a new page.
+			e.stop();
+			
+			// Form validation 
+			if (!validateForm() ){
+				return false;
+			}
+			// Submit the form
+			this.submit();
+		});		
+		
+		
+	}
+	// This defines that we are on the ACCOUNT page
+	if($defined($('myPreferencesForm'))){	
+		// Get selected tab for assigning submit type
+		if( selectedTabAccount==='0' ){$('submit_type').value=0;} //Save User Account info
+		if( selectedTabAccount==='1' ){$('submit_type').value=1;} //Save Startup prefs. 
+		if( selectedTabAccount==='2' ){$('submit_type').value=2;$('save_profile').removeClass('hide');}	//Save/Modify Profile
+		
+		// Get every index when selecting a tab and save cookie
+		$$('.tab-index').each(function(el) {
+			el.addEvent('click', function() {				
+				var cookie = Cookie.write('selectedTabAccount', el.get('rel'), {duration: 30});
+			});
+		});		
+		$('myPreferencesForm').addEvent('submit', function(e) {
+			//Prevents the default submit event from loading a new page.
+			e.stop();
+			// Form validation 
+			if (!validateForm() ){
+				return false;
+			}
+			//Submit type for saving
+			$('submit_type').value = tabs.selected;
+			
+			//Saving profile
+			if( $('submit_type').value==='2' ) {
+				var myError = false;
+				if( $('profile_name').value == '' ){
+					alert('Profile Name field is empty.');
+					$('profile_name').focus();
+					myError=true;
+					return false;
+				}
+				$$('.profile-textbox-width').each(function(el) {					
+					if( el.hasClass('field-warning') ){
+						var ret = confirm('Please check the fields with the warning icon.\nYou need to adjust the width to the minimum allowed for that field.\n Would you like to save anyways?');
+						myError=(!ret)?true:false;
+						return false;
+					}
+				});				
+				if (myError){
+					return false;
+				}
+			}
+			// Submit the form
+			this.submit();
+		});
+		// Save new profile button
+		$('save_profile').addEvent('click', function(e) {
+			$('profile_is_new').value=1;
+			$('profile_id').value=0;
+			$('myPreferencesForm').submit();
+		});
+		/* Set Color Pickers */
+		var colorContainer = ['col1_column','col2_column','col3_column','col4_column','col1_export_column','col2_export_column','col3_export_column','col4_export_column'];
+		var colorhiddenContainer = ['color_col1','color_col2','color_col3','color_col4','color_open','color_waived','color_fixed','color_deleted'];
+		for(i=0;i<colorContainer.length;i++) {			
+			if( $(colorhiddenContainer[i]).value != '' )		
+				$(colorContainer[i]).setStyle('background-color', $(colorhiddenContainer[i]).value).set('text',$(colorhiddenContainer[i]).value);
+		}
+		// get rgb colors (string created with php code)
+		var colColor1 = $('color_col1_rgb').value.split(',');
+		var colColor2 = $('color_col2_rgb').value.split(',');
+		var colColor3 = $('color_col3_rgb').value.split(',');
+		var colColor4 = $('color_col4_rgb').value.split(',');
+		// Export colors		
+		var colColorExport1 = $('color_open_rgb').value.split(',');
+		var colColorExport2 = $('color_waived_rgb').value.split(',');
+		var colColorExport3 = $('color_fixed_rgb').value.split(',');
+		var colColorExport4 = $('color_deleted_rgb').value.split(',');
+		// Init pickers
+    var col1_select = new MooRainbow('col1_column', {
+				imgPath: 'javascript/picker/images/',
+        startColor: [colColor1[0],colColor1[1],colColor1[2]],
+        wheel: true,
+				selectText: 'Close',
+        onChange: function(color) {
+            $('col1_column').setStyle('background-color', color.hex);
+						$('color_col1').value=color.hex;
+        },
+        onComplete: function(color) {
+            $('col1_column').setStyle('background-color', color.hex);
+						$('color_col1').value=color.hex;
+        }
+    });
+    var col2_select = new MooRainbow('col2_column', {
+				id: 'myCol2',
+        imgPath: 'javascript/picker/images/',
+        startColor: [colColor2[0],colColor2[1],colColor2[2]],
+        wheel: true,
+				selectText: 'Close',
+        onChange: function(color) {
+            $('col2_column').setStyle('background-color', color.hex);
+						$('color_col2').value=color.hex;
+        },
+        onComplete: function(color) {
+            $('col2_column').setStyle('background-color', color.hex);
+						$('color_col2').value=color.hex;
+        }
+    });
+    var col3_select = new MooRainbow('col3_column', {
+				id: 'myCol3',
+				imgPath: 'javascript/picker/images/',
+        startColor: [colColor3[0],colColor3[1],colColor3[2]],
+        wheel: true,
+				selectText: 'Close',
+        onChange: function(color) {
+            $('col3_column').setStyle('background-color', color.hex);
+						$('color_col3').value=color.hex;
+        },
+        onComplete: function(color) {
+            $('col3_column').setStyle('background-color', color.hex);
+						$('color_col3').value=color.hex;
+        }
+    });
+    var col4_select = new MooRainbow('col4_column', {
+				id: 'myCol4',
+				imgPath: 'javascript/picker/images/',
+        startColor: [colColor4[0],colColor4[1],colColor4[2]],
+        wheel: true,
+				selectText: 'Close',
+        onChange: function(color) {
+            $('col4_column').setStyle('background-color', color.hex);
+						$('color_col4').value=color.hex;
+        },
+        onComplete: function(color) {
+            $('col4_column').setStyle('background-color', color.hex);
+						$('color_col4').value=color.hex;
+        }
+    });
+		// Excel export colors
+    var col1_export_select = new MooRainbow('col1_export_column', {
+				id: 'myColExport1',
+				imgPath: 'javascript/picker/images/',
+        startColor: [colColorExport1[0],colColorExport1[1],colColorExport1[2]],
+        wheel: true,
+				selectText: 'Close',
+        onChange: function(color) {
+            $('col1_export_column').setStyle('background-color', color.hex);
+						$('color_open').value=color.hex;
+        },
+        onComplete: function(color) {
+            $('col1_export_column').setStyle('background-color', color.hex);
+						$('color_open').value=color.hex;
+        }
+    });
+    var col2_export_select = new MooRainbow('col2_export_column', {
+				id: 'myColExport2',
+        imgPath: 'javascript/picker/images/',
+        startColor: [colColorExport2[0],colColorExport2[1],colColorExport2[2]],
+        wheel: true,
+				selectText: 'Close',
+        onChange: function(color) {
+            $('col2_export_column').setStyle('background-color', color.hex);
+						$('color_waived').value=color.hex;
+        },
+        onComplete: function(color) {
+            $('col2_export_column').setStyle('background-color', color.hex);
+						$('color_waived').value=color.hex;
+        }
+    });
+    var col3_export_select = new MooRainbow('col3_export_column', {
+				id: 'myColExport3',
+				imgPath: 'javascript/picker/images/',
+        startColor: [colColorExport3[0],colColorExport3[1],colColorExport3[2]],
+        wheel: true,
+				selectText: 'Close',
+        onChange: function(color) {
+            $('col3_export_column').setStyle('background-color', color.hex);
+						$('color_fixed').value=color.hex;
+        },
+        onComplete: function(color) {
+            $('col3_export_column').setStyle('background-color', color.hex);
+						$('color_fixed').value=color.hex;
+        }
+    });
+    var col4_export_select = new MooRainbow('col4_export_column', {
+				id: 'myColExport4',
+				imgPath: 'javascript/picker/images/',
+        startColor: [colColorExport4[0],colColorExport4[1],colColorExport4[2]],
+        wheel: true,
+				selectText: 'Close',
+        onChange: function(color) {
+            $('col4_export_column').setStyle('background-color', color.hex);
+						$('color_deleted').value=color.hex;
+        },
+        onComplete: function(color) {
+            $('col4_export_column').setStyle('background-color', color.hex);
+						$('color_deleted').value=color.hex;
+        }
+    });	
+		// Profiles
+		// For every width textbox add event
+		var widthDefaults = new Array();		
+		$$('.profile-textbox-width').each(function(el) {
+			widthDefaults['field_width_'+el.get('rel')] = el.get('value');
+			
+			//Set input title property if the browser is IE
+			if( Browser.Engine.trident )
+				el.set('title','Min. recommended width: '+el.get('minvalue')+'px');
+			//
+			el.addEvent('focus', function() {
+				el.select();
+			});
+			el.addEvent('blur', function(){
+				if( parseInt(el.value) < parseInt(el.get('minvalue')) ){
+					el.addClass('field-warning');
+				}else{
+					el.removeClass('field-warning');
+				}
+				//Only check if the value was changed
+				if( el.value != widthDefaults['field_width_'+el.get('rel')] )
+					$('available_'+el.get('rel')).checked = true;
+			});
+			// Disable all width fields until chekcbox is checked
+			//el.disabled=true;
+		});
+		// Delete icon for profiles
+		$$('.profile-delete').each(function(el) {
+			el.addEvent('click', function(e) {
+				e.stop();
+				var parent = el.getParent('ul');
+				var parentRow = el.getParent('tr');
+				var profileId = el.get('rel');
+				var request = new Request({
+					url: 'index.php',
+					link: 'chain',
+					method: 'post',
+					data: {
+						ajax: 1,
+						module:'account',
+						action:'delete_profile',
+						id:profileId
+					},
+					onRequest: function() {
+					},
+					onSuccess: function(response) {						
+						var json = new Hash(JSON.decode(response, true) || {});
+						if (json.get('status') == false || json.get('status')==null) {
+							if( json.get('message')==null ){
+								alert('Could not process your request.');
+							}else{
+								alert(json.get('message'));
+							}
+							return false;
+						}
+						parent.dispose();
+						//Clean information in case in case this profile was selected
+						$('profile_id').value = 0;						
+					}
+				}).send();
+			});
+		});
+		// Delete icon for filters
+		$$('.filters-delete').each(function(el) {
+			el.addEvent('click', function(e) {
+				e.stop();
+				var parentRow = el.getParent('tr');
+				var filterId = el.get('rel');
+				var request = new Request({
+					url: 'index.php',
+					link: 'chain',
+					method: 'post',
+					data: {
+						ajax: 1,
+						module:'account',
+						action:'delete_filter',
+						id:filterId
+					},
+					onRequest: function() {
+						
+					},
+					onSuccess: function(response) {						
+						var json = new Hash(JSON.decode(response, true) || {});
+						if (json.get('status') == false || json.get('status')==null) {
+							if( json.get('message')==null ){
+								alert('Could not process your request.');
+							}else{
+								alert(json.get('message'));								
+							}
+							return false;
+						}else{
+							parentRow.dispose();
+						}
+					}
+				}).send();
+			});
+		});
+		setIconsOpacity();
+	}
+	//--> Finish ACCOUNT page
+	
+	// For selecting all the checkboxes		
+	$('ucuc').addEvent('click', function() {
+		if($('ucuc').get('rel') == 'yes'){
+			do_check = false;
+			$('ucuc').set('src','templates/original/images/uncheck.jpg').set('rel','no');
+			$('ucuctext').set('rel','no');
+		}else{
+			do_check = true;
+			$('ucuc').set('src','templates/original/images/check.jpg').set('rel','yes');
+			$('ucuctext').set('rel','yes');
+		}
+		$$('.check-me').each(function(el) { el.checked = do_check; });
+	});
+	// For selecting all the checkboxes		
+	$('ucuctext').addEvent('click', function() {
+		if($('ucuctext').get('rel') == 'yes'){
+			do_check = false;
+			$('ucuc').set('src','templates/original/images/uncheck.jpg').set('rel','no');
+			$('ucuctext').set('rel','no');
+		}else{
+			do_check = true;
+			$('ucuc').set('src','templates/original/images/check.jpg').set('rel','yes');
+			$('ucuctext').set('rel','yes');
+		}
+		$$('.check-me').each(function(el) { el.checked = do_check; });
+	});
+	//For Order Arrows	
+	$$('.arrow-up').each(function(el) {
+		el.addEvent('click', function(e) {	
+			e.stop();
+			var icon = el.getChildren('img');
+			var parent = el.getParent('li');
+			var check = parent.getElement('input[type=checkbox]');
+			var moveToObj = parent.getPrevious();
+			if( moveToObj==null ){
+				alert('This field is already at the top of the list');
+			}else{
+				parent.inject(moveToObj,'before');
+				check.checked = true;
+			}
+			sortOrder();
+			setIconsOpacity();
+			resetRowsColors();
+		});
+	});
+	$$('.arrow-down').each(function(el) {
+		el.addEvent('click', function(e){
+			e.stop();
+			var icon = el.getChildren('img');
+			var parent = el.getParent('li');
+			var check = parent.getElement('input[type=checkbox]');
+			var moveToObj = parent.getNext();
+			if( moveToObj==null ){
+				alert('This field is already at the bottom of the list');
+			}else{
+				parent.inject(moveToObj,'after');
+				check.checked = true;
+			}
+			sortOrder();
+			setIconsOpacity();
+			resetRowsColors();
+		});
+	});
+});
+/**
+*
+*/
+function sortOrder(){
+	//build a string of the order
+	if($defined($('sortable-list'))){
+		var sort_order = '';
+		$$('#sortable-list li').each(function(li) { sort_order = sort_order +  li.get('rel')  + '|'; });
+		$('field_order_string').value = sort_order;		
+	}
+	return true;
+}
+/**
+*
+*/
+function setIconsOpacity(){
+	var firstElement = $('sortable-list').getFirst('li');	
+	var lastElement = $('sortable-list').getLast('li');
+	$$('.arrow-img-up').each(function(el) {
+		el.setStyle('opacity',1);
+	});
+	$$('.arrow-img-down').each(function(el) {
+		el.setStyle('opacity',1);
+	});	
+	
+	var found = firstElement.getElement('.arrow-img-up');
+	found.setStyle('opacity',0.2);
+	var found = lastElement.getElement('.arrow-img-down');
+	found.setStyle('opacity',0.2);
+	return true;
+}
+/**
+*
+*/
+function resetRowsColors(){
+	var i = 0;
+	$$('#sortable-list li').each(function(li) {
+	
+		var color = (i%2)?'bg-blue':'bg-white';
+		li.removeClass(li.getProperty('class')).addClass(color).addClass('sort-arrows');
+		i++;
+	});	
+	return true;
+}

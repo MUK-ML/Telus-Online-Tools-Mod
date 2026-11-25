@@ -1,0 +1,1320 @@
+/**
+* $Id: framework-1.0.0.telus 207 2013-03-15 21:00:21Z x119808 $
+ *
+ * Global JS functions
+ *
+ * @version		1.0.0
+ *
+ * @license		MIT-style license
+ * @author		Alexander Guevara <Alexander.Guevara [at] telus.com>
+ * @copyright	Author
+ */
+ /**
+ *
+ */
+function isArray(obj) {
+   if (obj.constructor.toString().indexOf("Array") == -1)
+      return false;
+   else
+      return true;
+}
+/**
+*  Javascript sprintf
+*  http://www.webtoolkit.info/
+**/
+sprintfWrapper = {
+	init : function () {
+ 
+		if (typeof arguments == "undefined") { return null; }
+		if (arguments.length < 1) { return null; }
+		if (typeof arguments[0] != "string") { return null; }
+		if (typeof RegExp == "undefined") { return null; }
+ 
+		var string = arguments[0];
+		var exp = new RegExp(/(%([%]|(\-)?(\+|\x20)?(0)?(\d+)?(\.(\d)?)?([bcdfosxX])))/g);
+		var matches = new Array();
+		var strings = new Array();
+		var convCount = 0;
+		var stringPosStart = 0;
+		var stringPosEnd = 0;
+		var matchPosEnd = 0;
+		var newString = '';
+		var match = null;
+ 
+		while (match = exp.exec(string)) {
+			if (match[9]) { convCount += 1; }
+ 
+			stringPosStart = matchPosEnd;
+			stringPosEnd = exp.lastIndex - match[0].length;
+			strings[strings.length] = string.substring(stringPosStart, stringPosEnd);
+ 
+			matchPosEnd = exp.lastIndex;
+			matches[matches.length] = {
+				match: match[0],
+				left: match[3] ? true : false,
+				sign: match[4] || '',
+				pad: match[5] || ' ',
+				min: match[6] || 0,
+				precision: match[8],
+				code: match[9] || '%',
+				negative: parseInt(arguments[convCount]) < 0 ? true : false,
+				argument: String(arguments[convCount])
+			};
+		}
+		strings[strings.length] = string.substring(matchPosEnd);
+ 
+		if (matches.length == 0) { return string; }
+		if ((arguments.length - 1) < convCount) { return null; }
+ 
+		var code = null;
+		var match = null;
+		var i = null;
+ 
+		for (i=0; i<matches.length; i++) {
+ 
+			if (matches[i].code == '%') { substitution = '%' }
+			else if (matches[i].code == 'b') {
+				matches[i].argument = String(Math.abs(parseInt(matches[i].argument)).toString(2));
+				substitution = sprintfWrapper.convert(matches[i], true);
+			}
+			else if (matches[i].code == 'c') {
+				matches[i].argument = String(String.fromCharCode(parseInt(Math.abs(parseInt(matches[i].argument)))));
+				substitution = sprintfWrapper.convert(matches[i], true);
+			}
+			else if (matches[i].code == 'd') {
+				matches[i].argument = String(Math.abs(parseInt(matches[i].argument)));
+				substitution = sprintfWrapper.convert(matches[i]);
+			}
+			else if (matches[i].code == 'f') {
+				matches[i].argument = String(Math.abs(parseFloat(matches[i].argument)).toFixed(matches[i].precision ? matches[i].precision : 6));
+				substitution = sprintfWrapper.convert(matches[i]);
+			}
+			else if (matches[i].code == 'o') {
+				matches[i].argument = String(Math.abs(parseInt(matches[i].argument)).toString(8));
+				substitution = sprintfWrapper.convert(matches[i]);
+			}
+			else if (matches[i].code == 's') {
+				matches[i].argument = matches[i].argument.substring(0, matches[i].precision ? matches[i].precision : matches[i].argument.length)
+				substitution = sprintfWrapper.convert(matches[i], true);
+			}
+			else if (matches[i].code == 'x') {
+				matches[i].argument = String(Math.abs(parseInt(matches[i].argument)).toString(16));
+				substitution = sprintfWrapper.convert(matches[i]);
+			}
+			else if (matches[i].code == 'X') {
+				matches[i].argument = String(Math.abs(parseInt(matches[i].argument)).toString(16));
+				substitution = sprintfWrapper.convert(matches[i]).toUpperCase();
+			}else {
+				substitution = matches[i].match;
+			} 
+			newString += strings[i];
+			newString += substitution;
+ 
+		}
+		newString += strings[i]; 
+		return newString; 
+	},
+ 
+	convert : function(match, nosign){
+		if (nosign) {
+			match.sign = '';
+		} else {
+			match.sign = match.negative ? '-' : match.sign;
+		}
+		var l = match.min - match.argument.length + 1 - match.sign.length;
+		var pad = new Array(l < 0 ? 0 : l).join(match.pad);
+		if (!match.left) {
+			if (match.pad == "0" || nosign) {
+				return match.sign + pad + match.argument;
+			} else {
+				return pad + match.sign + match.argument;
+			}
+		} else {
+			if (match.pad == "0" || nosign) {
+				return match.sign + match.argument + pad.replace(/0/g, ' ');
+			} else {
+				return match.sign + match.argument + pad;
+			}
+		}
+	}
+}
+sprintf = sprintfWrapper.init;
+/**
+*
+*/
+String.prototype.br2nl =
+function() {
+	return this.replace(/<br\s*\/?>/mg,"\n");
+};
+/**
+*
+*/
+String.prototype.nl2br =
+function() {
+    return this.replace(/\n/g,'<br />');
+};
+/**
+ * Roar - Notifications
+ *
+ * Inspired by Growl
+ *
+ * @version		1.0.1
+ *
+ * @license		MIT-style license
+ * @author		Harald Kirschner <mail [at] digitarald.de>
+ * @copyright	Author
+ */
+var Roar = new Class({
+
+	Implements: [Options, Events, Chain],
+
+	options: {
+		duration: 3000,
+		position: 'upperLeft',
+		container: null,
+		bodyFx: null,
+		itemFx: null,
+		margin: {x: 10, y: 10},
+		offset: 10,
+		className: 'roar',
+		onShow: $empty,
+		onHide: $empty,
+		onRender: $empty
+	},
+
+	initialize: function(options) {
+		this.setOptions(options);
+		this.items = [];
+		this.container = $(this.options.container) || document;
+	},
+
+	alert: function(title, message, options) {
+		var params = Array.link(arguments, {title: String.type, message: String.type, options: Object.type});
+		var items = [new Element('h3', {'html': $pick(params.title, '')})];
+		if (params.message) items.push(new Element('p', {'html': params.message}));
+		return this.inject(items, params.options);
+	},
+
+	inject: function(elements, options) {
+		if (!this.body) this.render();
+		options = options || {};
+
+		var offset = [-this.options.offset, 0];
+		var last = this.items.getLast();
+		if (last) {
+			offset[0] = last.retrieve('roar:offset');
+			offset[1] = offset[0] + last.offsetHeight + this.options.offset;
+		}
+		var to = {'opacity': 1};
+		to[this.align.y] = offset;
+
+		var item = new Element('div', {
+			'class': this.options.className,
+			'opacity': 0
+		}).adopt(
+			new Element('div', {
+				'class': 'roar-bg',
+				'opacity': 0.7
+			}),
+			elements
+		);
+
+		item.setStyle(this.align.x, 0).store('roar:offset', offset[1]).set('morph', $merge({
+			unit: 'px',
+			link: 'cancel',
+			onStart: Chain.prototype.clearChain,
+			transition: Fx.Transitions.Back.easeOut
+		}, this.options.itemFx));
+
+		var remove = this.remove.create({
+			bind: this,
+			arguments: [item],
+			delay: 10
+		});
+		this.items.push(item.addEvent('click', remove));
+
+		if (this.options.duration) {
+			var over = false;
+			var trigger = (function() {
+				trigger = null;
+				if (!over) remove();
+			}).delay(this.options.duration);
+			item.addEvents({
+				mouseover: function() {
+					over = true;
+				},
+				mouseout: function() {
+					over = false;
+					if (!trigger) remove();
+				}
+			});
+		}
+		item.inject(this.body).morph(to);
+		return this.fireEvent('onShow', [item, this.items.length]);
+	},
+
+	remove: function(item) {
+		var index = this.items.indexOf(item);
+		if (index == -1) return this;
+		this.items.splice(index, 1);
+		item.removeEvents();
+		var to = {opacity: 0};
+		to[this.align.y] = item.getStyle(this.align.y).toInt() - item.offsetHeight - this.options.offset;
+		item.morph(to).get('morph').chain(item.destroy.bind(item));
+		return this.fireEvent('onHide', [item, this.items.length]).callChain(item);
+	},
+
+	empty: function() {
+		while (this.items.length) this.remove(this.items[0]);
+		return this;
+	},
+
+	render: function() {
+		this.position = this.options.position;
+		if ($type(this.position) == 'string') {
+			var position = {x: 'center', y: 'center'};
+			this.align = {x: 'left', y: 'top'};
+			if ((/left|west/i).test(this.position)) position.x = 'left';
+			else if ((/right|east/i).test(this.position)) this.align.x = position.x = 'right';
+			if ((/upper|top|north/i).test(this.position)) position.y = 'top';
+			else if ((/bottom|lower|south/i).test(this.position)) this.align.y = position.y = 'bottom';
+			this.position = position;
+		}
+		this.body = new Element('div', {'class': 'roar-body'}).inject(document.body);
+		if (Browser.Engine.trident4) this.body.addClass('roar-body-ugly');
+		this.moveTo = this.body.setStyles.bind(this.body);
+		this.reposition();
+		if (this.options.bodyFx) {
+			var morph = new Fx.Morph(this.body, $merge({
+				unit: 'px',
+				chain: 'cancel',
+				transition: Fx.Transitions.Circ.easeOut
+			}, this.options.bodyFx));
+			this.moveTo = morph.start.bind(morph);
+		}
+		var repos = this.reposition.bind(this);
+		window.addEvents({
+			scroll: repos,
+			resize: repos
+		});
+		this.fireEvent('onRender', this.body);
+	},
+	
+	reposition: function() {
+		var max = document.getCoordinates(), scroll = document.getScroll(), margin = this.options.margin;
+		max.left += scroll.x;
+		max.right += scroll.x;
+		max.top += scroll.y;
+		max.bottom += scroll.y;
+		var rel = ($type(this.container) == 'element') ? this.container.getCoordinates() : max;
+		this.moveTo({
+			left: (this.position.x == 'right')
+				? (Math.min(rel.right, max.right) - margin.x)
+				: (Math.max(rel.left, max.left) + margin.x),
+			top: (this.position.y == 'bottom')
+				? (Math.min(rel.bottom, max.bottom) - margin.y)
+				: (Math.max(rel.top, max.top) + margin.y)
+		});
+	}
+});
+/*
+	Class:    	TextTimestamp
+	Author:   	Alexander Guevara
+	Website:    http://
+	Version:  	1.0.0
+	Date:     	7/20/2009
+	Built For:  MooTools 1.2
+*/
+/* timestamp */
+var Timestamp = new Class({
+	
+	/* implements */
+	Implements: [Options,Events],
+
+	/* options */
+	options: {
+		dateFormat: '%d/%m/%Y',
+		message: false,
+		changed: false,
+		edition:true
+	},
+	
+	/* initialization */
+	initialize: function(container,message,options) {
+		/* set options */
+		this.setOptions(options);
+		this.container = ($defined($(container)))?$(container):null;
+		this.changed = this.options.changed;
+		this.initialMessage = ($defined($(container)))?this.container.value:'';
+		this.message = message;
+		this.date = new Date().format(this.options.dateFormat);
+		this.breakLn='\n';
+		
+		if( !this.options.edition ) return null;
+		
+		this.load();
+	},	
+	/**/
+	load: function() {
+		if( !this.container || this.container==null ){
+			return null;
+		}
+		text = (this.message=='')?this.date+': ':this.message;
+		this.container.addEvent('keydown', function(event) {			
+			if( event.key=='enter' || event.key=='down' ){
+				if (!this.changed || this.initialMessage == this.container.value ){
+					if( event.key=='down' ){
+						this.container.value = this.container.value + this.breakLn + text;
+					}else{
+						event.stop();
+						this.container.value = this.container.value + this.breakLn + text;
+					}
+				}
+				this.changed = true;
+			}else{
+				this.changed = true;
+				if (!this.changed || this.container.value=='' ){
+					this.container.value = text;
+				}
+			}
+			return this;      
+     }.bind(this));
+	}
+});
+/**
+ * SqueezeBox - Expandable Lightbox
+ *
+ * Allows to open various content as modal,
+ * centered and animated box.
+ *
+ * Dependencies: MooTools 1.2
+ *
+ * Inspired by
+ *  ... Lokesh Dhakar	- The original Lightbox v2
+ *
+ * @version		1.1 rc4
+ *
+ * @license		MIT-style license
+ * @author		Harald Kirschner <mail [at] digitarald.de>
+ * @copyright	Author
+ */
+
+var SqueezeBox = {
+
+	presets: {
+		onOpen: $empty,
+		onClose: $empty,
+		onUpdate: $empty,
+		onResize: $empty,
+		onMove: $empty,
+		onShow: $empty,
+		onHide: $empty,
+		size: {x: 600, y: 450},
+		sizeLoading: {x: 200, y: 150},
+		marginInner: {x: 20, y: 20},
+		marginImage: {x: 50, y: 75},
+		handler: false,
+		target: null,
+		closable: true,
+		closeBtn: true,
+		zIndex: 35555,
+		overlayOpacity: 0.7,
+		classWindow: '',
+		classOverlay: '',
+		overlayFx: {},
+		resizeFx: {},
+		contentFx: {},
+		parse: false, // 'rel'
+		parseSecure: false,
+		shadow: true,
+		document: null,
+		ajaxOptions: {}
+	},
+
+	initialize: function(presets) {
+		if (this.options) return this;
+
+		this.presets = $merge(this.presets, presets);
+		this.doc = this.presets.document || document;
+		this.options = {};
+		this.setOptions(this.presets).build();
+		this.bound = {
+			window: this.reposition.bind(this, [null]),
+			scroll: this.checkTarget.bind(this),
+			close: this.close.bind(this),
+			key: this.onKey.bind(this)
+		};
+		this.isOpen = this.isLoading = false;
+		return this;
+	},
+
+	build: function() {
+		this.overlay = new Element('div', {
+			id: 'sbox-overlay',
+			styles: {display: 'none', zIndex: this.options.zIndex}
+		});
+		this.win = new Element('div', {
+			id: 'sbox-window',
+			styles: {display: 'none', zIndex: this.options.zIndex + 2}
+		});
+		if (this.options.shadow) {
+			if (Browser.Engine.webkit420) {
+				this.win.setStyle('-webkit-box-shadow', '0 0 10px rgba(0, 0, 0, 0.7)');
+			} else if (!Browser.Engine.trident4) {
+				var shadow = new Element('div', {'class': 'sbox-bg-wrap'}).inject(this.win);
+				var relay = function(e) {
+					this.overlay.fireEvent('click', [e]);
+				}.bind(this);
+				['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'].each(function(dir) {
+					new Element('div', {'class': 'sbox-bg sbox-bg-' + dir}).inject(shadow).addEvent('click', relay);
+				});
+			}
+		}
+		this.content = new Element('div', {id: 'sbox-content'}).inject(this.win);
+		this.closeBtn = new Element('a', {id: 'sbox-btn-close', href: '#'}).inject(this.win);
+		this.fx = {
+			overlay: new Fx.Tween(this.overlay, $merge({
+				property: 'opacity',
+				onStart: Events.prototype.clearChain,
+				duration: 250,
+				link: 'cancel'
+			}, this.options.overlayFx)).set(0),
+			win: new Fx.Morph(this.win, $merge({
+				onStart: Events.prototype.clearChain,
+				unit: 'px',
+				duration: 750,
+				transition: Fx.Transitions.Quint.easeOut,
+				link: 'cancel',
+				unit: 'px'
+			}, this.options.resizeFx)),
+			content: new Fx.Tween(this.content, $merge({
+				property: 'opacity',
+				duration: 250,
+				link: 'cancel'
+			}, this.options.contentFx)).set(0)
+		};
+		$(this.doc.body).adopt(this.overlay, this.win);
+	},
+
+	assign: function(to, options) {
+		return ($(to) || $$(to)).addEvent('click', function() {
+			return !SqueezeBox.fromElement(this, options);
+		});
+	},
+	
+	open: function(subject, options) {
+		this.initialize();
+
+		if (this.element != null) this.trash();
+		this.element = $(subject) || false;
+		
+		this.setOptions($merge(this.presets, options || {}));
+		
+		if (this.element && this.options.parse) {
+			var obj = this.element.getProperty(this.options.parse);
+			if (obj && (obj = JSON.decode(obj, this.options.parseSecure))) this.setOptions(obj);
+		}
+		this.url = ((this.element) ? (this.element.get('href')) : subject) || this.options.url || '';
+
+		this.assignOptions();
+		
+		var handler = handler || this.options.handler;
+		if (handler) return this.setContent(handler, this.parsers[handler].call(this, true));
+		var ret = false;
+		return this.parsers.some(function(parser, key) {
+			var content = parser.call(this);
+			if (content) {
+				ret = this.setContent(key, content);
+				return true;
+			}
+			return false;
+		}, this);
+	},
+	
+	fromElement: function(from, options) {
+		return this.open(from, options);
+	},
+
+	assignOptions: function() {
+		this.overlay.set('class', this.options.classOverlay);
+		this.win.set('class', this.options.classWindow);
+		if (Browser.Engine.trident4) this.win.addClass('sbox-window-ie6');
+	},
+
+	close: function(e) {		
+		var stoppable = ($type(e) == 'event');
+		if (stoppable) e.stop();
+		if (!this.isOpen || (stoppable && !$lambda(this.options.closable).call(this, e))) return this;
+		this.fx.overlay.start(0).chain(this.toggleOverlay.bind(this));
+		this.win.setStyle('display', 'none');
+		this.fireEvent('onClose', [this.content]);
+		this.trash();
+		this.toggleListeners();
+		this.isOpen = false;
+		return this;
+	},
+
+	trash: function() {
+		this.element = this.asset = null;
+		this.content.empty();
+		this.options = {};
+		this.removeEvents().setOptions(this.presets).callChain();
+	},
+
+	onError: function() {
+		this.asset = null;
+		this.setContent('string', this.options.errorMsg || 'An error occurred');
+	},
+
+	setContent: function(handler, content) {
+		if (!this.handlers[handler]) return false;
+		this.content.className = 'sbox-content-' + handler;
+		this.applyTimer = this.applyContent.delay(this.fx.overlay.options.duration, this, this.handlers[handler].call(this, content));
+		if (this.overlay.retrieve('opacity')) return this;
+		this.toggleOverlay(true);
+		this.fx.overlay.start(this.options.overlayOpacity);
+		return this.reposition();
+	},
+
+	applyContent: function(content, size) {
+		if (!this.isOpen && !this.applyTimer) return;
+		this.applyTimer = $clear(this.applyTimer);
+		this.hideContent();
+		if (!content) {
+			this.toggleLoading(true);
+		} else {
+			if (this.isLoading) this.toggleLoading(false);
+			this.fireEvent('onUpdate', [this.content], 20);
+		}
+		if (content) {
+			if (['string', 'array'].contains($type(content))) this.content.set('html', content);
+			else if (!this.content.hasChild(content)) this.content.adopt(content);
+		}
+		this.callChain();
+		if (!this.isOpen) {
+			this.toggleListeners(true);
+			this.resize(size, true);
+			this.isOpen = true;
+			this.fireEvent('onOpen', [this.content]);
+		} else {
+			this.resize(size);
+		}
+	},
+
+	resize: function(size, instantly) {
+		this.showTimer = $clear(this.showTimer || null);
+		var box = this.doc.getSize(), scroll = this.doc.getScroll();
+		this.size = $merge((this.isLoading) ? this.options.sizeLoading : this.options.size, size);
+		var to = {
+			width: this.size.x,
+			height: this.size.y,
+			left: (scroll.x + (box.x - this.size.x - this.options.marginInner.x) / 2).toInt(),
+			top: (scroll.y + (box.y - this.size.y - this.options.marginInner.y) / 2).toInt()
+		};
+		this.hideContent();
+		if (!instantly) {
+			this.fx.win.start(to).chain(this.showContent.bind(this));
+		} else {
+			this.win.setStyles(to).setStyle('display', '');
+			this.showTimer = this.showContent.delay(50, this);
+		}
+		return this.reposition();
+	},
+
+	toggleListeners: function(state) {
+		var fn = (state) ? 'addEvent' : 'removeEvent';
+		this.closeBtn[fn]('click', this.bound.close);
+		this.overlay[fn]('click', this.bound.close);
+		this.doc[fn]('keydown', this.bound.key)[fn]('mousewheel', this.bound.scroll);
+		this.doc.getWindow()[fn]('resize', this.bound.window)[fn]('scroll', this.bound.window);
+	},
+
+	toggleLoading: function(state) {
+		this.isLoading = state;
+		this.win[(state) ? 'addClass' : 'removeClass']('sbox-loading');
+		if (state) this.fireEvent('onLoading', [this.win]);
+	},
+
+	toggleOverlay: function(state) {
+		var full = this.doc.getSize().x;
+		this.overlay.setStyle('display', (state) ? '' : 'none');
+		this.doc.body[(state) ? 'addClass' : 'removeClass']('body-overlayed');
+		if (state) {
+			this.scrollOffset = this.doc.getWindow().getSize().x - full;
+			this.doc.body.setStyle('margin-right', this.scrollOffset);
+		} else {
+			this.doc.body.setStyle('margin-right', '');
+		}
+	},
+
+	showContent: function() {
+		if (this.content.get('opacity')) this.fireEvent('onShow', [this.win]);
+		this.fx.content.start(1);
+	},
+
+	hideContent: function() {
+		if (!this.content.get('opacity')) this.fireEvent('onHide', [this.win]);
+		this.fx.content.cancel().set(0);
+	},
+
+	onKey: function(e) {
+		switch (e.key) {
+			case 'esc': this.close(e);
+			case 'up': case 'down': return false;
+		}
+	},
+
+	checkTarget: function(e) {
+		return this.content.hasChild(e.target);
+	},
+
+	reposition: function() {
+		var size = this.doc.getSize(), scroll = this.doc.getScroll(), ssize = this.doc.getScrollSize();
+		this.overlay.setStyles({
+			width: ssize.x + 'px',
+			height: ssize.y + 'px'
+		});
+		this.win.setStyles({
+			left: (scroll.x + (size.x - this.win.offsetWidth) / 2 - this.scrollOffset).toInt() + 'px',
+			top: (scroll.y + (size.y - this.win.offsetHeight) / 2).toInt() + 'px'
+		});
+		return this.fireEvent('onMove', [this.overlay, this.win]);
+	},
+
+	removeEvents: function(type){
+		if (!this.$events) return this;
+		if (!type) this.$events = null;
+		else if (this.$events[type]) this.$events[type] = null;
+		return this;
+	},
+
+	extend: function(properties) {
+		return $extend(this, properties);
+	},
+
+	handlers: new Hash(),
+
+	parsers: new Hash()
+
+};
+
+SqueezeBox.extend(new Events($empty)).extend(new Options($empty)).extend(new Chain($empty));
+
+SqueezeBox.parsers.extend({
+
+	image: function(preset) {
+		return (preset || (/\.(?:jpg|png|gif)$/i).test(this.url)) ? this.url : false;
+	},
+
+	clone: function(preset) {
+		if ($(this.options.target)) return $(this.options.target);
+		if (this.element && !this.element.parentNode) return this.element;
+		var bits = this.url.match(/#([\w-]+)$/);
+		return (bits) ? $(bits[1]) : (preset ? this.element : false);
+	},
+
+	ajax: function(preset) {
+		return (preset || (this.url && !(/^(?:javascript|#)/i).test(this.url))) ? this.url : false;
+	},
+
+	iframe: function(preset) {
+		return (preset || this.url) ? this.url : false;
+	},
+
+	string: function(preset) {
+		return true;
+	}
+});
+
+SqueezeBox.handlers.extend({
+
+	image: function(url) {
+		var size, tmp = new Image();
+		this.asset = null;
+		tmp.onload = tmp.onabort = tmp.onerror = (function() {
+			tmp.onload = tmp.onabort = tmp.onerror = null;
+			if (!tmp.width) {
+				this.onError.delay(10, this);
+				return;
+			}
+			var box = this.doc.getSize();
+			box.x -= this.options.marginImage.x;
+			box.y -= this.options.marginImage.y;
+			size = {x: tmp.width, y: tmp.height};
+			for (var i = 2; i--;) {
+				if (size.x > box.x) {
+					size.y *= box.x / size.x;
+					size.x = box.x;
+				} else if (size.y > box.y) {
+					size.x *= box.y / size.y;
+					size.y = box.y;
+				}
+			}
+			size.x = size.x.toInt();
+			size.y = size.y.toInt();
+			this.asset = $(tmp);
+			tmp = null;
+			this.asset.width = size.x;
+			this.asset.height = size.y;
+			this.applyContent(this.asset, size);
+		}).bind(this);
+		tmp.src = url;
+		if (tmp && tmp.onload && tmp.complete) tmp.onload();
+		return (this.asset) ? [this.asset, size] : null;
+	},
+
+	clone: function(el) {
+		if (el) return el.clone();
+		return this.onError();
+	},
+
+	adopt: function(el) {
+		if (el) return el;
+		return this.onError();
+	},
+
+	ajax: function(url) {
+		var options = this.options.ajaxOptions || {};
+		this.asset = new Request.HTML($merge({
+			method: 'get',
+			evalScripts: false
+		}, this.options.ajaxOptions)).addEvents({
+			onSuccess: function(resp) {
+				this.applyContent(resp);
+				if (options.evalScripts !== null && !options.evalScripts) $exec(this.asset.response.javascript);
+				this.fireEvent('onAjax', [resp, this.asset]);
+				this.asset = null;
+			}.bind(this),
+			onFailure: this.onError.bind(this)
+		});
+		this.asset.send.delay(10, this.asset, [{url: url}]);
+	},
+
+	iframe: function(url) {
+		this.asset = new Element('iframe', $merge({
+			src: url,
+			frameBorder: 0,
+			width: this.options.size.x,
+			height: this.options.size.y
+		}, this.options.iframeOptions));
+		if (this.options.iframePreload) {
+			this.asset.addEvent('load', function() {
+				this.applyContent(this.asset.setStyle('display', ''));
+			}.bind(this));
+			this.asset.setStyle('display', 'none').inject(this.content);
+			return false;
+		}
+		return this.asset;
+	},
+
+	string: function(str) {
+		return str;
+	}
+});
+SqueezeBox.handlers.url = SqueezeBox.handlers.ajax;
+SqueezeBox.parsers.url = SqueezeBox.parsers.ajax;
+SqueezeBox.parsers.adopt = SqueezeBox.parsers.clone;
+/**
+ * Sexy Alert Box - for mootools 1.2 - jQUery 1.3
+ * @name sexyalertbox.v1.2.js
+ * @author Eduardo D. Sada - http://www.coders.me/web-js-html/javascript/sexy-alert-box
+ * @version 1.2.2
+ * @date 25-May-2009
+ * @copyright (c) 2009 Eduardo D. Sada (www.coders.me)
+ * @license MIT - http://es.wikipedia.org/wiki/Licencia_MIT
+ * @example http://www.coders.me/ejemplos/sexy-alert-box/
+ * @based in <PBBAcpBox> (Pokemon_JOJO, <http://www.mibhouse.org/pokemon_jojo>)
+ * @thanks to Pokemon_JOJO!
+ * @features:
+ * * Chain Implemented (Cola de mensajes)
+ * * More styles (info, error, alert, prompt, confirm)
+ * * ESC would close the window
+ * * Focus on a default button
+*/
+
+/*
+Class: SexyAlertBox
+	Clone class of original javascript function : 'alert', 'confirm' and 'prompt'
+
+Arguments:
+	options - see Options below
+
+Options:
+	name - name of the box for use different style
+	zIndex - integer, zindex of the box
+	onReturn - return value when box is closed. defaults to false
+	onReturnFunction - a function to fire when return box value
+	BoxStyles - stylesheets of the box
+	OverlayStyles - stylesheets of overlay
+	showDuration - duration of the box transition when showing (defaults to 200 ms)
+	showEffect - transitions, to be used when showing
+	closeDuration - Duration of the box transition when closing (defaults to 100 ms)
+	closeEffect - transitions, to be used when closing
+	onShowStart - a function to fire when box start to showing
+	onCloseStart - a function to fire when box start to closing
+	onShowComplete - a function to fire when box done showing
+	onCloseComplete - a function to fire when box done closing
+*/
+
+var SexyAlertBox = new Class({
+  Implements: [Options, Chain],
+	getOptions: function() {
+		return {
+			name            : 'SexyAlertBox',
+			zIndex          : 65555,
+			onReturn        : false,
+			onReturnFunction: $empty,
+			BoxStyles       : { 'width': 500 },
+			OverlayStyles   : { 'background-color': '#000', 'opacity': 0.7 },
+			showDuration    : 200,
+			showEffect      : Fx.Transitions.linear,
+      closeDuration   : 100,
+			closeEffect     : Fx.Transitions.linear,
+			moveDuration    : 500,
+			moveEffect      : Fx.Transitions.Back.easeOut,
+			onShowStart     : $empty,
+			onShowComplete  : $empty,
+			onCloseStart    : $empty,
+			onCloseComplete : function(properties) {
+				this.options.onReturnFunction(this.options.onReturn);
+			}.bind(this)
+		};
+	},
+
+	initialize: function(options) {
+    this.i=0;
+    
+		this.setOptions(this.getOptions(), options);
+
+		this.Overlay = new Element('div', {
+			'id'    : 'BoxOverlay',
+			'styles': {
+          'display'           : 'none',
+          'position'          : 'absolute',
+          'top'               : '0',
+          'left'              : '0',
+          'opacity'           : 0,
+          'z-index'           : this.options.zIndex,
+          'background-color'  : this.options.OverlayStyles['background-color'],
+          'height'            : window.getScrollHeight() + 'px',
+          'width'             : window.getScrollWidth() + 'px'
+			}
+		});
+
+		this.Content = new Element('div', {
+			'id': this.options.name + '-BoxContenedor'
+		});
+
+    this.Contenedor = new Element('div', {
+      'id': this.options.name + '-BoxContent'
+    }).adopt(this.Content);
+
+		this.InBox = new Element('div', {
+			'id': this.options.name + '-InBox'
+		}).adopt(this.Contenedor);
+		
+		this.Box = new Element('div', {
+			'id': this.options.name + '-Box',
+			'styles': {
+				'display': 'none',
+				'z-index': this.options.zIndex + 2,
+				'position': 'absolute',
+				'top': '0',
+				'left': '0',
+				'width': this.options.BoxStyles['width'] + 'px'
+			}
+		}).adopt(this.InBox);
+
+    this.Overlay.injectInside(document.body);
+    this.Box.injectInside(document.body);
+
+    this.preloadImages();
+    
+		window.addEvent('resize', function() {
+			if(this.options.display == 1) {
+				this.Overlay.setStyles({
+					'height': window.getScrollHeight() + 'px',
+					'width': window.getScrollWidth() + 'px'
+				});
+				this.replaceBox();
+			}
+		}.bind(this));
+		
+		this.Box.addEvent('keydown', function(event) {
+        if (event.key == 'esc'){
+          this.options.onReturn = false;
+          this.display(0);
+        }
+    }.bind(this));
+		
+		window.addEvent('scroll', this.replaceBox.bind(this));
+	},
+
+  preloadImages: function() {
+    var img = new Array(2);
+	var uri_pattern = /\b((?:[a-z][\w-]+:(?:\/{1,3}|[a-z0-9%])|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}\/)(?:[^\s()<>]+|\(([^\s()<>]+|(\([^\s()<>]+\)))*\))+(?:\(([^\s()<>]+|(\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:'".,<>?«»“”‘’]))/ig;
+    img[0] = new Image();img[1] = new Image();img[2] = new Image();
+    img[0].src = this.Box.getStyle('background-image').match(uri_pattern);
+    img[1].src = this.InBox.getStyle('background-image').match(uri_pattern);
+    img[2].src = this.Contenedor.getStyle('background-image').match(uri_pattern);
+  },
+
+
+  togFlashObjects: function(state) {
+    var hideobj=new Array("embed", "iframe", "object");
+    for (y = 0; y < hideobj.length; y++) {
+     var objs = document.getElementsByTagName(hideobj[y]);
+     for(i = 0; i < objs.length; i++) {
+      objs[i].style.visibility = state;
+     }
+    }
+  },
+
+
+	/*
+	Property: display
+		Show or close box
+		
+	Argument:
+		option - integer, 1 to Show box and 0 to close box (with a transition).
+	*/	
+	display: function(option){
+		if(this.Transition)
+			this.Transition.cancel();				
+
+		// Show Box	
+		if(this.options.display == 0 && option != 0 || option == 1) {
+
+      if(Browser.Engine.trident4)
+        $$('select', 'object', 'embed').each(function(node){ node.style.visibility = 'hidden' });
+        
+      this.togFlashObjects('hidden');
+
+			this.Overlay.setStyle('display', 'block');
+			this.options.display = 1;
+			this.fireEvent('onShowStart', [this.Overlay]);
+
+			this.Transition = new Fx.Tween(this.Overlay,
+				{
+          property: 'opacity',
+					duration: this.options.showDuration,
+					transition: this.options.showEffect,
+					onComplete: function() {
+
+						sizes = window.getSize();
+						scrollito = window.getScroll();
+
+						this.Box.setStyles({
+							'display': 'block',
+							'left': (scrollito.x + (sizes.x - this.options.BoxStyles['width']) / 2).toInt()
+						});
+
+						this.replaceBox();
+						this.fireEvent('onShowComplete', [this.Overlay]);
+					}.bind(this)
+				}
+			).start(this.options.OverlayStyles['opacity']);
+
+		}
+		// Close Box
+		else {
+
+      if(Browser.Engine.trident4)
+        $$('select', 'object', 'embed').each(function(node){ node.style.visibility = 'visible' });
+
+      this.togFlashObjects('visible');
+
+      this.queue.delay(500,this);
+
+			this.Box.setStyles({
+				'display': 'none',
+				'top': 0
+			});
+			this.Content.empty();
+			this.options.display = 0;
+
+			this.fireEvent('onCloseStart', [this.Overlay]);
+
+      if(this.i==1) {
+        this.Transition = new Fx.Tween(this.Overlay,
+          {
+            property: 'opacity',
+            duration: this.options.closeDuration,
+            transition: this.options.closeEffect,
+            onComplete: function() {
+                this.fireEvent('onCloseComplete', [this.Overlay]);
+            }.bind(this)
+          }
+        ).start(0);
+      }
+
+		}
+	},
+
+	/*
+	Property: replaceBox
+		Move Box in screen center when brower is resize or scroll
+	*/
+	replaceBox: function() {
+		if(this.options.display == 1) {
+			sizes = window.getSize();
+      scrollito = window.getScroll();
+
+			if(this.MoveBox)
+				this.MoveBox.cancel();
+			
+			this.MoveBox = new Fx.Morph(this.Box, {
+				duration: this.options.moveDuration,
+				transition: this.options.moveEffect
+			}).start({
+
+				'left': (scrollito.x + (sizes.x - this.options.BoxStyles['width']) / 2).toInt(),
+				'top': (scrollito.y + (sizes.y - this.Box.offsetHeight) / 2).toInt()
+
+			});
+			
+      this.focusin.delay(this.options.moveDuration,this);
+			
+		}
+	},
+
+  focusin: function() {
+    if ($chk($('BoxAlertBtnOk'))) {
+      $('BoxAlertBtnOk').focus();
+    } else if ($chk($('BoxPromptInput'))) {
+        $('BoxPromptInput').focus();
+    } else if ($chk($('BoxConfirmBtnOk'))) {
+      $('BoxConfirmBtnOk').focus();
+    }
+  },
+
+	queue: function() {
+		this.i--;
+		this.callChain();
+	},
+
+
+	/*
+	Property: messageBox
+		Core system for show all type of box
+		
+	Argument:
+		type - string, 'alert' or 'confirm' or 'prompt'
+		message - text to show in the box
+		properties - see Options below
+		input - text value of default 'input' when prompt
+		
+	Options:
+		textBoxBtnOk - text value of 'Ok' button
+		textBoxBtnCancel - text value of 'Cancel' button
+		onComplete - a function to fire when return box value
+	*/	
+	messageBox: function(type, message, properties, input) {
+
+		this.chain(function () {
+
+      properties = $extend({
+        'textBoxBtnOk': 'OK',
+        'textBoxBtnCancel': 'Cancel',
+        'textBoxInputPrompt': null,
+        'password': false,
+        'onComplete': $empty
+      }, properties || {});
+
+
+      this.options.onReturnFunction = properties.onComplete;
+
+      this.ContenedorBotones = new Element('div', {
+        'id': this.options.name + '-Buttons'
+      });
+      
+
+      if(type == 'alert' || type == 'info' || type == 'error')
+      {
+          this.AlertBtnOk = new Element('input', {
+            'id': 'BoxAlertBtnOk',
+            'type': 'submit',
+            'value': properties.textBoxBtnOk,
+            'styles': {
+              'width': '70px'
+            }
+          });
+          
+          this.AlertBtnOk.addEvent('click', function() {
+            this.options.onReturn = true;
+            this.display(0);
+          }.bind(this));
+        
+          if(type == 'alert')
+            this.clase = 'BoxAlert';
+          else if(type == 'error')
+            this.clase = 'BoxError';
+          else if(type == 'info')
+            this.clase = 'BoxInfo';
+        
+          this.Content.setProperty('class',this.clase).set('html',message);
+
+          this.AlertBtnOk.injectInside(this.ContenedorBotones);
+          
+          this.ContenedorBotones.injectInside(this.Content);
+          this.display(1);
+      }
+      else if(type == 'confirm')
+      {
+          this.ConfirmBtnOk = new Element('input', {
+            'id': 'BoxConfirmBtnOk',
+            'type': 'submit',
+            'value': properties.textBoxBtnOk,
+            'styles': {
+              'width': '70px'
+            }
+          });
+
+          this.ConfirmBtnCancel = new Element('input', {
+            'id': 'BoxConfirmBtnCancel',
+            'type': 'submit',
+            'value': properties.textBoxBtnCancel,
+            'styles': {
+              'width': '70px'
+            }
+          });
+
+          this.ConfirmBtnOk.addEvent('click', function() {
+            this.options.onReturn = true;
+            this.display(0);
+          }.bind(this));
+
+          this.ConfirmBtnCancel.addEvent('click', function() {
+            this.options.onReturn = false;
+            this.display(0);
+          }.bind(this));
+
+          this.Content.setProperty('class','BoxConfirm').set('html',message);
+
+          this.ConfirmBtnOk.injectInside(this.ContenedorBotones);
+          this.ConfirmBtnCancel.injectInside(this.ContenedorBotones);
+          
+          this.ContenedorBotones.injectInside(this.Content);
+          this.display(1);
+      }
+      else if(type == 'prompt')
+      {
+          this.PromptBtnOk = new Element('input', {
+            'id': 'BoxPromptBtnOk',
+            'type': 'submit',
+            'value': properties.textBoxBtnOk,
+            'styles': {
+              'width': '70px'
+            }
+          });
+
+          this.PromptBtnCancel = new Element('input', {
+            'id': 'BoxPromptBtnCancel',
+            'type': 'submit',
+            'value': properties.textBoxBtnCancel,
+            'styles': {
+              'width': '70px'
+            }
+          });
+          
+          type = properties.password ? 'password' : 'text';
+          this.PromptInput = new Element('input', {
+            'id': 'BoxPromptInput',
+            'type': type,
+            'value': input,
+            'styles': {
+              'width': '250px'
+            }
+          });
+
+          this.PromptBtnOk.addEvent('click', function() {
+            this.options.onReturn = this.PromptInput.value;
+            this.display(0);
+          }.bind(this));
+
+          this.PromptBtnCancel.addEvent('click', function() {
+            this.options.onReturn = false;
+            this.display(0);
+          }.bind(this));
+
+          this.Content.setProperty('class','BoxPrompt').set('html',message + '<br />');
+          this.PromptInput.injectInside(this.Content);
+          new Element('br').injectInside(this.Content);
+          this.PromptBtnOk.injectInside(this.ContenedorBotones);
+          this.PromptBtnCancel.injectInside(this.ContenedorBotones);
+
+
+          this.ContenedorBotones.injectInside(this.Content);
+
+          this.display(1);
+      }
+      else
+      {
+          this.options.onReturn = false;
+          this.display(0);		
+      }
+
+    });
+
+		this.i++;
+
+		if(this.i==1) this.callChain();
+
+	},
+
+	/*
+	Property: alert
+		Shortcut for alert
+		
+	Argument:
+		properties - see Options in messageBox
+	*/		
+	alert: function(message, properties){
+		this.messageBox('alert', message, properties);
+	},
+
+	/*
+	Property: info
+		Shortcut for alert info
+		
+	Argument:
+		properties - see Options in messageBox
+	*/		
+	info: function(message, properties){
+		this.messageBox('info', message, properties);
+	},
+
+	/*
+	Property: error
+		Shortcut for alert error
+		
+	Argument:
+		properties - see Options in messageBox
+	*/		
+	error: function(message, properties){
+		this.messageBox('error', message, properties);
+	},
+
+	/*
+	Property: confirm
+		Shortcut for confirm
+		
+	Argument:
+		properties - see Options in messageBox
+	*/
+	confirm: function(message, properties){
+		this.messageBox('confirm', message, properties);
+	},
+
+	/*
+	Property: prompt
+		Shortcut for prompt
+		
+	Argument:
+		properties - see Options in messageBox
+	*/	
+	prompt: function(message, input, properties){
+		this.messageBox('prompt', message, properties, input);
+	}
+});
+SexyAlertBox.implement(new Events, new Options);

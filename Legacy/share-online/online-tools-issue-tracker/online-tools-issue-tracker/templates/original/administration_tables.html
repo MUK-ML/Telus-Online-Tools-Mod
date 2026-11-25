@@ -1,0 +1,125 @@
+<script type="text/javascript">
+<!--
+	// Set the dictionary for javascript validation
+	var js_lang_error_numeric = '{system_error_numeric}';
+	var js_lang_error_freemask = '{system_error_freemask}';
+	var js_lang_error_minlenght = '{system_js_error_minlenght}';
+	var js_lang_error_prepend = '{system_js_error_prepend}';
+-->
+</script>
+<script type="text/javascript" src="templates/original/javascript/administration.telus"></script>
+<!-- IMPORT CALENDAR -->
+<script type="text/javascript" src="templates/original/javascript/jscalendar/calendar.telus"></script>
+<script type="text/javascript" src="templates/original/javascript/jscalendar/calendar_setup.telus"></script>
+<script type="text/javascript" src="templates/original/javascript/jscalendar/lang/calendar-en.telus"></script>
+<!-- IMPORT FILE MANAGER -->
+<link rel="stylesheet" media="all" type="text/css" href="javascript/filemanager/Css/FileManager.css" />
+<link rel="stylesheet" media="all" type="text/css" href="javascript/filemanager/Css/Additions.css" />
+<script type="text/javascript" src="javascript/filemanager/Source/FileManager.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Language/Language.en.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Language/Language.fr.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Additions.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Uploader/Fx.ProgressBar.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Uploader/Swiff.Uploader.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Uploader.telus"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+</div>
+<div id="frontpage">
+	<div id="toolbar">
+		<div id="my-toolbar">
+			<li class="img-padding-right selected"><a href="index.php?module=administration&action=tables"><img src="templates/original/images/tables.png" class="" border="0" />{administration_system_tables}</a></li>
+			<li class="img-padding-right"><a href="index.php?module=users&action=main"><img src="templates/original/images/user.png" class="" border="0" />{administration_system_users}</a></li>
+			<li class="img-padding-right"><a href="index.php?module=groups&action=main"><img src="templates/original/images/groups.png" class="" border="0" />{administration_system_groups}</a></li>
+		</div>
+	</div>
+	<!-- ERROR MESSAGE -->
+	<div id="error" class="spacer hide">
+		Message goes here
+	</div>
+	<!-- ERROR MESSAGE -->
+	<div id="admin-boxes">
+		<div id="row1">
+			<!-- BANDS -->
+			<div class="boxes" id="column1">
+				<div>
+					<div style="" class="expand pointer">
+						<a class="" href="index.php?module=administration&action=add_tables&ref=bands" title="{administration_click_to_add_band}" rel="boxed"><img src="templates/original/images/add.png" width="16" height="16" border="0" /></a>
+					</div>
+					<div><h2 class="">{administration_tables_bands}</h2></div>
+				</div>
+				<ul class="boxes-container">
+					%bands.list%
+				</ul>
+			</div>
+			<!-- CARRIERS -->
+			<div class="boxes" id="column1">
+				<div>
+					<div style="" class="expand pointer">
+						<a class="" href="index.php?module=administration&action=add_tables&ref=carriers" title="{administration_click_to_add_carrier}" rel="boxed"><img src="templates/original/images/add.png" width="16" height="16" border="0" /></a>
+					</div>
+					<div><h2 class="">{administration_tables_carriers}</h2></div>
+				</div>
+				<ul class="boxes-container">
+					%carriers.list%
+				</ul>
+			</div>
+			<!-- FUNCTIONAL AREAS -->
+			<div class="boxes" id="column1">
+				<div>
+					<div style="" class="expand pointer">
+						<a class="" href="index.php?module=administration&action=add_tables&ref=areas" title="{administration_click_to_add_area}" rel="boxed"><img src="templates/original/images/add.png" width="16" height="16" border="0" /></a>
+					</div>
+					<div><h2 class="">{administration_tables_areas}</h2></div>
+				</div>
+				<ul class="boxes-container">
+					%areas.list%
+				</ul>
+			</div>
+			<!-- PHASES -->
+			<div class="boxes" id="column1">
+				<div>
+					<div style="" class="expand pointer">
+						<a class="" href="index.php?module=administration&action=add_tables&ref=phases" title="{administration_click_to_add_phases}" rel="boxed"><img src="templates/original/images/add.png" width="16" height="16" border="0" /></a>
+					</div>
+					<div><h2 class="">{administration_tables_phases}</h2></div>
+				</div>
+				<ul class="boxes-container">
+					%phases.list%
+				</ul>
+			</div>
+			<!-- OEM -->
+			<div class="boxes" id="column1">
+				<div>
+					<div style="" class="expand pointer">
+						<a class="" href="index.php?module=administration&action=add_tables&ref=oems" title="{administration_click_to_add_oem}" rel="boxed"><img src="templates/original/images/add.png" width="16" height="16" border="0" /></a>
+					</div>
+					<div><h2 class="">{administration_tables_oem}</h2></div>
+				</div>
+				<ul class="boxes-container">
+					%oem.list%
+				</ul>
+			</div>
+		<!-- APPLICATION VERSION -->
+		<div class="boxes" id="column1">
+			<div>
+				<div style="" class="expand pointer">
+					<!-- No add button for version - it's a single config item -->
+				</div>
+				<div><h2 class="">{administration_application_version}</h2></div>
+			</div>
+			<div class="boxes-container" style="padding: 15px;">
+				<form id="versionForm" method="post" action="index.php?module=administration&action=update_version">
+					<div style="margin-bottom: 15px;">
+						<label for="application_version" style="display: block; margin-bottom: 8px; font-weight: bold;">{administration_version_label}:</label>
+						<input type="text" id="application_version" name="application_version" value="%application.version%" maxlength="50" class="std-textbox" placeholder="e.g., v0.0.190" style="width: 250px; padding: 5px;" />
+					</div>
+					<input type="hidden" name="token" value="%token%" />
+					<button type="submit" class="button" style="padding: 6px 16px; cursor: pointer;">{system_button_save}</button>
+				</form>
+			</div>
+		</div>
+	</div>
+	<div class="spacer"></div>
+	</div>
+	<div id="fake-admin-div"></div>

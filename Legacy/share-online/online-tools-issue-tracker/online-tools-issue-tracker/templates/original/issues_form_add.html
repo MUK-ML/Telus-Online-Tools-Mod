@@ -1,0 +1,364 @@
+<script type="text/javascript">
+<!--
+	// Set the dictionary for javascript validation
+	var js_lang_error_numeric = '{system_error_numeric}';
+	var js_lang_error_freemask = '{system_error_freemask}';
+	var js_lang_error_minlenght = '{system_js_error_minlenght}';
+	var js_lang_error_prepend = '{system_js_error_prepend}';	
+	var js_issues_timestamp_message = '%issues.user_timestamp%';
+	// Autopopulate forms values
+	%issues.js.autopopulate%	
+	// Autocomplete tokens
+	var tokens = [%issues.reported_by_tokens%];
+
+-->
+</script>
+<!-- AUTOCOMPLETER -->
+<script type="text/javascript" src="javascript/autocomplete/autocompleter.telus"></script>
+<script type="text/javascript" src="javascript/autocomplete/observer.telus"></script>
+<script type="text/javascript" src="javascript/autocomplete/autocompleter.local.telus"></script>
+<!-- IMPORT CALENDAR -->
+<script type="text/javascript" src="templates/original/javascript/jscalendar/calendar.telus"></script>
+<script type="text/javascript" src="templates/original/javascript/jscalendar/calendar_setup.telus"></script>
+<script type="text/javascript" src="templates/original/javascript/jscalendar/lang/calendar-en.telus"></script>
+<!-- FANCY UPLOAD -->
+<!--
+<script type="text/javascript" src="javascript/fancyupload/Swiff.Uploader.telus"></script>
+<script type="text/javascript" src="javascript/fancyupload/Fx.ProgressBar.telus"></script>
+<script type="text/javascript" src="javascript/fancyupload/FancyUpload2.telus"></script>
+-->
+<!--<script type="text/javascript" src="templates/original/javascript/upload.telus?SVN=252"></script>-->
+<!-- -->
+<script type="text/javascript" src="templates/original/javascript/issues.telus?v=%issues.js.version%"></script>
+
+
+<script type="text/javascript">
+	// Function to extract and return file size in KB or MB, throws error if file size exceeds 200MB
+	function getFileSize(file) {
+			const maxSizeInMB = 200; // 200MB limit
+			const fileSizeInMB = file.size / (1024 * 1024); // Calculate file size in MB
+
+			// Check if the file exceeds the maximum size
+			if (fileSizeInMB > maxSizeInMB) {
+					return { error: 'File size exceeds 200MB' };
+			}
+
+			// Return file size in KB or MB
+			let fileSize;
+			if (fileSizeInMB > 1) {
+					fileSize = (Math.round(fileSizeInMB * 100) / 100).toString() + ' MB';
+			} else {
+					const fileSizeInKB = file.size / 1024; // Calculate file size in KB
+					fileSize = (Math.round(fileSizeInKB * 100) / 100).toString() + ' KB';
+			}
+
+			return { fileSize };
+	}
+
+	// Main function to handle file selection
+	function fileSelected() {
+    var fileInput = document.getElementById('Filedata');
+    var file = fileInput.files[0];
+
+    if (file) {
+			const { fileSize, error } = getFileSize(file);  // Call getFileSize function
+
+			if (error) {
+				alert(error);
+
+				// Reset the selected file
+				fileInput.value = "";
+
+				// Reset the file details fields
+				document.getElementById('fileName').innerHTML = '';
+				document.getElementById('fileSize').innerHTML = '';
+				document.getElementById('fileType').innerHTML = '';
+				document.getElementById('file-info').innerHTML = '';
+
+				return; 
+			}
+
+			// Display file details
+			document.getElementById('fileName').innerHTML = 'Name: ' + file.name;
+			document.getElementById('fileSize').innerHTML = 'Size: ' + fileSize;
+			document.getElementById('fileType').innerHTML = 'Type: ' + file.type;
+			document.getElementById('file-info').innerHTML = "</br>[Selected File]<br/>Name: " + file.name + "</br> Size: " + fileSize + "</br></br>";
+    }
+	}
+
+	// function fileSelected() {
+	// 	var file = document.getElementById('Filedata').files[0];
+	// 	if (file) {
+	// 		const { fileSize, error } = getFileSize(file);
+
+	// 		if (error) {
+	// 				alert(error); // Display error if file exceeds 200MB
+	// 				return;
+	// 		}
+
+	// 		document.getElementById('fileName').innerHTML = 'Name: ' + file.name;
+	// 		document.getElementById('fileSize').innerHTML = 'Size: ' + fileSize;
+	// 		document.getElementById('fileType').innerHTML = 'Type: ' + file.type;
+
+	// 		document.getElementById('file-info').innerHTML = "</br>[Selected File]<br/>Name: " + file.name + "</br> Size: " + fileSize + "</br></br>";
+	// 	}
+	// }
+
+	function sanitizeFileName(filename) {
+    // Replace all non-alphanumeric characters (except periods) with an underscore
+    let sanitized = filename.replace(/[^A-Za-z0-9.]/g, '_');
+
+    // Replace multiple underscores with a single one
+    sanitized = sanitized.replace(/_+/g, '_');
+
+    return sanitized;
+	}
+	  
+	function functionAddFileList(fileName,fileSize,hash,bucketFileName) {
+		var ul = document.getElementById('attach-list');
+		var li = document.createElement('li')
+		
+		//LI body
+		//file size
+		var fileSizeItem = document.createElement("span");
+		fileSizeItem.innerHTML = fileSize;
+		fileSizeItem.setAttribute('class','file-size');
+		
+		//remove link
+		var removeLink = document.createElement("a");
+		removeLink.innerHTML = "Remove";
+		removeLink.setAttribute('class','file-remove');
+		removeLink.setAttribute('href','#');
+		removeLink.setAttribute('rel',hash);
+		removeLink.setAttribute('title','Click to remove this entry.');
+		
+		//fileName
+		var fileNameItem = document.createElement("span");
+		fileNameItem.innerHTML = sanitizeFileName(fileName);
+		fileNameItem.setAttribute('class','file-name');
+		
+		//fileInfo
+		var fileInfoItem = document.createElement("span");
+		fileInfoItem.setAttribute('class','file-info');
+		var uploadResult = document.createElement("strong");
+		uploadResult.innerHTML = "File was uploaded.";
+		fileInfoItem.appendChild(uploadResult);
+		
+		li.appendChild(fileSizeItem);
+		li.appendChild(removeLink);
+		li.appendChild(fileNameItem);
+		// li.appendChild(fileInfoItem);
+		li.setAttribute('class','file file-success');
+		ul.appendChild(li);
+		
+		//attach listener to remove link
+		removeTempUploadfromDB(removeLink, bucketFileName);
+	}
+	  
+		//We can use one Request object many times.
+		var req = new Request({
+
+			url: 'index.php?module=attachments&action=deleteTempUpload',
+
+			onSuccess: function(response){
+				var response = JSON.decode(response);
+				if( response === 0 || response=='undefined' ){
+					alert('Could not find the requested data');
+					return false;
+				}
+				
+				if( response.status ){
+					//alert(response.file)
+					return true;
+				}else{
+					alert(response.error);
+					return false;
+				}
+			},
+			// Our request will most likely succeed, but just in case, we'll add an
+			// onFailure method which will let the user know what happened.
+			onFailure: function(){
+				alert('Could not find the requested data');
+				return false;
+			}		
+		});	
+		
+		// Remove temp attachments on db
+		function removeTempUploadfromDB(el, bucketFileName) {
+			el.addEvent('click',function() {
+				var file_hash = el.get('rel');
+				
+				var params = 'file_hash=' + encodeURIComponent(file_hash) + '&bucketFileName=' + encodeURIComponent(bucketFileName);
+
+				if( req.send(params) ){
+					new Fx.Reveal(el.getParent('li'),{
+							duration:300,
+							onComplete: function() {
+								el.getParent('li').dispose();
+							}
+					}).dissolve();
+				}
+			});	
+		};
+
+		function uploadFile() {
+			if(!document.getElementById('Filedata').files[0]) {
+				alert("No file selected.");
+				return;
+			}
+			var myURI = new URI(window.location.href);	
+			var SID = document.getElementById('current_SID').value;
+			var token = document.getElementById('token').value;
+			url = myURI.get('scheme') +'://'+ myURI.get('host')+ (myURI.get("port")? ":" + myURI.get("port") : '') +''+ myURI.get('directory')+''+ myURI.get('file');
+			// url is read from the form, so you just have to change one place
+			url = url+'?module=issues&action=upload&SID='+SID+'&token='+token;
+
+			var fd = new FormData();
+			fd.append("Filedata", document.getElementById('Filedata').files[0]);
+			var xhr = new XMLHttpRequest();
+			xhr.upload.addEventListener("progress", uploadProgress, false);
+			xhr.addEventListener("load", uploadComplete, false);
+			xhr.addEventListener("error", uploadFailed, false);
+			xhr.addEventListener("abort", uploadCanceled, false);
+			xhr.open("POST", url);
+			xhr.send(fd);
+		}
+
+		function uploadProgress(evt) {
+			if (evt.lengthComputable) {
+				var percentComplete = Math.round(evt.loaded * 100 / evt.total);
+				document.getElementById('progressNumber').innerHTML = percentComplete.toString() + '%';
+				var x = document.getElementsByClassName('upload-progress-text');
+				x[0].innerHTML = percentComplete.toString() + '%';
+				var progressBarWidth = -400+(250* (percentComplete/100) );
+				var progressBar = document.getElementById('upload-progress-bar');
+				progressBar.setAttribute("style","background-position: "+progressBarWidth+"px 0px");
+			} else {
+				document.getElementById('progressNumber').innerHTML = 'unable to compute';
+			}
+		}
+
+		function uploadComplete(evt) {
+			/* This event is raised when the server send back a response */
+			//alert(evt.target.responseText);
+
+			//get responseText and parse into JSON array
+			var json = new Hash(JSON.decode(evt.target.responseText,true) || {});
+			
+			//is there any error?
+			var errorTxt = json.get("error");
+			if (errorTxt) {
+				alert(errorTxt);
+			}
+			else {
+			
+				//find the file element on the page
+				var fileName = json.get("name");
+				var fileSize = json.get("filesize");
+				var fileHash = json.get("hash");
+				var bucketFileName = json.get("bucketFileName");
+				
+				//do we have a returned name? if no, something went wrong.  ask user to reload the page and try again
+				if (fileName==null) {
+					alert("Something went wrong.  Please refresh the page and try again");
+				}
+				else {
+					functionAddFileList(fileName,fileSize,fileHash,bucketFileName);
+				}
+			}
+			
+			//clear the browse file data
+			document.getElementById('file-info').innerHTML = "";
+		}
+
+		function uploadFailed(evt) {
+			alert("There was an error attempting to upload the file.");
+		}
+
+		function uploadCanceled(evt) {
+			alert("The upload has been canceled by the user or the browser dropped the connection.");
+		}
+	</script>
+
+
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+</div>
+<br class="clear" />
+<div id="container">
+	<!-- SYSTEM MESSAGE -->
+	%system.message%
+	<!-- SYSTEM MESSAGE -->
+	<div id="left-side-full">
+		<fieldset class="fieldset" style="">
+			<legend class="" id="">%issues.form.title%</legend>
+			<a name="view"></a>
+  
+			<form id="issueForm" name="issueForm" action="%system.siteurl%?module=issues&action=%issues.action%" method="post" enctype="multipart/form-data">
+				%issues.input.hiddens%
+				<!-- HIDDEN SYSTEM INPUT TYPES -->
+				%system.hiddens%
+				<!-- HIDDEN SYSTEM INPUT TYPES -->
+				<div class="" style="">
+					<br class="clear" />
+					<div id="" style="float:left;">
+						<h2 style="margin-top:0 !important;">%issues.project_name_info%</h2>					
+						<input name="save_stay" type="button" value="{issues_save}" class="buttons %issues.button.save.hide%" onclick="return submitForm(3);" />
+						<input name="save_prev" id="save_prev" type="button" value="{issues_save_and_prev}" class="buttons %issues.button.next.hide%" onclick="return submitForm(2);" />
+						<input name="save_next" id="save_next" type="button" value="{issues_save_and_next}" class="buttons %issues.button.next.hide%" onclick="return submitForm(1);" />						
+						<input name="Submit" type="button" value="{issues_save_exit}" class="buttons %issues.button.save.hide%" onclick="return submitForm(0);" />
+					</div>
+					<div class="prev-next" id="" style="">%issues.links.previous% %issues.links.next%</div>
+					<br class="clear" />
+				</div>
+				<br class="clear" />
+				<div id="tabs-blocks">
+					%issues.fields%					
+					<!-- HISTORY -->
+					<h4 title="" class="%tab.history.hide%"><span class="tab-index" rel="9">{issues_tab_history}</span></h4>
+					<div id="form-basic-height">	
+						<div>
+							<div style="">
+								%issues.history%
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- HISTORY -->
+				<br class="clear" />
+				<div class="" style="">
+					<div id="" style="float:left;">						
+						<input name="save_stay" type="button" value="{issues_save}" class="buttons %issues.button.save.hide%" onclick="return submitForm(3);" />
+						<input name="save_prev" id="save_prev" type="button" value="{issues_save_and_prev}" class="buttons %issues.button.next.hide%" onclick="return submitForm(2);" />
+						<input name="save_next" id="save_next" type="button" value="{issues_save_and_next}" class="buttons %issues.button.next.hide%" onclick="return submitForm(1);" />						
+						<input name="Submit" type="button" value="{issues_save_exit}" class="buttons %issues.button.save.hide%" onclick="return submitForm(0);"
+						/>
+					</div>
+					<div class="prev-next" id="" style="">%issues.links.previous% %issues.links.next%</div>
+					<br class="clear" />
+				</div>				
+			</form>
+		</fieldset>
+		<div id="loading-indicator"><!-- spanner --></div>
+	</div>
+	<br class="clear" />
+</div>
+<script src="/issues/javascript/modal.js"></script>
+<script src="/issues/javascript/validations/addIssueValidator.js"></script>
+<script>
+	function handleAssetFormValidation() {
+		const {isValid, errors} = window.AddIssueValidator.validate();
+		if(!isValid) {
+			const errorHtml = `
+				<ol>
+					${errors.map((error) => `<li>${error}</li>`).join('')}
+				</ol>
+			`;
+			document.getElementById('modal-body').innerHTML = errorHtml;
+			openModal();
+			return false;
+		}
+		
+		return true;
+	}
+</script>

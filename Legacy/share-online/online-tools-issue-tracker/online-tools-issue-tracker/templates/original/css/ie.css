@@ -1,0 +1,78 @@
+.ie-small-font{
+	font-size:10px;
+}
+body {
+	/* Text-Sizing with ems: http://www.clagnut.com/blog/348/ */
+	font-family: "Lucida Grande", Verdana, Helvetica, Arial, sans-serif;
+	color: #536482;
+	background: #fff;	
+	margin: 0px 15px;
+}
+#container {
+	width:97%;
+}
+#attach-bar{
+	margin-top:15px;
+}
+.ie-div-padding-account{
+	padding-left:255px;
+}
+#quick-search img{
+	vertical-align:-1px !important;
+}
+.expand{float:left;margin-top:-2px !important;}
+
+/* Reports */
+#reports-export-menu{
+	margin-right:-1px !important;
+}
+/* Menu */
+#top-menu li a, #top-menu li a:visited {
+	padding:0 10px 0 0;
+}
+#top-menu li a:hover,.top-menu-hover {
+	padding:0 10px 0 0;
+}
+#top-menu li a.chosen,#top-menu li a.chosen:visited,#top-menu li a:active,#top-menu li a:focus {
+	padding:0 10px 0 0;
+}
+#top-menu li.menu-item-index{width:105px;}
+#top-menu li.menu-item-search{width:100px;}
+#top-menu li.menu-item-login{width:100px;}
+#top-menu li.menu-item-issues{width:95px;}
+#top-menu li.menu-item-export{width:100px;}
+#top-menu li.menu-item-users{width:100px;}
+#top-menu li.menu-item-groups{width:100px;}
+#top-menu li.menu-item-account{width:105px;}
+#top-menu li.menu-item-projects{width:100px;}
+#top-menu li.menu-item-files{width:100px;}
+#top-menu li.menu-item-import{width:90px;}
+#top-menu li.menu-item-admin{width:130px;}
+#top-menu li.menu-item-notif{width:100px;}
+#top-menu li.menu-item-reports{width:90px;}
+#top-menu li.menu-item-logout{width:85px;}
+#top-menu li.menu-item-help{width:70px;}
+#top-menu li.menu-item-feedback{width:110px;}
+#top-menu li.menu-item-tips{width:120px;}
+#subMenusContainer li, #nav li{
+	margin-bottom:-0.99em;
+}
+#subMenusContainer li a{
+	position:relative;
+}
+#toolbar select{
+	width:auto !important;
+}
+.pagination-links{
+	padding-top:5px !important;
+}
+.issues-subtitle{
+	height:15px !important;
+}
+.margin-pad-filter{margin-left:-6px !important;}
+
+#my-toolbar li .nav-text{
+	vertical-align:-3px !important;
+	padding:0px 0px 0px 0px !important;
+}
+.filters-pad{padding-left:275px !important;}

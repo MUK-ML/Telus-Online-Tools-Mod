@@ -1,0 +1,125 @@
+<script type="text/javascript" src="templates/original/javascript/administration.telus"></script>
+<!-- IMPORT CALENDAR -->
+<script type="text/javascript" src="templates/original/javascript/jscalendar/calendar.telus"></script>
+<script type="text/javascript" src="templates/original/javascript/jscalendar/calendar_setup.telus"></script>
+<script type="text/javascript" src="templates/original/javascript/jscalendar/lang/calendar-en.telus"></script>
+<!-- IMPORT FILE MANAGER -->
+<link rel="stylesheet" media="all" type="text/css" href="javascript/filemanager/Css/FileManager.css" />
+<link rel="stylesheet" media="all" type="text/css" href="javascript/filemanager/Css/Additions.css" />
+<script type="text/javascript" src="javascript/filemanager/Source/FileManager.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Language/Language.en.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Language/Language.fr.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Additions.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Uploader/Fx.ProgressBar.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Uploader/Swiff.Uploader.telus"></script>
+<script type="text/javascript" src="javascript/filemanager/Source/Uploader.telus"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+</div>
+<div id="frontpage">
+	<div id="toolbar">
+		<div id="my-toolbar">
+			<li class="img-padding-right"><a href="index.php?module=administration&action=tables"><img src="templates/original/images/tables.png" class="" border="0" />{administration_system_tables}</a></li>
+			<li class="img-padding-right"><a href="index.php?module=users&action=main"><img src="templates/original/images/user.png" class="" border="0" />{administration_system_users}</a></li>
+			<li class="img-padding-right"><a href="index.php?module=groups&action=main"><img src="templates/original/images/groups.png" class="" border="0" />{administration_system_groups}</a></li>
+		</div>
+	</div>
+	<!-- ERROR MESSAGE -->
+	<div id="error" class="spacer hide">
+		Message goes here
+	</div>
+	<!-- ERROR MESSAGE -->
+	<div id="admin-boxes">
+		<div id="row1">
+			<div class="boxes" id="column1">
+				<div>
+					<div><h2 class=""><img src="templates/original/images/key.png" class="" border="0" />{administration_open_sessions_title}</h2></div>
+					<div style="" class="expand pointer"></div>					
+				</div>
+				<ul class="boxes-container">
+					%sessions.list%
+				</ul>
+			</div>
+			<div class="boxes" id="column2">
+				<div>
+					<div><h2 class=""><img src="templates/original/images/lock.png" class="" border="0" />{administration_password_request_title}</h2></div>
+					<div class="expand pointer"></div>					
+				</div>
+				<ul class="boxes-container">
+					%requests.list%
+				</ul>
+			</div>
+			<div class="boxes" id="column3">
+				<div>
+					<div><h2 class=""><img src="templates/original/images/messages.png" class="" border="0" />{administration_broadcast_message_title}</h2></div>
+					<div class="expand pointer"></div>					
+				</div>
+				<ul class="boxes-container">
+					<li>
+						<br />
+						<textarea name="broadcast_message" id="broadcast_message" cols="25" rows="5" style="width:95%;border:1px solid #cecece"></textarea>
+					</li>
+					<li>
+						{administration_broadcast_expiration_date}<br />
+						<input id="broadcast_expiry" class="std-textbox width-85p" type="text" mask="date" message="{administration_error_broadcast_expiration_date}" required="1" maxlength="10" value="%broadcast.expiry%" name="broadcast_expiry"/><img style="padding-left: 5px;" onclick="return showCalendar('broadcast_expiry', '%d/%m/%Y');" src="templates/original/images/cal.gif"/>
+					</li>
+					<li>
+						{administration_broadcast_expiration_date_time}<br />
+						<select name="broadcast_hours" id="broadcast_hours" class="std-select-unsize width-50">
+							<option value="1">01</option>
+							<option value="2">02</option>
+							<option value="3">03</option>
+							<option value="4">04</option>
+							<option value="5">05</option>
+							<option value="6">06</option>
+							<option value="7">07</option>
+							<option value="8">08</option>
+							<option value="9">09</option>
+							<option value="10">10</option>
+							<option value="11">11</option>
+							<option value="12">12</option>
+						</select>
+						<select name="broadcast_minutes" id="broadcast_minutes" class="std-select-unsize width-50">
+							<option value="0">00</option>
+							<option value="15">15</option>
+							<option value="30">30</option>
+							<option value="45">45</option>
+						</select>
+						<select name="broadcast_time" id="broadcast_time" class="std-select-unsize width-50">
+							<option value="1">AM</option>
+							<option value="2">PM</option>
+						</select>
+					</li>
+						<li class="spacer"></li>
+						<!--<li>
+							<input type="checkbox" name="broadcast_connected" class="check-me" id="broadcast_connected" /> <label for="broadcast_connected">{administration_broadcast_connected_only}</label>
+						</li>-->
+						<li class="actions">
+							<a class="button-plain broadcast" href="index.php?module=administration&action=broadcast">{administration_send_message}</a>
+						</li>
+					</li>
+				</ul>
+			</div>
+			<div class="boxes" id="column4">
+				<div>
+					<div><h2 class=""><img src="templates/original/images/mail.png" class="" border="0" />{administration_email_test}</h2></div>
+					<div class="expand pointer"></div>					
+				</div>
+				<ul class="boxes-container">
+					<li>
+						<br />
+						<textarea name="email_message" id="email_message" cols="25" rows="5" style="width:95%;border:1px solid #cecece"></textarea>
+					</li>
+					<li>
+						{administration_email_information} <b>%administration.email%</b>
+					</li>
+					<li class="spacer"></li>					
+					<li class="actions">
+						<a class="button-plain email" href="index.php?module=administration&action=email">{administration_email_test_button}</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="spacer"></div>
+</div>

@@ -1,0 +1,210 @@
+/**
+* @ignore
+* Import javascript file
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		IssuesTracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+var myFileId = 0;
+var errorOnRecord = false;
+window.addEvent('domready', function() {
+
+	// When clicking on Get Data link
+	$('get-data-issues').addEvent('click', function() {
+		
+		// Set the loading indicator to every tab
+		$('tbl-container').addClass('ajax-loading-import');		
+		// Clean table
+		$('list-table-body').set('html','');		
+		//We can use one Request object many times.
+		var req = new Request({
+			url: 'index.php',
+			link: 'chain',
+			onSuccess: function(response){
+				var response = new Hash(JSON.decode(response, true) || {});
+				
+				if( response === 0 || response=='undefined' ){
+					alert('Could not find the requested data');
+					return false;
+				}
+				if( !response.success ){
+					$('tbl-container').removeClass('ajax-loading-import');					
+					alert(response.get('message'));
+					return false;
+				}				
+				var myTable  = $('list-table-body');				
+				// Content data
+				data = response.content;				
+				// Put content on table
+				myTable.set('html',data);				
+				// Set the loading indicator to every tab
+				$('tbl-container').removeClass('ajax-loading-import');
+				$('save-data-issues').style.display='';
+				$('start-data-issues').style.display='';
+				
+				$$('.import-error').each(function(el) {
+					errorOnRecord = true;
+				});
+				/* Tool Tips */
+				//store titles and text
+				$$('.Tips').each(function(element,index) {
+					var content = element.get('message');
+					element.store('tip:title', 'Message');
+					element.store('tip:text', content);
+				});
+				/**/
+				var tips2 = new Tips('.Tips', {
+					fixed: false,
+					hideDelay: 100,
+					showDelay: 200
+				});
+			},
+			// Our request will most likely succeed, but just in case, we'll add an
+			// onFailure method which will let the user know what happened.
+			onFailure: function(){
+				alert('Could not find the requested data');
+				return false;
+			}		
+		});		
+		// Execute request!
+		projectId = ($('project_id').options[$('project_id').selectedIndex].value);
+		req.send('module=import&action=issues_preview&project='+projectId);
+		return true;
+	});
+	$('save-data-issues').addEvent('click', function() {		
+		// If there is at least one error on a record, do not allow to submit
+		if( errorOnRecord ){
+			alert('There is an error on your file, mouse over on the colored row and check your imported file.');
+			return false;
+		}		
+		// Set the loading indicator to every tab
+		$('tbl-container').addClass('ajax-loading-import');
+		//We can use one Request object many times.
+		var saveReq = new Request({
+			url: 'index.php',
+			link: 'chain',
+			onSuccess: function(response){
+				var response = new Hash(JSON.decode(response, true) || {});
+				
+				if( response === 0 || response=='undefined' ){
+					alert('Could not find the requested data');
+					$('tbl-container').removeClass('ajax-loading-import');		
+					return false;
+				}				
+				
+				if( !response.success ){
+					alert(response.message);
+				}else{
+					alert(response.message);
+					up.remove();
+					// Clean table
+					$('list-table-body').set('html','');					
+				}
+				
+				// Set the loading indicator to every tab
+				$('tbl-container').removeClass('ajax-loading-import');
+				
+				$('save-data-issues').style.display='none';
+				$('get-data-issues').style.display='none';
+				$('start-data-issues').style.display='none';
+			},
+			// Our request will most likely succeed, but just in case, we'll add an
+			// onFailure method which will let the user know what happened.
+			onFailure: function(){
+				alert('Could not find the requested data');
+				return false;
+			}		
+		});		
+		// Execute request!
+		projectId = ($('project_id').options[$('project_id').selectedIndex].value);
+		saveReq.send('module=import&action=issues_import&project='+projectId);
+		return true;
+	});	
+		
+	// When clicking on Start over link
+	$('start-data-issues').addEvent('click', function() {
+		up.remove();					
+		$('save-data-issues').style.display='none';
+		$('get-data-issues').style.display='none';
+		$('start-data-issues').style.display='none';
+		// Clean table
+		$('list-table-body').set('html','');
+		//Reset error flag
+		errorOnRecord = false;		
+		return true;
+	});
+	/**
+	 * Uploader instance
+	 */
+	var myURI = new URI(window.location.href);	
+	url = myURI.get('scheme') +'://'+ myURI.get('host')+''+ myURI.get('directory')+''+ myURI.get('file');
+
+	var up = new FancyUpload3.Attach('demo-list', '#demo-attach, #demo-attach-2', {
+		path: 'javascript/fancyupload/Swiff.Uploader.swf',	
+		url: url+'?module=import&action=upload',
+		fileSizeMax: 2 * 1024 * 1024,	
+		// Max file count
+		fileListMax:1,
+		// remove that line to select all files, or edit it, add more items
+		typeFilter: {
+			'Documents (*.xml)': '*.xml'
+		},
+		verbose: false,
+		// Append Session vars
+		appendCookieData:true,
+ 
+		onSelectFail: function(files) {
+			files.each(function(file) {
+				new Element('li', {
+					'class': 'file-invalid',
+					events: {
+						click: function() {
+							this.destroy();
+						}
+					}
+				}).adopt(
+					new Element('span', {html: file.validationErrorMessage || file.validationError})
+				).inject(this.list, 'bottom');
+			}, this);	
+		},
+ 
+		onFileSuccess: function(file,response) {
+			var json = new Hash(JSON.decode(response, true) || {});
+			if (json.get('status') == '1') {
+				file.ui.element.highlight('#e6efc2');
+				$('get-data-issues').style.display='';
+				$$('span.file-error').destroy();
+			} else {
+				file.ui.element.set('html','');
+				file.remove();
+				new Element('span', {
+					html: json.get('error'),
+					'class': 'file-error'
+				}).inject(file.ui.element, 'after');				
+			}	
+		}, 
+		onFileError: function(file) {
+			file.ui.cancel.set('html', 'Retry').removeEvents().addEvent('click', function() {
+				file.requeue();
+				return false;
+			});
+ 
+			new Element('span', {
+				html: file.errorMessage,
+				'class': 'file-error'
+			}).inject(file.ui.cancel, 'after');
+		}, 
+		onFileRequeue: function(file) {
+			file.ui.element.getElement('.file-error').destroy();
+ 
+			file.ui.cancel.set('html', 'Cancel').removeEvents().addEvent('click', function() {
+				file.remove();
+				return false;
+			}); 
+			this.start();
+		}
+ 
+	});	
+});

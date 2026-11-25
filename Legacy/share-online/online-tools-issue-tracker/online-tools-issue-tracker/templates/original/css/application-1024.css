@@ -1,0 +1,27 @@
+#reports-internal{
+	height:665px !important;
+}
+#report-content{
+	height:665px !important;	
+}
+.subcontent,.subcontent-table{
+	height:625px !important;
+}
+#form-basic-height{
+	height:890px !important;
+}
+#simple-results{
+	height:640px !important;
+}
+#form-basic-height{
+	height:500px !important;
+}
+.boxes{
+	height:610px !important;
+}
+div#tbl-container {
+	height: 635px !important;
+}
+#issue-form-height{
+	height:500px !important;
+}

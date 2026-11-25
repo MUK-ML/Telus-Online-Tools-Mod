@@ -1,0 +1,65 @@
+
+	<div id="left-side-full">
+		<fieldset class="fieldset" style="">
+			<legend class="" id="">%tables.page.title%</legend>
+			<a name="view"></a>
+			<form id="myForm" name="myForm" action="%system.siteurl%?module=administration" method="post">
+			%tables.input.hiddens%
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<!-- HIDDEN SYSTEM INPUT TYPES -->
+			<div class="">
+				<div class="field-label">
+					<label for="phase_name" name="label_phase_name" id="label_phase_name" required="1" class="spacer">{administration_phase_name}</label>
+					<br />
+					<input type="text" name="phase_name" id="phase_name" class="std-textbox" value="%table.phase.name%" maxlength="25" required="1" message="{administration_error_phase_name}" minlength="1" />
+				</div>
+				<div class="field-label">
+					<label for="category_id" name="label_category_id" id="label_category_id" required="1" class="spacer">{administration_area_category}</label>
+					<br />
+					<select name="category_id" class="std-select" id="category_id" required="1"  message="{administration_error_area_category}">%table.phase.category%</select>
+				</div>
+			</div>	
+			<br class="clear" />
+			<br class="clear" />
+			<div class="">
+				<div id="">
+					<input name="submit" type="button" value="{system_button_save}" class="buttons" onclick="handleFormValidation();"/>
+					<input type="button" id="submit" style="display: none;"/>
+				</div>
+			</div>
+			</form>
+		</fieldset>
+		<div id="loading-indicator"><!-- spanner --></div>
+	</div>
+	<script>
+		function handleFormValidation() {
+			const phaseName = document.getElementById('phase_name').value;
+			const category = document.getElementById('category_id').value;
+			
+			const scriptRegex = /(?:<script|<\/script|&lt;script|&lt;\/script|&#60;script|&#60;\/script|&#x3c;script|&#x3c;\/script).*?(?:>|&gt;|&#62;|&#x3e;)/i;
+			const categoryRegex =  /^\d+$/;
+			const errors = [];
+			
+			// Area Name
+			if(!phaseName) {
+				errors.push("Phase Name is required.");
+			} else if(scriptRegex.test(phaseName)) {
+				errors.push("No script tags allowed.");
+			}
+		
+			// Category
+			if(!category) {
+				errors.push("Category is required.");
+			} else if(!categoryRegex.test(category)) {
+				errors.push("Invalid category selection. Please select and option from the dropdown menu.");
+			}
+
+			if(errors.length > 0) {
+				let errorMessage = errors.map((error, index) => `${index + 1}. ${error}`).join('\n');
+				alert(errorMessage);
+				return false;
+			}
+			
+			document.getElementById("submit").click();
+		}
+	</script>

@@ -1,0 +1,268 @@
+/**
+* @ignore
+* $Id: administration.telus 206 2013-03-15 19:11:03Z x119808 $
+* Main javascript file for administration page, uses mootools library
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		IssuesTracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+var commited = false;
+window.addEvent('domready', function() {
+	// Alert box
+	Sexy = new SexyAlertBox({'closeDuration':'0'});
+	// For every "expand" item
+	$$('.expand').each(function(el) {
+		el.addEvent('click', function() {
+			//alert(el.get('html'));
+		});
+	});	
+	// Delete links
+	$$('a.delete').each(function(el) {
+			el.addEvent('click',function(e) {
+				e.stop();				
+				var parent = el.getParent('ul');
+				var request = new Request({
+					url: el.get('href'),
+					link: 'chain',
+					method: 'post',
+					data: {
+						ajax: 1
+					},
+					onRequest: function() {
+						parent.fade(0.3);
+						el.toggle();
+					},
+					onSuccess: function(response) {						
+						var json = new Hash(JSON.decode(response, true) || {});
+						if (json.get('status') == false || json.get('status')==null) {
+							if( json.get('message')==null ){
+								Sexy.alert('Could not process your request.');
+							}else{
+								Sexy.alert(json.get('message'));
+							}
+							el.toggle();
+							parent.fade(1);
+							return false;
+						}
+						new Fx.Slide(parent,{
+							duration:300,
+							onComplete: function() {
+								parent.dispose();
+							}
+						}).slideOut();
+					}
+				});
+				// Alert box replacement
+				Sexy.confirm(sprintf(el.get('message'),el.get('ref')), {
+					onComplete: function(ret) {
+						if(!ret){
+							return false;
+						}else{
+							request.send();
+						}
+					},
+					textBoxBtnOk:'Yes',
+					textBoxBtnCancel:'Cancel'
+				});
+			});
+		});	
+	// Message broadcast
+	$$('a.broadcast').addEvent('click',function(e) {
+		e.stop();
+		var parent = $$('a.broadcast').getParent('div');
+		var request = new Request({
+			url: $$('a.broadcast').get('href'),
+			link: 'chain',
+			method: 'post',
+			data: {
+				ajax: 1,
+				broadcast_message: $('broadcast_message').value,
+				broadcast_expiry: $('broadcast_expiry').value,
+				broadcast_hours: $('broadcast_hours').value,
+				broadcast_minutes: $('broadcast_minutes').value,
+				broadcast_time: $('broadcast_time').value					
+				/*,
+				broadcast_connected: $('broadcast_connected').checked*/
+			},
+			onRequest: function() {
+				parent.toggle();
+			},
+			onSuccess: function(response) {						
+				var json = new Hash(JSON.decode(response, true) || {});
+				if (json.get('status') == false || json.get('status')==null) {
+					if( json.get('message')==null ){
+						Sexy.alert('Could not process your request.');
+					}else{
+						Sexy.alert(json.get('message'));
+					}
+					parent.toggle();
+					return false;
+				}
+				parent.toggle();
+				Sexy.alert(json.get('message'));
+				$('broadcast_message').value = '';
+			}
+		}).send();
+	});
+	// Email test
+	$$('a.email').addEvent('click',function(e) {
+		e.stop();
+		var parent = $$('a.email').getParent('div');
+		var request = new Request({
+			url: $$('a.email').get('href'),
+			link: 'chain',
+			method: 'post',
+			data: {
+				ajax: 1,
+				email_message: $('email_message').value
+			},
+			onRequest: function() {
+				parent.toggle();
+			},
+			onSuccess: function(response) {						
+				var json = new Hash(JSON.decode(response, true) || {});
+				if (json.get('status') == false || json.get('status')==null) {
+					if( json.get('message')==null ){
+						Sexy.alert('Could not process your request.');
+					}else{
+						Sexy.alert(json.get('message'));
+					}
+					parent.toggle();
+					return false;
+				}
+				parent.toggle();
+				Sexy.alert(json.get('message'));
+				$('email_message').value = '';
+			}
+		}).send();
+	});
+	// This section is for Administration Tables
+	if($defined($('fake-admin-div'))){	
+		// For SqueezeBox
+		SqueezeBox.assign($$('a[rel=boxed]'), {
+			size: {x: 500, y: 500},
+			ajaxOptions: {
+				method: 'post'
+			},
+			onUpdate: function() {
+				setRequiredFields();
+				setForm();				
+			},
+			onClose: function() {
+				if( commited==true ){					
+					//Refresh the page!
+					window.location.href = window.location.href;
+					commited = false;
+				}
+			}
+		});		
+	}	
+	/* Simple Example */
+	/*
+	var manager = new FileManager({
+		url: 'manager.php',
+		assetBasePath: 'javascript/filemanager/Assets',
+		language: 'en',
+		//selectable: true,
+		createFolder: false,
+		upload: false,
+		uploadAuthData: {session: 'MySessionId'},
+		actions:[]
+	});
+	$('folder').addEvent('click', manager.show.bind(manager));
+	*/
+	// Audit page
+	if($defined($('audit'))){	
+		//Arrows
+		var myHeaders = new HeaderMenus('.header-filter-arrow',{url:'index.php?module=administration',action:'audit'});
+	}
+});
+function setForm(){
+	$('myForm').addEvent('submit', function(e) {
+		e.stop();
+	});
+	$('submit').addEvent('click', function(el) {
+		
+		// Form validation 
+		if (!validateForm() ){
+			return false;
+		}
+		var request = new Request({
+			url: 'index.php?module=administration',
+			link: 'chain',
+			method: 'post',
+			data: getTableData(),
+			onSuccess: function(response) {					
+				var json = new Hash(JSON.decode(response, true) || {});
+				if(!$defined(response)){
+					Sexy.alert('Could not process your request, please try again later.');
+					return false;
+				}
+				var json = new Hash(JSON.decode(response, true) || {});
+				if (json.get('status') == false || json.get('status')==null) {
+					if( json.get('message')==null ){
+						Sexy.alert('Could not process your request.');
+					}else{
+						Sexy.alert(json.get('message'));
+					}
+					return false;
+				}
+				commited=true;
+				SqueezeBox.close();
+			}
+		}).send();
+	});
+}
+/**
+*
+*/
+function getTableData(){	
+	// Bands fields
+	if( $('myForm').ref.value =='bands' ){
+		var tableData = {
+			band_name:$('myForm').band_name.value
+		}
+	}	
+	// Carriers fields
+	if( $('myForm').ref.value =='carriers' ){
+		var tableData = {
+			carrier_name:$('myForm').carrier_name.value
+		}
+	}
+	// Functional Areas fields
+	if( $('myForm').ref.value =='areas' ){
+		var tableData = {
+			area_name:$('myForm').area_name.value,
+			area_desc:$('myForm').area_desc.value,
+			category_id:$('myForm').category_id.value,
+			disabled:$('myForm').disabled.value
+		}
+	}
+	// Phases fields
+	if( $('myForm').ref.value =='phases' ){
+		var tableData = {
+			phase_name:$('myForm').phase_name.value,
+			category_id:$('myForm').category_id.value
+		}
+	}
+	// OEM fields
+	if( $('myForm').ref.value =='oems' ){
+		var tableData = {
+			oem_name:$('myForm').oem_name.value,
+			user_id:$('myForm').user_id.value
+		}
+	}
+	// Set all field data
+	var data = {
+		ajax: 1,
+		action: $('myForm').get('id'),
+		ref:$('myForm').ref.value,
+		id:$('myForm').id.value,
+		action:$('myForm').action.value,		
+		token:$('myForm').token.value
+	}
+	var merged = $merge(tableData,data);
+	return merged;
+}

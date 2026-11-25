@@ -1,0 +1,233 @@
+/**
+* @ignore
+* $Id: index.telus 255 2020-09-24 22:27:44Z x119808 $
+* Index javascript file
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		Issues Tracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+var selectedIssue=0;
+var issueLinkClicked = false; //Is the issue link clicked?
+var myFilters = ["project","profile"];
+var myFiltersHidden = ["order","order_type"];
+var newFilters = ["project","profile"];
+var myURI = null;
+var request = null;
+//
+window.addEvent('domready', function() {
+	// Create the new url with the same address
+	loc = (window.location.href);
+	myURI = loc.parseQueryString();	
+	// When we  change the combo
+	$('project').addEvent('change', function() {
+		var selIdx=this.options[this.selectedIndex];
+		var myID = selIdx.value;
+		var filterRel = $('myfilters').options[$('myfilters').selectedIndex].rel;
+		var filterVal = $('myfilters').options[$('myfilters').selectedIndex].value;		
+		if ( typeof(filterRel) == 'undefined' ){
+			if( $('myfilters').options[$('myfilters').selectedIndex].get('value') != '0' )
+				var myExtraUrl = $('myfilters').options[$('myfilters').selectedIndex].get('value')+'&filterId='+$('myfilters').options[$('myfilters').selectedIndex].get('rel');
+			else
+				var myExtraUrl = '&filterId='+$('myfilters').options[$('myfilters').selectedIndex].get('rel');
+		}else{
+			var myExtraUrl = filterVal+'&filterId='+filterRel;
+		}
+		location.href = getNewUrl( myID,'project',myExtraUrl );
+		return false;
+	});	
+	$('project_vendor').addEvent('change', function() {
+		var selIdx=this.options[this.selectedIndex];
+		var myID = selIdx.value;
+		var filterRel = $('myfilters').options[$('myfilters').selectedIndex].rel;
+		var filterVal = $('myfilters').options[$('myfilters').selectedIndex].value;		
+		if ( typeof(filterRel) == 'undefined' ){
+			if( $('myfilters').options[$('myfilters').selectedIndex].get('value') != '0' )
+				var myExtraUrl = $('myfilters').options[$('myfilters').selectedIndex].get('value')+'&filterId='+$('myfilters').options[$('myfilters').selectedIndex].get('rel');
+			else
+				var myExtraUrl = '&filterId='+$('myfilters').options[$('myfilters').selectedIndex].get('rel');
+		}else{
+			var myExtraUrl = filterVal+'&filterId='+filterRel;
+		}
+		location.href = getNewUrl( myID,'project',myExtraUrl );
+		return false;
+	});	
+	// When change the profile combo
+	$('profile').addEvent('change', function() {
+		var selIdx=this.options[this.selectedIndex];
+		var myID = selIdx.value;
+		if ( typeof(selIdx.rel) == 'undefined' )
+			var myExtraUrl = selIdx.get('rel');
+		else
+			var myExtraUrl = selIdx.rel;
+		if( myExtraUrl==null ) myExtraUrl='';
+		location.href = getNewUrl( myID,'profile',myExtraUrl );
+		return false;
+	});
+	// Set a variable for every link in the issues for preventing ajax request
+	var iLinks = $$('.issue-link');
+	iLinks.addEvent('click', function(){
+		issueLinkClicked = true;
+	});	
+	// For SqueezeBox
+	SqueezeBox.assign($$('a[rel=boxed]'), {
+		size: {x: 500, y: 500},
+		onUpdate: function(){
+		},
+		onClose: function(){
+			if (request) request.cancel();
+			return false;
+		}
+	});	
+	// Click to export
+	if($defined($('excel-button'))){
+		$('excel-button').addEvent('click', function(){
+			qs = '';
+			if ( $('project').options[$('project').selectedIndex].value != -1 && $('project').options[$('project').selectedIndex].value < 1 ){
+				alert('No project Selected');
+				return false;
+			}
+			// Send filters to export url
+			myFilters.each(function(item, index){
+				qs = qs + '&'+ item + '=' + $(item).options[$(item).selectedIndex].value;
+			});
+			myFiltersHidden.each(function(item, index){
+				qs = qs + '&'+ item + '=' + $(item).value;
+			});	
+			// Include deleted issues?
+			if( $('export_deleted').checked )
+			{
+				qs = qs + '&export_deleted=true';
+			}		
+			//Concat filters to URL
+			var uri = window.location.href.parseQueryString();		
+			$each(uri, function(value, key){
+				if( key.test("f_") ){
+					if( isArray(value) ){				
+						$each(value, function(v,k){
+							qs += '&' + key + '[]='+v.replace("#","");
+						});
+					}else{				
+						qs += '&' + key + '[]='+value;
+					}
+				}
+			});
+			request = downloadExcel($('excel-button').get('excelurl') + qs, 'ajax=1', function () {
+				request = null;
+				SqueezeBox.close();
+			});
+		});
+	}
+	// For confirm messages (on index page)
+	$$('.confirm-index').addEvent('click',function(e){		
+		// Is already deleted so stop the action 
+		if( this.get('rel')=='1' ){
+			alert('This issue is already mark as deleted');
+			e.stop();
+			return;
+		}		
+		iNumber = this.get('iNumber');		
+		tempMsg = sprintf(this.title,iNumber);		
+		var msg=tempMsg?'Are you sure you would like to: '+tempMsg+'?':'Are you sure?';		
+		var reply = prompt(msg+"\n\nPlease provide a reason/comment","");
+		if(!reply) {
+			if(reply=='') {
+				e.stop();
+				alert('You must provide a comment to delete this issue.')
+				return false;
+			}		
+			e.stop();
+			return false;
+		}else{
+			e.stop();
+			location.href = this.get('href')+'&reason='+reply.clean().stripScripts().stripTags().standardize().tidy();
+			return false;
+		}
+	});
+	// Double click function on every cell
+	$$('.my-index-td').each(function(el) {
+		el.addEvent('dblclick',function(e){
+			location.href = el.get('goto');
+		});
+	});	
+	// Scrolling Div Old Browser
+	if($defined($('tbl-container'))){
+		$('tbl-container').addEvent('scroll',function(e){
+			$('tbl-container-header').setStyle('left', -($('tbl-container').getScroll().x))
+			if($defined($('hidden-options'))){
+				$('hidden-options').hide();
+			}			
+		});
+	}
+	//Arrows
+	var myHeaders = new HeaderMenus('.header-filter-arrow',{'filters':newFilters,'custom_filters':custom_filters,'search_filters':search_filters,'iconParent':js_index_icon_parent,'iconSet':js_index_icon_set}); // Custom filters are taken from the index.html
+	//
+	if($defined($('filters-save-dis'))){
+		$('filters-save-dis').addEvent('click',function(e){
+			alert('For saving filters, you must have at least one filter applied.');
+		});		
+	}
+	// Clicking to save filter
+	if($defined($('filters-save'))){
+		Sexy = new SexyAlertBox({'closeDuration':'0'});
+		$('filters-save').addEvent('click',function(e){
+			e.stop();
+			var filterName = prompt("Type Filter Name", "My Filter Name");
+			if(  filterName==null ){
+			
+			}else{
+				if( filterName==='' ){
+					alert('You need a Filter Name to proceed.');
+				}else{
+					location.href = $('filters-save').get('href')+'&filter_name='+escape(filterName);
+				}
+			}
+			return false;
+		});
+	}
+	// Choosing a filter from the user's dropdown
+	if($defined($('myfilters'))){
+		$('myfilters').addEvent('change',function(e){
+			var myRel;
+			var selectOptions = this.getElements('option');
+			var myVal = this.value
+			selectOptions.each(function(option) {
+			if( myVal==option.value ){
+				myRel = option.get('rel');
+			}
+			});
+			if( this.options[this.selectedIndex].value != 0 ){
+				location.href = 'index.php?module=index&filterId='+myRel+this.value;
+			}else{
+				location.href = 'index.php?module=index&filterId=0';
+			}
+			return false;
+		});
+	}
+});	
+/**
+*
+*/
+function getNewUrl( myID,forcedVar,extraUrl ){
+	// Loop for every query string var
+	var i = 0;
+	var newUrl = '';
+	$each(myURI, function(value, key){
+		// Force the project variable
+		if( i<1 ){			
+			//Push the project or profile var if needed
+			if( forcedVar=='profile' )
+				var pushUri = '&project='+$('project').options[$('project').selectedIndex].value
+			else
+				var pushUri = '&profile='+$('profile').options[$('profile').selectedIndex].value
+			
+			newUrl = newUrl + '?'+forcedVar+'='+myID+pushUri;
+			simpleUrl = '?'+forcedVar+'='+myID+'&page=0'+pushUri;
+		}else{
+			newUrl = newUrl + '&' + key + '='+value;
+		}
+		i++;
+	});
+	return simpleUrl+extraUrl;
+}

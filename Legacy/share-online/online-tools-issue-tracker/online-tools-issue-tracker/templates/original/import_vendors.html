@@ -1,0 +1,51 @@
+<script type="text/javascript" src="templates/original/javascript/import.telus"></script>
+<!-- FANCY UPLOAD -->
+<script type="text/javascript" src="javascript/fancyupload/Swiff.Uploader.telus"></script>
+<script type="text/javascript" src="javascript/fancyupload/Fx.ProgressBar.telus"></script>
+<script type="text/javascript" src="javascript/fancyupload/FancyUpload3.telus"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>	
+</div>
+<div id="toolbar">
+<div id="my-toolbar">
+	<li><b>{import_change_project}</b> <select class="toolbar" name="project_id" id="project_id">%import.box.projects%</select></li>
+	<li class="img-padding-right"><a href="#" id="demo-attach"><img src="templates/original/images/upload.png" class="" border="0" />{import_upload_file}</a></li>
+	<li class="img-padding-right"><a href="#" id="get-data-vendors" style="display:none"><img src="templates/original/images/preview.png" class="" border="0" />{import_preview_data}</a></li>
+	<li class="img-padding-right"><a href="#" id="save-data-vendors" style="display:none"><img src="templates/original/images/import.png" class="" border="0" />{import_send_data}</a></li>
+	<li class="img-padding-right"><a href="#" id="start-data-vendors" style="display:none"><img src="templates/original/images/start-over.png" class="" border="0" />{import_start_over}</a></li>
+</div>
+</div>
+<ul id="demo-list"></ul>
+<a href="#" id="demo-attach-2" style="display: none;"></a>
+<div id="frontpage">
+	<!-- ERROR MESSAGE -->
+	%system.message%
+	<!-- ERROR MESSAGE -->	
+	<div id="project-results">
+		<div id="tbl-container">
+		<table id="list-table" name="list-table" border="0" width="2350" class="list-table" cellpadding="0" cellspacing="1">
+			<thead>
+				<tr>
+					<td colspan="4" class="subtitle" align="center">{import_file}</td>
+					<td colspan="4" class="subtitle" align="center">{import_database}</td>
+				</tr>
+				<tr>
+					<th width="25px" class="">{issues_number}</th>
+					<th width="250px">{issues_brief}</th>
+					<th width="450px">{issues_reporter_comments}</th>
+					<th width="450px">{issues_vendor_comments}</th>
+					<th width="25px" class="">{issues_number}</th>
+					<th width="250px">{issues_brief}</tH>
+					<th width="450px">{issues_reporter_comments}</th>
+					<th width="450px">{issues_vendor_comments}</th>					
+				</tr>
+			</thead>
+			<tbody id="list-table-body">
+			<!-- IMPORTED ROWS (JAVASCRIPT GENERATED)-->
+			
+			<!-- IMPORTED ROWS (JAVASCRIPT GENERATED)-->
+			</tbody>
+		</table>
+		</div>
+	</div>
+</div>

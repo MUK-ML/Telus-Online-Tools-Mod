@@ -1,0 +1,232 @@
+/**
+* @ignore
+* Main javascript file for projects page, uses mootools library
+*
+* @author		Alexander Guevara (Alexander.Guevara@telus.com)
+* @package 		IssuesTracker
+* @subpackage 	Javascript
+* @copyright	Copyright (C) 2009 TELUS. All rights reserved.
+*/
+window.addEvent('domready', function() {
+	// Set all the required fields (colouring)
+	setRequiredFields();	
+	// show "Brands" if Device Type == 10 (Multibrand handsets)
+	if ($('device').options[$('device').selectedIndex].text.indexOf('Multi-Brand') > -1){
+		$('brand').show();
+		$$('.single-brand-version-box').hide();
+		
+		//hide unchecked brand's version boxes
+		var elems = $$('input[name="brand[]"]');
+		for (i = 0; i < elems.length; i++){
+			if (elems[i].checked == false) {
+				$$('.version-box-'+elems[i].value).hide();
+			}
+		}
+	}
+	else {
+		$$('.multi-brand-version-box').hide();
+	}
+	//show brand option if 'multibrand handset' is being selected
+	$('device').addEvent('change',function() {
+		if(this.options[this.selectedIndex].text.indexOf('Multi-Brand') > -1) {
+			//display brand options
+			$('brand').show();
+			$$('.single-brand-version-box').hide();
+			
+			var elems = $$('.multi-brand-version-box');
+			for (var i=0;i<elems.length;i+=1){
+			  elems[i].style.display = 'table-row';
+			}
+			
+			var elems = $$('input[name="brand[]"]');
+			for (i = 0; i < elems.length; i++){
+				elems[i].checked = true;
+			}
+			
+		}
+		else {
+			//hide brand options
+			$('brand').hide();
+			$$('.multi-brand-version-box').hide();
+			
+			var elems = $$('.single-brand-version-box');
+			for (var i=0;i<elems.length;i+=1){
+			  elems[i].style.display = 'table-row';
+			}
+			
+			var elems = $$('input[name="brand[]"]');
+			for (i = 0; i < elems.length; i++){
+				elems[i].checked = false;
+			}
+		}
+	});
+	//show/hide version boxes according to selected brands
+	$$('input[name="brand[]"]').addEvent('change',function() {
+		if (this.checked) {
+			var elems = $$('.version-box-'+this.value);
+			for (var i=0;i<elems.length;i+=1){
+			  elems[i].style.display = 'table-row';
+			}
+		}
+		else {
+			$$('.version-box-'+this.value).hide();
+		}
+	});
+ 	/**
+	 * Create tabs for the issues page (SimpleTabs javascript must be included see wrapper.html)
+	 */
+	var tabs = new SimpleTabs('tabs-blocks', {
+		selector: 'h4'
+		//show: selectedTab
+	});	
+	
+	$('myForm').addEvent('submit', function(e) {
+		//Prevents the default submit event from loading a new page.
+		e.stop();
+		// Form validation 
+		if (!validateForm() ){
+			return false;
+		}
+		// if Device Type = 10 (Multi-Brand handsets), then must select more than 1 brand
+		if ($('device').options[$('device').selectedIndex].text.indexOf('Multi-Brand') > -1) {
+			if ($$('input[name="brand[]"]:checked').length<2) {
+				alert("Please select two or more brands");
+				return false;
+			}
+		}		
+		// Submit the form
+		this.submit();
+	});
+	// For selecting all the checkboxes		
+	$('oem').addEvent('change', function() {
+		$$('.check-me-unique').each(function(ele) {
+			ele.checked = false;
+		});		
+		var oem_user = $('user_'+this.getSelected().get('rel'));
+		if( oem_user !=null ){		
+			oem_user.checked=true;
+		}
+	});
+	// For selecting all the checkboxes		
+	$('ucuc').addEvent('click', function() {
+		if($('ucuc').get('rel') == 'yes'){
+			do_check = false;
+			$('ucuc').set('src','templates/original/images/uncheck.jpg').set('rel','no');
+			$('ucuctext').set('rel','no');
+			
+			//uncheck all groupchecks boxes
+			$$('.GroupName').each(function(box) {
+				if (box.id.indexOf('groups-check-') > -1) {
+					box.set('src','templates/original/images/uncheck.jpg');
+				}
+			});
+		}else{
+			do_check = true;
+			$('ucuc').set('src','templates/original/images/check.jpg').set('rel','yes');
+			$('ucuctext').set('rel','yes');
+			
+			//check all groupchecks boxes
+			$$('.GroupName').each(function(box) {
+				if (box.id.indexOf('groups-check-') > -1) {
+					box.set('src','templates/original/images/check.jpg');
+				}
+			});
+		}
+		$$('.check-me').each(function(el) { el.checked = do_check; });
+	});
+	// For selecting all the checkboxes		
+	$('ucuctext').addEvent('click', function() {
+		if($('ucuctext').get('rel') == 'yes'){
+			do_check = false;
+			$('ucuc').set('src','templates/original/images/uncheck.jpg').set('rel','no');
+			$('ucuctext').set('rel','no');
+		}else{
+			do_check = true;
+			$('ucuc').set('src','templates/original/images/check.jpg').set('rel','yes');
+			$('ucuctext').set('rel','yes');
+		}
+		$$('.check-me').each(function(el) { el.checked = do_check; });
+	});
+	// Make subgroup selection
+	var ccheck = [];
+	$$('.GroupName').each(function(element,index) {
+		ccheck[element.get('rel')] = false;
+		var cc = set_checkbox_image($$('.groups-users-'+element.get('rel')),$('groups-check-'+element.get('rel')) );
+		//
+		element.addEvent('click', function() {			
+			$$('.check-me').each(function(el) {
+				if( el.get('rel')==element.get('rel') ){
+					if( !ccheck[element.get('rel')] ){
+						el.checked = true;
+					}else{
+						el.checked = false;
+					}
+				}
+			});
+			ccheck[element.get('rel')] = !ccheck[element.get('rel')];
+			var cc = set_checkbox_image($$('.groups-users-'+element.get('rel')),$('groups-check-'+element.get('rel')) );
+		});	
+	});	
+	function set_checkbox_image( myElement,myCheck ){
+		// Check checkboxes
+		var chk = false;
+		var nchk = false;
+		myElement.each(function(el) { 
+			if( el.checked ){
+				chk = true;
+			}else{
+				nchk = true;
+			}
+		});
+		if( chk && nchk ){
+			myCheck.set('src','templates/original/images/midcheck.jpg');
+		}else if( !chk && nchk ){
+			myCheck.set('src','templates/original/images/uncheck.jpg');
+		}else if( chk && !nchk ){
+			myCheck.set('src','templates/original/images/check.jpg');
+		}
+		return true;
+	}
+	// Each check
+	$$('.check-me').each(function(el) {
+		el.addEvent('click', function() {
+			var chk = false;
+			var nchk = false;		
+			//
+			$$('.check-me').each(function(ele) {
+				if ( ele.hasClass('groups-users-'+el.get('rel')) ){
+					if( ele.checked ){
+						chk = true;
+					}else{
+						nchk = true;
+					}
+				}
+			});
+			if( chk && nchk ){
+				$('groups-check-'+el.get('rel')).set('src','templates/original/images/midcheck.jpg');
+			}else if( !chk && nchk ){
+				$('groups-check-'+el.get('rel')).set('src','templates/original/images/uncheck.jpg');
+			}else if( chk && !nchk ){
+				$('groups-check-'+el.get('rel')).set('src','templates/original/images/check.jpg');
+			}			
+		});
+	});	
+	// Each check for unique selection
+	$$('.check-me-unique').each(function(el) {
+		el.addEvent('click', function() {
+			var chk = false;
+			var nchk = false;
+			if( !el.checked ){
+				el.checked = false;
+				return true;
+			}	
+			//
+			$$('.check-me-unique').each(function(ele) {
+				if ( ele.hasClass('groups-users-'+el.get('rel')) ){
+					ele.checked = false;						
+				}
+			});
+			el.checked = true;
+		});
+	});	
+});

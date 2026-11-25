@@ -1,0 +1,14 @@
+version: '4'
+services:
+  project_charter:
+    image: project_charter_app
+    ports:
+      - '80:8080'
+    volumes:
+      - ./:/var/www/html
+    # environment:
+    #   MYSQL_DB_HOST: localhost
+    #   MYSQL_DB_NAME: project_charter_2
+    #   MYSQL_DB_USERNAME: root
+    #   MYSQL_DB_PASSWORD:
+    #   MYSQL_DB_PORT: 3306

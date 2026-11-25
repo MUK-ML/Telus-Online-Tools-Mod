@@ -1,0 +1,8 @@
+/**
+* Include all styles in this wrapper
+*/
+@import url("default.css");
+@import url("table.css");
+/**
+* Optional styles
+*/

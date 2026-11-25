@@ -1,0 +1,63 @@
+<script type="text/javascript" src="templates/original/javascript/reports.telus"></script>
+<div id="fast-access">
+	<div id="nav-username" style="">%application.username%</div>
+</div>
+<div id="frontpage">
+	<div id="toolbar">
+		<div id="my-toolbar">
+			<li class="pointer img-padding-right" id="show-report"><img src="templates/original/images/reports.png" class="" border="0" /><a href="#">{reports_show_selected}</a></li>
+			<!--<li class="align-right no-border arrow-down pointer" id="">Export options<a href="#"><img src="templates/original/images/arrow-down.gif" id="arrow-down-id" class="" border="0" style="padding-bottom:5px;" /></a></li>-->
+		</div>
+	</div>
+	<!-- ERROR MESSAGE -->
+	<div id="error" class="spacer hide">
+		
+	</div>
+	<!-- ERROR MESSAGE -->
+	<form name="">
+		<input type="hidden" name="projects" id="projects" value="" />
+	</form>
+	<div id="reports">
+		<div id="reports-internal">
+			<div id="reports-export-menu">
+				<img src="templates/original/images/printer.png" width="16px" height="16px" alt="Print Version" class="export-saveas" rel="Printing" />
+				<img src="templates/original/images/pdf.png" width="16px" height="16px" alt="Print Version"  class="export-saveas" rel="Save to PDF" />
+				<img src="templates/original/images/excel.gif" width="16px" height="16px" alt="Print Version"  class="export-saveas" rel="Export to Excel" />
+			</div>
+			<div id="report-left">
+				<div id="report-list">
+					<div class="report-list-title-container" id="report-list-title-container">
+						<div id="report-list-title" class="pointer">{reports_reports_list}</div>
+					</div>
+					<div id="report-list-menu">
+						%reports.menu.reports%
+					</div>
+				</div>
+				<div id="report-project-list">
+					<div class="report-project-title-container-down" id="report-project-title-container">
+						<div id="report-project-title" class="pointer"><a href="#" id="show-project">{reports_projects_list}</a> | <a href="#" id="show-oem">{reports_oem_list}</a></div>
+					</div>
+					<ul id="report-project-menu">
+						%reports.menu.projects%
+					</ul>
+					<ul id="report-oem-menu" class="hide">
+						%reports.menu.oem%
+					</ul>
+				</div>
+			</div>
+			<div id="report-right">
+				<div id="report-content">
+					<div id="instructions">
+						<h3>{reports_instructions_title}</h3>
+						<ol>
+							<li>{reports_instructions_1}</li>
+							<li>{reports_instructions_2}</li>
+							<li>{reports_instructions_3}</li>
+						</ol>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>	
+	<br class="clear" />
+</div>

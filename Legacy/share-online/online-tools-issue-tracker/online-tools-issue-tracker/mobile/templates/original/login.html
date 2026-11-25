@@ -1,0 +1,26 @@
+<div id="container">
+	<!-- SYSTEM MESSAGE -->
+	%system.message%
+	<!-- SYSTEM MESSAGE -->
+	<div id="" class="">
+		<form id="loginForm" name="loginForm" action="index.php?module=login&action=login" method="post">
+		%system.hiddens%
+		<div id="login-field">
+			<label for="username" id="label_username" class="">{login_username}</label>
+			<input name="username" type="text" class="username" id="username" value="%login.input.username%" maxlength="20" />
+		</div>
+		<div id="login-field">
+			<label for="password" id="label_password" class="">{login_password}</label>
+			<input name="password" type="password" class="password" id="password" value="" maxlength="16" />
+		</div>
+		<div class="button_div">				
+			<div id=""><input name="Submit" type="submit" value="{system_button_login}" class="buttons" /></div>
+		</div>
+		</form>
+		<div id="login-session" class="font-color-red">{login_session_terminate}</div>
+		<div id="login-info">
+			<p>{login_information_mobile}</p>
+			<p><a href="mailto:%admin.email%">{login_contact_admin}</a></p>
+		</div>
+	</div>
+</div>
