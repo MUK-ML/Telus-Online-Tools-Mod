@@ -1,0 +1,214 @@
+.lockedBanner {
+  align-items: flex-start;
+  background: #fff8dc;
+  border: 1px solid #e6d98c;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.lockedBanner p {
+  margin: 0;
+}
+
+.lockedBanner button {
+  background: none;
+  border: 0;
+  color: #666;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0 0.2rem;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #bbb;
+  padding: 0.65rem 0.75rem 1rem;
+}
+
+.legend {
+  background: #4b286d;
+  color: #fff;
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: -0.65rem -0.75rem 0.75rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.projectTitle {
+  color: var(--tot-color-brand);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.65rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.actions button {
+  background: #efefef;
+  border: 1px solid #999;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.25rem 0.65rem;
+}
+
+.tabs {
+  border-bottom: 1px solid #bbb;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.tab,
+.tabActive {
+  background: #e8e8e8;
+  border: 1px solid #bbb;
+  border-bottom: 0;
+  border-radius: 0.2rem 0.2rem 0 0;
+  color: #333;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  margin-bottom: -1px;
+  padding: 0.35rem 0.65rem;
+}
+
+.tabActive {
+  background: #fff;
+  border-bottom: 1px solid #fff;
+  font-weight: 700;
+}
+
+.fieldTable {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.fieldTable th,
+.fieldTable td {
+  border-bottom: 1px solid var(--tot-color-border);
+  padding: 0.4rem 0.45rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.fieldTable th {
+  background: var(--tot-color-brand-soft);
+  color: #333;
+  font-weight: 700;
+  width: 12rem;
+}
+
+.required {
+  color: #c12335;
+}
+
+.handle {
+  color: #9aa4af;
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: -0.05em;
+  margin: 0 0.45rem 0 0.15rem;
+  user-select: none;
+}
+
+.value {
+  color: #222;
+  white-space: pre-wrap;
+}
+
+.emptyValue {
+  color: #999;
+  font-style: italic;
+}
+
+.fieldControls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+
+.fieldControls input[type="text"],
+.fieldControls select,
+.textArea {
+  border: 1px solid #999;
+  font: inherit;
+  min-height: 1.7rem;
+  padding: 0.2rem 0.35rem;
+}
+
+.fieldControls input[type="text"] {
+  min-width: min(28rem, 100%);
+  width: 100%;
+}
+
+.fieldControls select {
+  min-width: 14rem;
+}
+
+.inlineCheck {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.timestampRow {
+  margin-bottom: 0.35rem;
+}
+
+.timestampRow button {
+  background: #efefef;
+  border: 1px solid #999;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.2rem 0.55rem;
+}
+
+.textArea {
+  min-height: 7rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.fieldError {
+  color: #c12335;
+  margin: 0 0 0.65rem;
+}
+
+.historyTable {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.historyTable th,
+.historyTable td {
+  border: 1px solid var(--tot-color-border);
+  padding: 0.35rem 0.45rem;
+  text-align: left;
+}
+
+.historyTable th {
+  background: var(--tot-color-brand-soft);
+}
+
+.tab:focus-visible,
+.tabActive:focus-visible,
+.actions button:focus-visible,
+.lockedBanner button:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

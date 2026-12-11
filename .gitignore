@@ -1,17 +1,25 @@
 # Visual Studio
 .vs/
+.idea/
 *.user
 *.suo
+*.sln.docstates
 
 # .NET
 bin/
 obj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
 
 # React / Node.js
 node_modules/
 dist/
 build/
 coverage/
+.vite/
+*.tsbuildinfo
 
 # Local configuration and secrets
 .env
@@ -21,3 +29,8 @@ coverage/
 # Logs and temporary files
 *.log
 *.tmp
+
+# Operating system and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp

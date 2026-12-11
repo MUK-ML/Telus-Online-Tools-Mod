@@ -1,0 +1,33 @@
+.button {
+  border: 1px solid transparent;
+  border-radius: var(--tot-radius-control, 0.25rem);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--tot-color-focus, #4b286d);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--tot-color-action, #4b286d);
+  color: #fff;
+}
+
+.primary:hover {
+  background: var(--tot-color-action-hover, #3d2059);
+}
+
+.secondary {
+  background: #fff;
+  border-color: var(--tot-color-muted, #667085);
+  color: var(--tot-color-text, #263238);
+}
+
+.secondary:hover {
+  background: var(--tot-color-page, #f2f4f7);
+}

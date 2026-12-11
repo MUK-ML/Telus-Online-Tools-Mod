@@ -1,0 +1,10 @@
+{
+  "name": "@telus/auth-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/auth-client.ts",
+    "./protected-route": "./src/ProtectedRoute.tsx"
+  }
+}

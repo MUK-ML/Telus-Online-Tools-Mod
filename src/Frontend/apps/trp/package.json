@@ -1,0 +1,19 @@
+{
+  "name": "@telus/tool-trp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/single-spa-entry.ts",
+    "./app": "./src/TrpApp.tsx"
+  },
+  "scripts": {
+    "build": "vite build --config ../../packages/tool-config/vite.config.ts"
+  },
+  "dependencies": {
+    "@telus/ui": "0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "single-spa": "^6.0.3"
+  }
+}

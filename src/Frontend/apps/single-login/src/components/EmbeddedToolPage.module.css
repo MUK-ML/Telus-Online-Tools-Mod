@@ -1,0 +1,26 @@
+.frame {
+  background: #fff;
+  min-height: calc(100vh - 8rem);
+}
+
+.loading,
+.placeholder {
+  padding: 1.5rem;
+}
+
+.placeholder {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  margin: 1rem;
+}
+
+.placeholder h1 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.placeholder p {
+  color: #475467;
+  margin: 0;
+  max-width: 40rem;
+}

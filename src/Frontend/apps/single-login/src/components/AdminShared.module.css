@@ -1,0 +1,211 @@
+.breadcrumb {
+  background: #f5f5f5;
+  border-radius: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.85rem;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb li:not(:last-child)::after {
+  color: #6c757d;
+  content: "/";
+  margin-left: 0.35rem;
+}
+
+.breadcrumbLink {
+  background: none;
+  border: 0;
+  color: var(--tot-color-brand);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.breadcrumbLink:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbCurrent {
+  color: #263238;
+}
+
+.actionsRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.primaryButton,
+.neutralButton,
+.breadcrumbLink {
+  font: inherit;
+}
+
+.primaryButton,
+.neutralButton {
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+}
+
+.primaryButton {
+  background: var(--tot-color-brand);
+  border: 1px solid var(--tot-color-brand);
+  color: #fff;
+}
+
+.neutralButton {
+  background: #6c757d;
+  border: 1px solid #6c757d;
+  color: #fff;
+}
+
+.paginationNote {
+  color: #6c757d;
+  margin: 0;
+}
+
+.tableWrap {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border: 1px solid #dee2e6;
+  padding: 0.65rem 0.5rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: #f8f9fa;
+  color: var(--tot-color-brand);
+  font-weight: 700;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: #f8f9fa;
+}
+
+.disabledRow {
+  color: #999;
+}
+
+.center {
+  text-align: center;
+}
+
+.accessList {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.tabs {
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.tabActive {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-bottom-color: #fff;
+  border-radius: 0.25rem 0.25rem 0 0;
+  color: #263238;
+  font-weight: 600;
+  margin-bottom: -1px;
+  padding: 0.5rem 0.85rem;
+}
+
+.formGrid {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.required {
+  color: #c12335;
+}
+
+.field input:not([type="checkbox"]),
+.field select {
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  font: inherit;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  width: 100%;
+}
+
+.checkboxList {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field .checkboxRow {
+  align-items: center;
+  display: flex;
+  font-weight: 400;
+  gap: 0.45rem;
+  width: fit-content;
+}
+
+.field .checkboxRow input[type="checkbox"] {
+  accent-color: var(--tot-color-brand);
+  flex: 0 0 auto;
+  height: 1rem;
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+  width: 1rem;
+}
+
+.fieldError {
+  color: #c12335;
+  margin: 0.35rem 0 0;
+}
+
+.primaryButton:focus-visible,
+.neutralButton:focus-visible,
+.breadcrumbLink:focus-visible,
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

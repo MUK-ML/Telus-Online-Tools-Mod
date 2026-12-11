@@ -1,0 +1,40 @@
+:root {
+  /* Brand */
+  --tot-color-brand: #4b286d;
+  --tot-color-brand-strong: #3d2059;
+  --tot-color-brand-soft: #f3eaf9;
+  --tot-color-brand-hover: #f3e8ff;
+
+  /* Surfaces */
+  --tot-color-text: #263238;
+  --tot-color-text-muted: #475467;
+  --tot-color-text-subtle: #6c757d;
+  --tot-color-surface: #fff;
+  --tot-color-page: #f2f4f7;
+  --tot-color-panel: #e9edf0;
+  --tot-color-border: #dee2e6;
+  --tot-color-border-strong: #d0d5dd;
+
+  /* Actions — aligned to brand purple for portal consistency */
+  --tot-color-action: #4b286d;
+  --tot-color-action-hover: #3d2059;
+  --tot-color-link: #4b286d;
+  --tot-color-focus: #4b286d;
+  --tot-color-danger: #c12335;
+  --tot-color-danger-soft: #fef3f2;
+
+  /* Feedback */
+  --tot-color-warning-bg: #fff3cd;
+  --tot-color-warning-border: #ffecb5;
+  --tot-color-warning-text: #664d03;
+
+  /* Typography */
+  --tot-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --tot-font-size: 13px;
+  --tot-font-size-brand: 1.15rem;
+
+  /* Shape */
+  --tot-radius-control: 0.25rem;
+  --tot-radius-panel: 0.5rem;
+}

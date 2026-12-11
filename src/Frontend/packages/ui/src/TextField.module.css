@@ -1,0 +1,30 @@
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.input {
+  border: 1px solid var(--tot-color-muted, #667085);
+  border-radius: var(--tot-radius-control, 0.25rem);
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--tot-color-focus, var(--tot-color-focus));
+  outline-offset: 2px;
+}
+
+.input[aria-invalid="true"] {
+  border-width: 2px;
+}
+
+.error {
+  font-weight: 600;
+  margin: 0;
+}

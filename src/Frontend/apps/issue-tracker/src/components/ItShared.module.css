@@ -1,0 +1,168 @@
+@import "@telus/ui/tokens.css";
+
+.visuallyHidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.toolbar {
+  align-items: center;
+  background: #f3f3f3;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.55rem;
+  padding: 0.4rem 0.5rem;
+}
+
+.toolbar select {
+  border: 1px solid #999;
+  font: inherit;
+  min-height: 1.7rem;
+  padding: 0.1rem 0.25rem;
+}
+
+.exportLink {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: var(--tot-color-brand);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 700;
+  gap: 0.3rem;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.deletedToggle {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.pagination {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.pagination span {
+  font-weight: 700;
+}
+
+.pagination button {
+  background: #fff;
+  border: 1px solid #bbb;
+  cursor: pointer;
+  font: inherit;
+  min-width: 1.6rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.paginationCurrent {
+  background: #4b286d !important;
+  border-color: #4b286d !important;
+  color: #fff;
+  font-weight: 700;
+}
+
+.tableWrap {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  overflow-x: auto;
+}
+
+.table {
+  background: var(--tot-color-surface);
+  border-collapse: collapse;
+  min-width: 48rem;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  padding: 0.35rem 0.4rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: var(--tot-color-brand);
+  color: #fff;
+  font-weight: 700;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: var(--tot-color-brand-soft);
+}
+
+.center {
+  text-align: center;
+}
+
+.deleteButton {
+  background: none;
+  border: 0;
+  color: #c12335;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.1rem 0.35rem;
+}
+
+.issueLink {
+  background: none;
+  border: 0;
+  color: var(--tot-color-brand);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.emptyRow td {
+  color: #666;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.placeholder {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 1.25rem;
+}
+
+.placeholder h1 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+.placeholder p {
+  margin: 0;
+}
+
+.deleteButton:focus-visible,
+.issueLink:focus-visible,
+.exportLink:focus-visible,
+.pagination button:focus-visible,
+.toolbar select:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

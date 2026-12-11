@@ -1,0 +1,27 @@
+.workspace {
+  background: var(--tot-color-surface, #fff);
+  border: 1px solid var(--tot-color-border, #d0d5dd);
+  border-radius: var(--tot-radius-panel, 0.5rem);
+  color: var(--tot-color-text, #263238);
+  max-width: 52rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.workspace h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 0.75rem;
+}
+
+.workspace p {
+  line-height: 1.55;
+  margin: 0;
+}
+
+.workspace .eyebrow {
+  color: var(--tot-color-muted, #475467);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}

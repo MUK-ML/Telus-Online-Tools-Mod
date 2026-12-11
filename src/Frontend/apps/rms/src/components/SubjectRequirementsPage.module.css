@@ -1,0 +1,160 @@
+@import "@telus/ui/tokens.css";
+
+.visuallyHidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.65rem;
+}
+
+.generateGroup {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.inlineLabel {
+  align-items: center;
+  color: var(--tot-color-text-muted);
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.generateGroup select {
+  border: 1px solid var(--tot-color-border-strong);
+  border-radius: var(--tot-radius-control);
+  font: inherit;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.35rem;
+}
+
+.panel {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  border-radius: var(--tot-radius-control);
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tab,
+.tabActive {
+  background: var(--tot-color-surface);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-right: 1px solid var(--tot-color-border);
+  color: var(--tot-color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55rem 0.9rem;
+}
+
+.tabActive {
+  background: var(--tot-color-brand);
+  border-bottom-color: var(--tot-color-brand);
+  color: #fff;
+}
+
+.tabPanel {
+  border-top: 1px solid var(--tot-color-border);
+}
+
+.sectionBar {
+  background: var(--tot-color-panel);
+  border-bottom: 1px solid var(--tot-color-border);
+  font-weight: 700;
+  padding: 0.55rem 0.75rem;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--tot-color-border);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.45rem 0.55rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: var(--tot-color-brand);
+  color: #fff;
+  font-weight: 700;
+}
+
+.table thead tr:last-child th {
+  background: var(--tot-color-brand-strong);
+}
+
+.empty {
+  color: var(--tot-color-text-muted);
+  padding: 1rem 0.75rem !important;
+  text-align: center !important;
+}
+
+.emptyMessage {
+  color: var(--tot-color-text-muted);
+  margin: 0;
+  padding: 1rem 0.75rem;
+  text-align: center;
+}
+
+.referencesBar {
+  background: var(--tot-color-panel);
+  border-top: 1px solid var(--tot-color-border);
+  font-weight: 700;
+  padding: 0.55rem 0.75rem;
+}
+
+.footerBar {
+  background: var(--tot-color-panel);
+  border-top: 1px solid var(--tot-color-border);
+  padding: 0.55rem 0.75rem;
+}
+
+.secondaryButton {
+  background: #f3f4f6;
+  border: 1px solid var(--tot-color-border-strong);
+  border-radius: var(--tot-radius-control);
+  color: var(--tot-color-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+}
+
+.secondaryButton:hover {
+  background: #e8eaed;
+}
+
+.tab:focus-visible,
+.tabActive:focus-visible,
+.secondaryButton:focus-visible,
+.generateGroup select:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

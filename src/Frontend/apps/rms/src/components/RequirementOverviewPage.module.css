@@ -1,0 +1,88 @@
+@import "@telus/ui/tokens.css";
+
+.visuallyHidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.panel {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  border-radius: var(--tot-radius-control);
+  overflow: hidden;
+}
+
+.toolbar {
+  align-items: center;
+  background: var(--tot-color-panel);
+  border-bottom: 1px solid var(--tot-color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--tot-color-border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--tot-color-brand);
+  color: #fff;
+  font-weight: 700;
+}
+
+.statusRow td {
+  background: #eee;
+  font-weight: 700;
+}
+
+.empty {
+  color: var(--tot-color-text-muted);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+.secondaryButton {
+  background: #f3f4f6;
+  border: 1px solid var(--tot-color-border-strong);
+  border-radius: var(--tot-radius-control);
+  color: var(--tot-color-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+}
+
+.secondaryButton:hover {
+  background: #e8eaed;
+}
+
+.secondaryButton:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

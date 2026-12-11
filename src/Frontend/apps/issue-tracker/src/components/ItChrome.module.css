@@ -1,0 +1,201 @@
+@import "@telus/ui/tokens.css";
+
+.visuallyHidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.page {
+  background: var(--tot-color-page);
+  color: var(--tot-color-text);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--tot-font-family);
+  font-size: var(--tot-font-size);
+  min-height: 100vh;
+}
+
+.navbar {
+  background: var(--tot-color-brand);
+  color: #fff;
+  padding: 0.35rem 0.85rem;
+}
+
+.navbarInner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.brand {
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: var(--tot-font-size-brand);
+  font-weight: 700;
+  padding: 0.35rem 0;
+}
+
+.navList {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navButton,
+.navActive {
+  background: transparent;
+  border: 0;
+  border-radius: var(--tot-radius-control);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.45rem 0.65rem;
+  white-space: nowrap;
+}
+
+.navActive {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.fastAccess {
+  align-items: center;
+  background: linear-gradient(#f8f9fa, #eee);
+  border-bottom: 1px solid var(--tot-color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  justify-content: flex-end;
+  padding: 0.45rem 0.85rem;
+}
+
+.searchForm {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.searchForm input {
+  border: 1px solid var(--tot-color-border-strong);
+  border-radius: var(--tot-radius-control);
+  font: inherit;
+  min-height: 1.75rem;
+  min-width: 14rem;
+  padding: 0.2rem 0.45rem;
+}
+
+.searchForm button {
+  background: var(--tot-color-action);
+  border: 0;
+  border-radius: var(--tot-radius-control);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+}
+
+.searchForm button:hover {
+  background: var(--tot-color-action-hover);
+}
+
+.main {
+  flex: 1 1 auto;
+  padding: 0.85rem 1rem 1.25rem;
+}
+
+.systemMessage {
+  background: var(--tot-color-warning-bg);
+  border: 1px solid var(--tot-color-warning-border);
+  border-radius: var(--tot-radius-control);
+  color: var(--tot-color-warning-text);
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.systemMessage h2 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.systemMessage p {
+  margin: 0;
+}
+
+.footer {
+  align-items: flex-start;
+  background: var(--tot-color-surface);
+  border-top: 1px solid var(--tot-color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+}
+
+.legend {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legendTitle {
+  font-weight: 700;
+}
+
+.swatch {
+  display: inline-block;
+  height: 0.75rem;
+  margin-right: 0.25rem;
+  vertical-align: middle;
+  width: 0.75rem;
+}
+
+.filterSwatch {
+  background: var(--tot-color-danger);
+}
+
+.orderSwatch {
+  background: #2e7d32;
+}
+
+.bothSwatch {
+  background: var(--tot-color-brand);
+}
+
+.footerMeta {
+  color: var(--tot-color-text-subtle);
+  margin: 0;
+  text-align: right;
+}
+
+.brand:focus-visible,
+.navButton:focus-visible,
+.navActive:focus-visible,
+.searchForm button:focus-visible,
+.searchForm input:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

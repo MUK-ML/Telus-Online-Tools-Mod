@@ -1,0 +1,81 @@
+.shell {
+  color: var(--tot-color-text, #263238);
+  min-height: 100vh;
+}
+
+.header {
+  background: var(--tot-color-surface, #fff);
+  border-bottom: 1px solid var(--tot-color-border, #d0d5dd);
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+}
+
+.brand {
+  color: var(--tot-color-action, #344054);
+  display: inline-block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.navigation a {
+  color: #344054;
+  min-height: 2rem;
+  padding: 0.35rem 0;
+  text-underline-offset: 0.2em;
+}
+
+.navigation a:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--tot-color-focus, var(--tot-color-focus));
+  outline-offset: 3px;
+}
+
+.main {
+  margin: 0 auto;
+  max-width: 76rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.mainAnonymous {
+  margin: 0;
+  max-width: none;
+  padding: 0;
+}
+
+.welcome {
+  background: var(--tot-color-surface, #fff);
+  border: 1px solid var(--tot-color-border, #d0d5dd);
+  border-radius: var(--tot-radius-panel, 0.5rem);
+  margin-bottom: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.welcome h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 0.5rem;
+}
+
+.welcome p {
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (min-width: 56rem) {
+  .brand {
+    margin-bottom: 0;
+    margin-right: 2rem;
+  }
+
+  .header {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+  }
+}

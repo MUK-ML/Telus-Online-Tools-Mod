@@ -1,0 +1,316 @@
+@import "@telus/ui/tokens.css";
+
+.adminBar {
+  align-items: center;
+  background: #ececec;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  margin-bottom: 0.65rem;
+  padding: 0.4rem 0.55rem;
+}
+
+.addLink,
+.navLink,
+.navActive {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: #333;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 700;
+  gap: 0.3rem;
+  padding: 0.15rem 0.25rem;
+}
+
+.addLink {
+  color: var(--tot-color-brand);
+}
+
+.navActive {
+  color: #4b286d;
+  text-decoration: underline;
+}
+
+.rowCount {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #bbb;
+  padding: 0.65rem 0.75rem 1rem;
+}
+
+.legend {
+  background: #4b286d;
+  color: #fff;
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: -0.65rem -0.75rem 0.75rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.legendLink {
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.tabs {
+  border-bottom: 1px solid #bbb;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.tab,
+.tabActive {
+  background: #e8e8e8;
+  border: 1px solid #bbb;
+  border-bottom: 0;
+  border-radius: 0.2rem 0.2rem 0 0;
+  color: #333;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  margin-bottom: -1px;
+  padding: 0.35rem 0.65rem;
+}
+
+.tabActive {
+  background: #fff;
+  border-bottom: 1px solid #fff;
+  font-weight: 700;
+}
+
+.sectionHeader {
+  background: var(--tot-color-brand-soft);
+  color: var(--tot-color-brand);
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  padding: 0.4rem 0.55rem;
+}
+
+.fieldRow {
+  display: grid;
+  gap: 0.35rem 0.75rem;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  margin-bottom: 0.65rem;
+}
+
+.fieldRow label {
+  font-weight: 700;
+}
+
+.required {
+  color: #c12335;
+}
+
+.fieldRow input[type="text"],
+.fieldRow input[type="email"],
+.fieldRow select,
+.multiSelect {
+  border: 1px solid #999;
+  font: inherit;
+  min-height: 1.7rem;
+  padding: 0.2rem 0.35rem;
+  width: min(28rem, 100%);
+}
+
+.multiSelect {
+  min-height: 7rem;
+}
+
+.radioRow {
+  align-items: center;
+  display: flex;
+  gap: 0.85rem;
+}
+
+.hint {
+  color: #555;
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.saveButton {
+  background: #efefef;
+  border: 1px solid #999;
+  cursor: pointer;
+  font: inherit;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.7rem;
+}
+
+.tableWrap {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  overflow-x: auto;
+}
+
+.table {
+  background: var(--tot-color-surface);
+  border-collapse: collapse;
+  min-width: 40rem;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  padding: 0.4rem 0.45rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: var(--tot-color-brand);
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.table tbody tr:nth-child(even) td {
+  background: var(--tot-color-brand-soft);
+}
+
+.center {
+  text-align: center;
+}
+
+.empty {
+  color: #666;
+  font-weight: 700;
+  padding: 1.5rem !important;
+  text-align: center;
+}
+
+.iconButton,
+.linkButton {
+  background: none;
+  border: 0;
+  color: var(--tot-color-brand);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.1rem 0.25rem;
+}
+
+.deleteButton {
+  background: none;
+  border: 0;
+  color: #c12335;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.1rem 0.25rem;
+}
+
+.fieldError {
+  color: #c12335;
+  margin: 0 0 0.65rem;
+}
+
+.modulesTable th {
+  background: var(--tot-color-brand-soft) !important;
+  color: var(--tot-color-brand) !important;
+  text-transform: none;
+}
+
+.accessSelect {
+  border: 1px solid #999;
+  font: inherit;
+  min-height: 1.6rem;
+  padding: 0.15rem 0.25rem;
+}
+
+.systemGrid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.systemColumn {
+  background: #f7f7f7;
+  border: 1px solid #ccc;
+  min-height: 12rem;
+  padding: 0.55rem;
+}
+
+.systemColumn h2 {
+  align-items: center;
+  display: flex;
+  font-size: 0.95rem;
+  gap: 0.35rem;
+  margin: 0 0 0.55rem;
+}
+
+.addIcon {
+  color: var(--tot-color-brand);
+  font-weight: 700;
+}
+
+.systemItem {
+  background: #fff;
+  border: 1px solid #ddd;
+  margin-bottom: 0.45rem;
+  padding: 0.4rem;
+}
+
+.systemItem strong {
+  display: block;
+}
+
+.systemMeta {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.systemActions {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.versionBox label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.versionBox input {
+  border: 1px solid #999;
+  display: block;
+  font: inherit;
+  margin-bottom: 0.45rem;
+  padding: 0.2rem 0.35rem;
+  width: 100%;
+}
+
+.projectChecks {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.projectChecks label {
+  align-items: center;
+  display: flex;
+  font-weight: 400;
+  gap: 0.35rem;
+}

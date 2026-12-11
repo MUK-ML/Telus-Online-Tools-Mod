@@ -1,0 +1,170 @@
+.breadcrumb {
+  background: #f5f5f5;
+  border-radius: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.85rem;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb li:not(:last-child)::after {
+  color: #6c757d;
+  content: "/";
+  margin-left: 0.35rem;
+}
+
+.breadcrumbLink {
+  background: none;
+  border: 0;
+  color: var(--tot-color-brand);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.breadcrumbLink:hover {
+  text-decoration: underline;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.filterForm,
+.searchForm {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterForm select,
+.searchForm input {
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  font: inherit;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.searchForm {
+  position: relative;
+}
+
+.searchIcon {
+  left: 0.55rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.searchForm input {
+  padding-left: 1.75rem;
+}
+
+.actionsRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.paginationNote {
+  color: var(--tot-color-brand);
+  margin: 0;
+}
+
+.primaryButton,
+.secondaryButton,
+.sortButton {
+  cursor: pointer;
+  font: inherit;
+}
+
+.primaryButton {
+  background: var(--tot-color-brand);
+  border: 1px solid var(--tot-color-brand);
+  border-radius: 0.25rem;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+}
+
+.secondaryButton {
+  background: #fff;
+  border: 1px solid #6c757d;
+  border-radius: 0.25rem;
+  color: #263238;
+  padding: 0.3rem 0.65rem;
+}
+
+.sortButton {
+  background: none;
+  border: 0;
+  color: var(--tot-color-brand);
+  font-weight: 700;
+  padding: 0;
+}
+
+.tableWrap {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border: 1px solid #dee2e6;
+  padding: 0.65rem 0.5rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: #f8f9fa;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: #f8f9fa;
+}
+
+.center {
+  text-align: center;
+}
+
+.accessList {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.empty {
+  font-weight: 700;
+  text-align: center;
+}
+
+.breadcrumbLink:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.sortButton:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

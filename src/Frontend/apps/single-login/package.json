@@ -1,0 +1,23 @@
+{
+  "name": "@telus/tool-single-login",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/single-spa-entry.ts"
+  },
+  "scripts": {
+    "build": "vite build --config ../../packages/tool-config/vite.config.ts"
+  },
+  "dependencies": {
+    "@telus/tool-chamber": "0.1.0",
+    "@telus/tool-issue-tracker": "0.1.0",
+    "@telus/tool-project-charter": "0.1.0",
+    "@telus/tool-rms": "0.1.0",
+    "@telus/tool-trp": "0.1.0",
+    "@telus/ui": "0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "single-spa": "^6.0.3"
+  }
+}

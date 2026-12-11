@@ -1,0 +1,125 @@
+@import "@telus/ui/tokens.css";
+
+.form {
+  max-width: 52rem;
+}
+
+.error {
+  background: var(--tot-color-warning-bg);
+  border: 1px solid var(--tot-color-warning-border);
+  border-radius: var(--tot-radius-control);
+  color: var(--tot-color-warning-text);
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.table {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--tot-color-border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background: var(--tot-color-brand-soft);
+  color: var(--tot-color-brand);
+  font-weight: 700;
+  width: 12rem;
+}
+
+.table tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.table input[type="text"],
+.table select,
+.table textarea {
+  border: 1px solid var(--tot-color-border-strong);
+  border-radius: var(--tot-radius-control);
+  font: inherit;
+  max-width: 100%;
+  min-height: 1.85rem;
+  padding: 0.3rem 0.45rem;
+  width: min(28rem, 100%);
+}
+
+.table textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+  width: min(36rem, 100%);
+}
+
+.wideInput {
+  width: min(40rem, 100%) !important;
+}
+
+.brandRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.checkbox,
+.primaryBrand,
+.importLabel {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.primaryBrand select,
+.importLabel select {
+  width: auto;
+}
+
+.mutedCell {
+  color: var(--tot-color-text-subtle);
+}
+
+.actions {
+  align-items: center;
+  background: var(--tot-color-panel) !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.actionGroup {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.secondaryButton {
+  background: #f3f4f6;
+  border: 1px solid var(--tot-color-border-strong);
+  border-radius: var(--tot-radius-control);
+  color: var(--tot-color-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+}
+
+.secondaryButton:hover {
+  background: #e8eaed;
+}
+
+.secondaryButton:focus-visible,
+.table input:focus-visible,
+.table select:focus-visible,
+.table textarea:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

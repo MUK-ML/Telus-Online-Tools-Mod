@@ -1,0 +1,15 @@
+{
+  "name": "@telus/mfe-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "dependencies": {
+    "@telus/ui": "0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "single-spa": "^6.0.3"
+  }
+}

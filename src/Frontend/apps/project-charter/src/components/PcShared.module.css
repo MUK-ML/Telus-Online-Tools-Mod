@@ -1,0 +1,275 @@
+@import "@telus/ui/tokens.css";
+
+.toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.filterRow,
+.searchRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+}
+
+.filterRow label {
+  font-weight: 600;
+}
+
+.filterRow select,
+.searchRow input,
+.field select,
+.field input {
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  font: inherit;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.primaryButton,
+.secondaryButton,
+.ghostButton {
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+}
+
+.primaryButton {
+  background: var(--tot-color-brand);
+  border: 1px solid var(--tot-color-brand);
+  color: #fff;
+}
+
+.primaryButton:hover {
+  background: var(--tot-color-brand-strong);
+  border-color: var(--tot-color-brand-strong);
+}
+
+.secondaryButton {
+  background: var(--tot-color-panel);
+  border: 1px solid var(--tot-color-border-strong);
+  color: var(--tot-color-text);
+}
+
+.ghostButton {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border-strong);
+  color: var(--tot-color-text);
+}
+
+.actionsRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.paginationNote {
+  background: var(--tot-color-brand-soft);
+  border: 1px solid #e0d0ef;
+  border-radius: 0.2rem;
+  color: var(--tot-color-brand);
+  margin: 0;
+  padding: 0.2rem 0.45rem;
+}
+
+.tableWrap {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  min-width: 60rem;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border: 1px solid #dee2e6;
+  padding: 0.45rem 0.4rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: var(--tot-color-brand-soft);
+  color: var(--tot-color-brand);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: #fafafa;
+}
+
+.sortButton {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0;
+}
+
+.badge {
+  background: #6c757d;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 1.4rem;
+  padding: 0.15rem 0.4rem;
+  text-align: center;
+}
+
+.woBadge {
+  background: #adb5bd;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-block;
+  font-size: 0.7rem;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.4rem;
+}
+
+.center {
+  text-align: center;
+}
+
+.tabs {
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.tabButton {
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 0.25rem 0.25rem 0 0;
+  color: var(--tot-color-brand);
+  cursor: pointer;
+  font: inherit;
+  margin-bottom: -1px;
+  padding: 0.5rem 0.75rem;
+}
+
+.tabActive {
+  background: #fff;
+  border-color: #dee2e6 #dee2e6 #fff;
+  color: #263238;
+  font-weight: 600;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  padding: 1rem;
+}
+
+.heroTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.heroHint {
+  color: #6c757d;
+  margin: 0 0 1rem;
+}
+
+.orDivider {
+  font-weight: 700;
+  margin: 0.75rem 0;
+}
+
+.field {
+  margin-bottom: 0.85rem;
+  max-width: 36rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+}
+
+.alert {
+  background: #f8d7da;
+  border: 1px solid #f5c2c7;
+  border-radius: 0.25rem;
+  color: #842029;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.alert h2 {
+  color: #842029;
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+
+.alert ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.previewTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 1rem 0 0.35rem;
+}
+
+.placeholder {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  padding: 1.25rem;
+}
+
+.placeholder h1 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.empty {
+  color: #6c757d;
+  text-align: center;
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.ghostButton:focus-visible,
+.tabButton:focus-visible,
+.sortButton:focus-visible,
+.field input:focus-visible,
+.field select:focus-visible,
+.filterRow select:focus-visible,
+.searchRow input:focus-visible {
+  outline: 3px solid var(--tot-color-brand);
+  outline-offset: 2px;
+}

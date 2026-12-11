@@ -1,0 +1,16 @@
+{
+  "name": "@telus/tool-trpms",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/single-spa-entry.ts"
+  },
+  "scripts": {
+    "build": "vite build --config ../../packages/tool-config/vite.config.ts"
+  },
+  "dependencies": {
+    "@telus/mfe-runtime": "0.1.0",
+    "single-spa": "^6.0.3"
+  }
+}

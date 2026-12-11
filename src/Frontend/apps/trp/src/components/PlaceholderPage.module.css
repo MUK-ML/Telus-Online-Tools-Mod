@@ -1,0 +1,20 @@
+@import "@telus/ui/tokens.css";
+
+.placeholder {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  border-radius: var(--tot-radius-control);
+  max-width: 40rem;
+  padding: 1.25rem;
+}
+
+.placeholder h2 {
+  color: var(--tot-color-brand);
+  font-size: 1.1rem;
+  margin: 0 0 0.45rem;
+}
+
+.placeholder p {
+  color: var(--tot-color-text-muted);
+  margin: 0;
+}

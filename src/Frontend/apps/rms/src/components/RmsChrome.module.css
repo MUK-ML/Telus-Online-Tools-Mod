@@ -1,0 +1,155 @@
+@import "@telus/ui/tokens.css";
+
+.page {
+  background: var(--tot-color-page);
+  color: var(--tot-color-text);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--tot-font-family);
+  font-size: var(--tot-font-size);
+  min-height: 100vh;
+}
+
+.navbar {
+  background: var(--tot-color-brand);
+  color: #fff;
+  padding: 0.35rem 0.85rem;
+}
+
+.navbarInner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.brand {
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--tot-font-size-brand);
+  font-weight: 700;
+  padding: 0.35rem 0;
+}
+
+.navList {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navButton,
+.navActive {
+  background: transparent;
+  border: 0;
+  border-radius: var(--tot-radius-control);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.45rem 0.65rem;
+}
+
+.navActive {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.caret {
+  font-size: 0.7rem;
+  margin-left: 0.25rem;
+}
+
+.dropdownMenu {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  border-radius: var(--tot-radius-control);
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.12);
+  color: var(--tot-color-text);
+  list-style: none;
+  margin: 0.2rem 0 0;
+  min-width: 14rem;
+  padding: 0.35rem 0;
+  position: absolute;
+  z-index: 30;
+}
+
+.dropdownItem {
+  background: none;
+  border: 0;
+  color: var(--tot-color-text);
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  padding: 0.4rem 0.85rem;
+  text-align: left;
+  width: 100%;
+}
+
+.dropdownItem:hover {
+  background: var(--tot-color-brand-hover);
+}
+
+.titleBar {
+  background: var(--tot-color-surface);
+  border-bottom: 1px solid var(--tot-color-border);
+  padding: 0.65rem 1rem;
+}
+
+.titleBar h1 {
+  color: var(--tot-color-brand);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.main {
+  flex: 1 1 auto;
+  padding: 0.85rem 1rem 1.25rem;
+}
+
+.systemMessage {
+  background: var(--tot-color-warning-bg);
+  border: 1px solid var(--tot-color-warning-border);
+  border-radius: var(--tot-radius-control);
+  color: var(--tot-color-warning-text);
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.systemMessage h2 {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.systemMessage p {
+  margin: 0;
+}
+
+.footer {
+  background: var(--tot-color-surface);
+  border-top: 1px solid var(--tot-color-border);
+  color: var(--tot-color-text-muted);
+  padding: 0.55rem 1rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.brand:focus-visible,
+.navButton:focus-visible,
+.navActive:focus-visible,
+.dropdownItem:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

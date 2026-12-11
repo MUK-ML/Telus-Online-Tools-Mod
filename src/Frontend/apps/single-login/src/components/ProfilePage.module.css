@@ -1,0 +1,147 @@
+.title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.well {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.legend {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+  max-width: 28rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.inputGroup {
+  align-items: stretch;
+  display: flex;
+  position: relative;
+}
+
+.addon {
+  align-items: center;
+  background: #e9ecef;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem 0 0 0.375rem;
+  border-right: 0;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 2.25rem;
+  padding: 0 0.5rem;
+}
+
+.field input {
+  border: 1px solid #ced4da;
+  border-radius: 0 0.375rem 0.375rem 0;
+  flex: 1 1 auto;
+  font: inherit;
+  min-height: 2.25rem;
+  padding: 0.35rem 2.25rem 0.35rem 0.65rem;
+  width: 100%;
+}
+
+.field input:disabled {
+  background: #e9ecef;
+  color: #263238;
+}
+
+.togglePassword {
+  background: none;
+  border: 0;
+  color: #6c757d;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.fieldError {
+  color: #c12335;
+  margin: 0.25rem 0 0;
+}
+
+.policy {
+  margin: 0.75rem 0 1.25rem;
+  max-width: 40rem;
+}
+
+.policyTitle {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.policyList {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.policyValid {
+  color: #198754;
+}
+
+.policyInvalid {
+  color: #c12335;
+  font-weight: 600;
+}
+
+.generateButton {
+  background: none;
+  border: 0;
+  color: #686868;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.07px;
+  margin-top: 0.75rem;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.saveButton {
+  background: #198754;
+  border: 1px solid #198754;
+  border-radius: 0.25rem;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.saveButton:hover {
+  background: #157347;
+}
+
+.generalError {
+  color: #c12335;
+  margin: 0.75rem 0 0;
+}
+
+.togglePassword:focus-visible,
+.generateButton:focus-visible,
+.saveButton:focus-visible,
+.field input:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}

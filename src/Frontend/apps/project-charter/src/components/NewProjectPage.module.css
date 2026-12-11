@@ -1,0 +1,362 @@
+@import "@telus/ui/tokens.css";
+
+.visuallyHidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.buttonRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.actionGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.statusBar {
+  background: var(--tot-color-brand-soft);
+  border: 1px solid #e0d0ef;
+  border-radius: var(--tot-radius-control);
+  color: var(--tot-color-text);
+  display: grid;
+  gap: 0.5rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  margin-bottom: 0.85rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.loading,
+.tabPlaceholder {
+  background: var(--tot-color-surface);
+  border: 1px solid var(--tot-color-border);
+  border-radius: var(--tot-radius-control);
+  color: var(--tot-color-text-subtle);
+  margin-bottom: 0.85rem;
+  padding: 1rem;
+}
+
+.tabPlaceholder h2 {
+  color: var(--tot-color-brand);
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+}
+
+.tabButton,
+.tabActiveButton {
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 0.25rem 0.25rem 0 0;
+  color: var(--tot-color-brand);
+  cursor: pointer;
+  font: inherit;
+  margin-bottom: -1px;
+  padding: 0.45rem 0.85rem;
+}
+
+.tabActiveButton {
+  background: #fff;
+  border-color: #dee2e6 #dee2e6 #fff;
+  border-top: 3px solid #f4a261;
+  color: var(--tot-color-text);
+  font-weight: 600;
+}
+
+.legendList {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.primaryButton,
+.secondaryButton {
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+}
+
+.primaryButton {
+  background: var(--tot-color-brand);
+  border: 1px solid var(--tot-color-brand);
+  color: #fff;
+}
+
+.primaryButton:hover {
+  background: var(--tot-color-brand-strong);
+  border-color: var(--tot-color-brand-strong);
+}
+
+.secondaryButton {
+  background: #f8f9fa;
+  border: 1px solid #ced4da;
+}
+
+.tabs {
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0;
+}
+
+.tabActive {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-bottom-color: #fff;
+  border-radius: 0.25rem 0.25rem 0 0;
+  font-weight: 600;
+  margin-bottom: -1px;
+  padding: 0.45rem 0.85rem;
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.fieldTable {
+  background: #fff;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.fieldTable th,
+.fieldTable td {
+  border: 1px solid #dee2e6;
+  padding: 0.4rem 0.5rem;
+  vertical-align: middle;
+}
+
+.fieldTable th {
+  background: #e9ecef;
+  font-weight: 700;
+  text-align: left;
+  width: 50%;
+}
+
+.required {
+  color: #c12335;
+}
+
+.fieldTable select,
+.fieldTable input,
+.detailsArea,
+.brandTable select,
+.brandTable input[type="date"] {
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  font: inherit;
+  min-height: 2rem;
+  padding: 0.25rem 0.45rem;
+  width: 100%;
+}
+
+.tierLabel {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.infoButton {
+  background: #343a40;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  height: 1.15rem;
+  line-height: 1;
+  width: 1.15rem;
+}
+
+.detailsBlock {
+  margin-top: 0.75rem;
+}
+
+.detailsBlock label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.editorToolbar {
+  background: #f8f9fa;
+  border: 1px solid #ced4da;
+  border-bottom: 0;
+  border-radius: 0.25rem 0.25rem 0 0;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+
+.editorToolbar button {
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 0.2rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-width: 1.75rem;
+  padding: 0.15rem 0.35rem;
+}
+
+.detailsArea {
+  border-radius: 0 0 0.25rem 0.25rem;
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.brandTable {
+  background: #fff;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.brandTable th,
+.brandTable td {
+  border: 1px solid #dee2e6;
+  padding: 0.4rem 0.35rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.brandTable th {
+  background: #e9ecef;
+  font-weight: 700;
+}
+
+.brandName {
+  font-weight: 700;
+  text-align: left !important;
+}
+
+.stakeholders {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  padding: 0.75rem;
+}
+
+.stakeholders h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem;
+}
+
+.stakeholdersHint {
+  color: #6c757d;
+  margin: 0 0 0.75rem;
+}
+
+.stakeholderGroup + .stakeholderGroup {
+  border-top: 1px solid #dee2e6;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+}
+
+.stakeholderToggle {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-weight: 700;
+  justify-content: space-between;
+  padding: 0;
+  width: 100%;
+}
+
+.stakeholderOptions {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.stakeholderOptions label {
+  align-items: flex-start;
+  display: flex;
+  font-weight: 400;
+  gap: 0.4rem;
+}
+
+.infoBanner {
+  background: #cff4fc;
+  border: 1px solid #9eeaf9;
+  border-radius: 0.25rem;
+  color: #055160;
+  margin-top: 1rem;
+  padding: 0.75rem 0.85rem;
+}
+
+.fieldError {
+  color: #c12335;
+  margin: 0 0 0.75rem;
+}
+
+.modalBackdrop {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  position: fixed;
+  z-index: 40;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 0.35rem;
+  max-height: 80vh;
+  max-width: 48rem;
+  overflow: auto;
+  padding: 1rem;
+  width: 100%;
+}
+
+.modal header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.modal h2 {
+  margin: 0;
+}
+
+.modal table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.modal th,
+.modal td {
+  border: 1px solid #dee2e6;
+  padding: 0.35rem;
+  text-align: left;
+}
+
+@media (max-width: 70rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

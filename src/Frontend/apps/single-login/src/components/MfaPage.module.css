@@ -1,0 +1,139 @@
+@import "@telus/ui/tokens.css";
+
+.page {
+  color: var(--tot-color-text);
+  font-family: var(--tot-font-family);
+  font-size: var(--tot-font-size);
+  padding: 3rem 1rem 8rem;
+}
+
+.panel {
+  margin: 0 auto;
+  max-width: 36rem;
+  width: 100%;
+}
+
+.title {
+  font-size: 1.5rem;
+  margin: 0 0 2rem;
+  text-align: center;
+}
+
+.form {
+  align-items: center;
+  background: rgb(242, 239, 244);
+  border: 1px solid rgb(75, 40, 109);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 5vw, 5rem);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+}
+
+.codeRow {
+  display: grid;
+  gap: clamp(0.5rem, 2vw, 2rem);
+  grid-template-columns: repeat(6, minmax(2.5rem, 1fr));
+  max-width: 100%;
+  padding: 1rem 0;
+  width: 100%;
+}
+
+.codeInput {
+  border: 1px solid #4b286d;
+  border-radius: 0.25rem;
+  font-size: clamp(1.1rem, 3vw, 1.75rem);
+  font-weight: 900;
+  height: clamp(3rem, 12vw, 4.7rem);
+  text-align: center;
+  width: 100%;
+}
+
+.codeInput:focus-visible,
+.verifyButton:focus-visible,
+.resendButton:focus-visible {
+  outline: 3px solid var(--tot-color-focus);
+  outline-offset: 2px;
+}
+
+.verifyButton {
+  background: var(--tot-color-brand);
+  border: 1px solid var(--tot-color-brand);
+  border-radius: 0.25rem;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  min-height: 50px;
+  min-width: min(200px, 100%);
+}
+
+.verifyButton:hover:not(:disabled) {
+  background: var(--tot-color-brand-strong);
+  border-color: var(--tot-color-brand-strong);
+  color: #fff;
+}
+
+.verifyButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.error {
+  background: #fff6f8;
+  border: 1px solid #c12335;
+  color: #c12335;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  padding: 1rem 2rem;
+  text-align: center;
+  width: 100%;
+}
+
+.success {
+  background: #f4f9f2;
+  border: 1px solid #248700;
+  color: #248700;
+  font-weight: 600;
+  margin-top: 1rem;
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+.resendRow {
+  margin: 2rem 0 0;
+  text-align: center;
+}
+
+.resendButton {
+  background: none;
+  border: 0;
+  color: #4b286d;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.resendButton:disabled {
+  color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.countdown {
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
