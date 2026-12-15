@@ -1,5 +1,9 @@
 # Candidate Foundation API Contract
 
+> **Superseded technology notice (2026-12-14):** API intent remains applicable,
+> but implementation now uses Node.js/TypeScript/NestJS. See
+> [backend-api.md](../../005-nodejs-backend-migration/contracts/backend-api.md).
+
 **Status**: Operational diagnostics contracts approved. Authentication routes,
 schemas, and policies remain subject to architecture/security approval.
 

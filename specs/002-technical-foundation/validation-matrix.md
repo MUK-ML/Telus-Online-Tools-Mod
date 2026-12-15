@@ -1,5 +1,9 @@
 # Foundation Validation Matrix
 
+> **Superseded technology notice (2026-12-14):** Original .NET validation records
+> are historical. Active validation is defined by
+> [005-nodejs-backend-migration/quickstart.md](../005-nodejs-backend-migration/quickstart.md).
+
 **Status**: Initial requirement-to-validation mapping; validation evidence and
 results are updated as tasks are completed.
 

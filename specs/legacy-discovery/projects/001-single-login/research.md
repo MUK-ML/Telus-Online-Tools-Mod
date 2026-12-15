@@ -1,5 +1,9 @@
 # Research — Single Login
 
+> **Technology note (2026-12-14):** .NET rewrite alternatives below are
+> historical discovery material. The active backend target is
+> Node.js/TypeScript/NestJS.
+
 - **Why custom session DB?** The LB lost session data (changelog #1522, #1527); DB store + fingerprint fallback was the fix.
 - **Why cross-DB linking?** Tools were built separately and share the user base. SL reads their `users` tables directly instead of calling APIs.
 - **OIDC library**: `firebase/php-jwt` is installed, but the code base base64-decodes the JWT instead of verifying it. Using the library with the IdP JWKS is the preferred fix.

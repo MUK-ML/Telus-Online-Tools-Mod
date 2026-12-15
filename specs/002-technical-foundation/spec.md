@@ -1,5 +1,10 @@
 # Feature Specification: Technical Foundation
 
+> **Superseded technology notice (2026-12-14):** This foundation was originally
+> specified for .NET 10/ASP.NET Core. It is retained as historical approved
+> evidence. The active backend technology is Node.js/TypeScript/NestJS per
+> [Node.js Backend Migration](../005-nodejs-backend-migration/spec.md).
+
 **Feature Branch**: `002-technical-foundation`
 
 **Created**: 2026-11-25

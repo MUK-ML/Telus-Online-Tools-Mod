@@ -1,5 +1,9 @@
 # Research — Post Launch
 
+> **Technology note (2026-12-14):** .NET rewrite alternatives below are
+> historical discovery material. The active backend target is
+> Node.js/TypeScript/NestJS.
+
 - **Why read the SL DB directly?** Inferred: the tool predates the `login_validation` API; it uses the passcode stored in its own `configuration` and the SL `sessions.access_tokens` JSON. Clearing the token before comparing is a good single-use safeguard, but the SL DB credential is shared (Q1).
 - **Why two UIs?** The shell is the admin/analyst workspace (panel JS, group menu). The dashboard (`dashboard/`, Session_Public heritage from the SL codebase) is a read/submit portal. They use separate PHP session names and separate copies of helper libraries (`includes/` vs `php_libraries/`), so behaviour drifts (e.g. device required only on the dashboard).
 - **Device storage evolution**: `projects.bits` (bitmask, `issues.projects`) was the original link; later `issues.devices` pipe list and `info_text` JSON were added. Code mixes both: counts and export use the pipe list; the delete guard and `getProjects()` join still use bits. `issues.projects` is written as `array_sum` of project ids, not bits — wrong for non-power-of-two ids.

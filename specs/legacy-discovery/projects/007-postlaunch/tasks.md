@@ -1,5 +1,8 @@
 # Tasks — Post Launch
 
+> **Technology note (2026-12-14):** .NET rewrite tasks below are historical.
+> Active implementation uses Node.js/TypeScript/NestJS.
+
 Format: `[ID] [P?] [Story] description — file`. `[x]` = already implemented (as-built). `[ ]` = gap or improvement.
 
 ## Phase 1 — As-built (implementation map)

@@ -26,7 +26,7 @@ legacy evidence before reviewing.
 - Legacy business-rule, permission, workflow, and UI compatibility.
 - API contract and validation/error behavior.
 - Authentication and authorization handling.
-- MySQL/Dapper query safety and schema-change controls.
+- MySQL query safety and schema-change controls.
 - Failure handling, performance, maintainability, and focused test quality.
 - Unintended scope, dependency, or configuration changes.
 

@@ -5,10 +5,11 @@
 
 ## Mission and source of truth
 
-Modernize the ten PHP applications in `Legacy/share-online/` to .NET 10 / ASP.NET
-Core and React + TypeScript while preserving approved functionality, user workflows,
-existing MySQL compatibility, and TELUS visual identity. Use Dapper for MySQL access,
-xUnit for backend tests, and appropriate frontend tests.
+Modernize the ten PHP applications in `Legacy/share-online/` to Node.js /
+TypeScript / NestJS and React + TypeScript while preserving approved
+functionality, user workflows, existing MySQL compatibility, and TELUS visual
+identity. Use the approved MySQL client for database access, Jest or approved
+Node.js test tooling for backend tests, and appropriate frontend tests.
 
 The legacy implementation is the primary source for current behavior. Do not invent
 business rules, API contracts, permissions, data relationships, or UI behavior.
@@ -60,7 +61,8 @@ source evidence takes precedence.
 
 Use the installed GitHub Copilot Spec Kit workflow for constitution, specify,
 clarification, planning, tasks, analysis, and implementation. Every implementation
-must trace to an approved requirement and task. Test backend behavior with xUnit,
+must trace to an approved requirement and task. Test backend behavior with the
+approved Node.js test tooling,
 add appropriate frontend tests, verify legacy parity, update documentation, and
 report failures, deviations, and incomplete work. Code generation alone is not
 completion; required human approval is part of the Definition of Done.

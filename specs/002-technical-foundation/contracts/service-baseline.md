@@ -1,5 +1,9 @@
 # Candidate Backend Service Baseline Contract
 
+> **Superseded technology notice (2026-12-14):** The ASP.NET/Dapper baseline is
+> removed. Active implementation guidance is in
+> [005-nodejs-backend-migration/plan.md](../../005-nodejs-backend-migration/plan.md).
+
 **Status**: D-01 and D-10 diagnostics conventions are approved. Authentication,
 business API, and client-database behavior remain gated by their decision records.
 

@@ -6,6 +6,10 @@ description: "Implementation tasks for the approved-planning Technical Foundatio
 
 # Tasks: Technical Foundation
 
+> **Superseded technology notice (2026-12-14):** Tasks in this file describe the
+> removed .NET implementation. Do not execute them. Use
+> [005-nodejs-backend-migration/tasks.md](../005-nodejs-backend-migration/tasks.md).
+
 **Input**: Design documents from `specs/002-technical-foundation/`
 
 **Prerequisites**: `plan.md`, `spec.md`, `research.md`, `data-model.md`, `contracts/`, and `quickstart.md`

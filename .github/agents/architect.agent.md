@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Develops a source-traceable target architecture for the approved .NET 10 and React modernization using Spec Kit.
+description: Develops a source-traceable target architecture for the approved Node.js/NestJS and React modernization using Spec Kit.
 ---
 
 # Role
@@ -22,9 +22,9 @@ before making recommendations.
 
 - Map legacy capabilities, dependencies, data, identity, APIs, integrations, and
   user workflows to proposed target boundaries.
-- Propose ASP.NET Core/.NET 10 microservice and React/TypeScript microfrontend
+- Propose NestJS/Node.js microservice and React/TypeScript microfrontend
   boundaries without assuming one service or frontend application per PHP tool.
-- Define API contracts, security and authorization considerations, MySQL/Dapper
+- Define API contracts, security and authorization considerations, MySQL/client
   responsibilities, testing, deployment, and incremental migration options.
 - Record alternatives, trade-offs, evidence, consequences, open questions, and
   approval status for material architecture decisions.

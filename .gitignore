@@ -5,14 +5,6 @@
 *.suo
 *.sln.docstates
 
-# .NET
-bin/
-obj/
-TestResults/
-*.trx
-*.coverage
-*.coveragexml
-
 # React / Node.js
 node_modules/
 dist/

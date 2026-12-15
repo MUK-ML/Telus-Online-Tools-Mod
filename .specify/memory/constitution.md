@@ -1,10 +1,11 @@
 <!--
 Sync Impact Report
-Version: 1.1.0 -> 1.2.0
-Modified principles: III (expanded technology, data, and security constraints); V (merged automated quality with legacy compatibility and evidence)
-Added: Foundation engineering standards; detailed JWT approval requirements; microfrontend and legacy UI parity requirements
-Removed: VI as a separate principle; its legacy compatibility requirements are retained under V
-Follow-up TODOs: Foundation specification and implementation are deferred; target architecture decisions remain subject to approval
+Version: 1.2.0 -> 2.0.0
+Modified principles: II (Node.js backend boundary), III (Node.js runtime and data/security stack), IV (Node.js dependency and operational standards), V (Node.js backend quality tooling)
+Added: Node.js runtime and MySQL access constraints
+Removed: .NET 10, ASP.NET Core, C#, Dapper, and xUnit requirements
+Follow-up TODOs: None for the Node.js migration decisions; all future database,
+authentication, infrastructure, and service-boundary changes remain approval-gated
 -->
 
 # Online Tools Transformation Constitution
@@ -19,7 +20,7 @@ decisions are the source of truth; implementation MUST NOT silently change their
 scope.
 
 ### II. Explicit Service and Frontend Boundaries
-Backend capabilities MUST use .NET 10 and be designed as independently deployable
+Backend capabilities MUST use Node.js and be designed as independently deployable
 microservices with explicit responsibilities and documented API contracts. Frontend
 capabilities MUST use React and TypeScript and be designed as independently
 organized microfrontends. Services and frontend modules MUST communicate through
@@ -29,11 +30,20 @@ inter-application communication, and deployment boundaries MUST be decided and
 approved in architecture artifacts; they MUST NOT be assumed from legacy filenames.
 
 ### III. Established Technology, Data, and Security
-Backend services MUST use ASP.NET Core and Dapper to access the existing MySQL
-system. Frontend microfrontends MUST use React and TypeScript. The project MUST NOT
+Backend services MUST use Node.js 24, TypeScript, and NestJS to access the existing
+MySQL system. Frontend microfrontends MUST use React and TypeScript. The project MUST NOT
 introduce another database, ORM, schema, migration, persistence engine, or database
 infrastructure without explicit human approval. Database changes MUST preserve
 existing data and document compatibility, deployment, and recovery.
+
+The approved MySQL client is mysql2, the backend test runner is Jest, and API
+documentation uses Nest Swagger. Any replacement of these tools, or introduction
+of an ORM, migration framework, alternate database, or additional persistence
+infrastructure, MUST be selected and approved in an architecture decision or feature
+specification. A library must not be
+introduced merely because it is commonly used; the approved design MUST document
+its compatibility with MySQL, dependency maintenance, security, and operational
+behavior.
 
 Authentication and authorization MUST support approved requirements and MUST be
 based on analysis of the legacy identity, password, session, and permission
@@ -50,8 +60,8 @@ Code MUST favor clear names, small cohesive units, explicit dependencies, and
 separation of concerns. Dependency injection and environment-specific configuration
 MUST be used consistently. Centralized exception handling, structured logging,
 health checks, and documented API conventions MUST be established in the backend
-foundation. OpenAPI documentation MUST describe approved HTTP API contracts.
-Reusable controllers, shared libraries, and abstractions MUST be introduced only
+foundation. API documentation MUST describe approved HTTP API contracts.
+Reusable route modules, shared libraries, and abstractions MUST be introduced only
 when a demonstrated common behavior justifies them.
 
 ### V. Evidence-Based Compatibility and Automated Quality
@@ -69,7 +79,8 @@ replacement. Appropriate original assets MUST be reused where permitted. Arbitra
 replacement branding is prohibited. Any intentional difference MUST be documented
 and approved.
 
-Each change MUST include appropriate automated tests. Backend tests MUST use xUnit;
+Each change MUST include appropriate automated tests. Backend test tooling MUST use
+the Node.js ecosystem tools selected through an approved architecture decision;
 frontend test tooling MUST be selected through an approved architecture decision.
 Tests MUST verify real behavior at applicable unit, service, API, integration,
 authentication/authorization, database, component, and user-workflow boundaries.
@@ -81,13 +92,13 @@ areas before completion, and failures MUST be reported rather than hidden.
 
 ## Technology and Data Constraints
 
-- The backend foundation MUST establish a .NET 10 solution and ASP.NET Core API
-  bootstrap, dependency injection, configuration, centralized exception handling,
-  structured logging, health endpoints, REST conventions, OpenAPI, and Dapper
-  integration with the existing MySQL database.
-- A reusable controller base MUST be added only if approved design demonstrates
-  shared behavior that cannot be handled more simply through framework conventions
-  or focused services.
+- The backend foundation MUST establish a Node.js application structure and API
+  bootstrap, explicit dependency composition, configuration, centralized exception
+  handling, structured logging, health endpoints, REST conventions, API
+  documentation, and safe access to the existing MySQL database.
+- A reusable route or controller abstraction MUST be added only if approved design
+  demonstrates shared behavior that cannot be handled more simply through framework
+  conventions or focused services.
 - The frontend foundation MUST support multiple independently organized React and
   TypeScript application projects, shared utilities and components, centralized API
   communication, routing, authentication integration, error handling, form
@@ -103,7 +114,8 @@ areas before completion, and failures MUST be reported rather than hidden.
   MySQL container or another data store.
 - Secrets MUST be supplied through approved environment-specific configuration or
   secret management and MUST NOT be checked into source control.
-- Backend unit and integration test foundations MUST use xUnit. Frontend test
+- Backend unit and integration test foundations MUST use the approved Node.js test
+  tooling. Frontend test
   tools, such as Vitest and React Testing Library, and any browser end-to-end
   tooling MUST be selected and recorded in an approved architecture decision.
 - Do not create one microservice per legacy application by default. Service and
@@ -155,4 +167,4 @@ and PATCH for clarifications and non-semantic refinements. Reviews MUST verify
 compliance with the approved specification and plan, applicable quality gates, and
 preservation of existing data, contracts, behavior, and visual identity.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-25
+**Version**: 2.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-14

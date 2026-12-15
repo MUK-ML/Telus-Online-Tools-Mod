@@ -1,5 +1,10 @@
 # Implementation Plan: Technical Foundation
 
+> **Superseded technology notice (2026-12-14):** The original plan was for
+> .NET 10/ASP.NET Core. It is retained as historical implementation evidence;
+> active implementation is governed by
+> [005-nodejs-backend-migration](../005-nodejs-backend-migration/plan.md).
+
 **Branch**: `002-technical-foundation` | **Date**: 2026-11-26 | **Spec**: [spec.md](./spec.md)
 
 **Input**: User-approved discovery and target-architecture inputs and Foundation

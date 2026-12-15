@@ -1,5 +1,9 @@
 # Research: Chamber — as-built
 
+> **Technology note (2026-12-14):** .NET rewrite alternatives below are
+> historical discovery material. The active backend target is
+> Node.js/TypeScript/NestJS.
+
 ## Why it exists
 Internal tool to reserve six RF chambers with admin approval, replacing ad-hoc scheduling. Part of the Online Tools suite behind Single Login.
 

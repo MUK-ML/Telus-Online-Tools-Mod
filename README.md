@@ -1,7 +1,7 @@
 # TELUS Online Tools Modernization
 
 This repository is modernizing the legacy PHP applications into independently
-deployable .NET 10 backend services and independently organized React/TypeScript
+deployable Node.js/TypeScript/NestJS backend services and independently organized React/TypeScript
 microfrontends. The legacy source in `Legacy/share-online/` remains read-only and
 is the primary evidence for existing behavior and visual identity.
 
@@ -21,9 +21,9 @@ subject to their recorded decision-specific gates. Review
 [`specs/002-technical-foundation/plan.md`](specs/002-technical-foundation/plan.md)
 before starting work; a research recommendation is not an architecture approval.
 
-The current implementation includes the .NET 10 Identity service shell, API
-diagnostics, development-only OpenAPI, Dapper connectivity smoke support, xUnit
-projects, and a backend Dockerfile. The frontend workspace provides a single-spa
+The current implementation includes the NestJS Identity service shell, API
+diagnostics, development-only OpenAPI, mysql2 connectivity smoke support, Jest
+tests, and a backend Dockerfile. The frontend workspace provides a single-spa
 shell and ten independently buildable React/TypeScript tool apps, shared UI and
 utility packages, component tests, and a production-oriented static container.
 The [Foundation quickstart](specs/002-technical-foundation/quickstart.md)
@@ -34,7 +34,7 @@ integration remains blocked on authorized client evidence.
 ## Database safety
 
 The client's existing MySQL remains the eventual application data source. The
-approved local Docker MySQL scope is limited to disposable, schema-free Dapper
+approved local Docker MySQL scope is limited to disposable, schema-free mysql2
 connectivity smoke validation (`SELECT 1`). It must not contain client data or
 credentials, create tables, or become a client-database fallback. Authentication
 or business persistence is not provided by this smoke database.
@@ -62,13 +62,15 @@ Remove-Variable localPassword, randomBytes, rng
 
 ## Backend quick checks
 
-The backend targets the .NET 10 SDK selected in `global.json`. Run the following
-from the repository root:
+The backend targets Node.js 24 and npm 11. Run the following from
+`src/Backend/`:
 
 ```powershell
-dotnet restore src/Backend/OnlineTools.sln
-dotnet build src/Backend/OnlineTools.sln --no-restore
-dotnet test tests/Backend.UnitTests/Backend.UnitTests.csproj
+npm ci
+npm run build
+npm test
+npm run test:e2e
+npm start
 ```
 
 The Identity API can start without local database configuration. `/health/live`

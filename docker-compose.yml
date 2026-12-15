@@ -5,6 +5,7 @@ services:
       - db-smoke
     environment:
       MYSQL_ROOT_PASSWORD: ${LOCAL_SMOKE_MYSQL_ROOT_PASSWORD:?Set LOCAL_SMOKE_MYSQL_ROOT_PASSWORD in an untracked .env file}
+      MYSQL_DATABASE: online_tools_smoke
     ports:
       - "127.0.0.1:3307:3306"
     healthcheck:
@@ -19,11 +20,26 @@ services:
   identity-api:
     build:
       context: .
-      dockerfile: src/Backend/Services/Identity/Dockerfile
+      dockerfile: src/Backend/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MYSQL_LOCAL_SMOKE_HOST: ${MYSQL_LOCAL_SMOKE_HOST:-mysql-smoke}
+      MYSQL_LOCAL_SMOKE_PORT: ${MYSQL_LOCAL_SMOKE_PORT:-3306}
+      MYSQL_LOCAL_SMOKE_DATABASE: ${MYSQL_LOCAL_SMOKE_DATABASE:-online_tools_smoke}
+      MYSQL_LOCAL_SMOKE_USER: ${MYSQL_LOCAL_SMOKE_USER:-root}
+      MYSQL_LOCAL_SMOKE_PASSWORD: ${LOCAL_SMOKE_MYSQL_ROOT_PASSWORD:-}
     ports:
-      - "127.0.0.1:${IDENTITY_API_HOST_PORT:-8081}:8080"
+      - "127.0.0.1:${IDENTITY_API_HOST_PORT:-3000}:3000"
     networks:
       - application
+      - database-smoke
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:3000/health/live >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   frontend:
     build:

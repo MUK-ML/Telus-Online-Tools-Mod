@@ -1,5 +1,9 @@
 # Foundation Planning Research
 
+> **Superseded technology notice (2026-12-14):** This document records original
+> .NET research and is retained only for migration traceability. Active backend
+> decisions are in [005-nodejs-backend-migration/research.md](../005-nodejs-backend-migration/research.md).
+
 **Branch**: `002-technical-foundation`
 **Date**: 2026-11-26
 **Status**: Planning recommendations and approved decisions; unresolved choices require approval before affected implementation.

@@ -1,5 +1,8 @@
 # Foundation Validation Quickstart
 
+> **Superseded technology notice (2026-12-14):** This guide describes the removed
+> .NET backend. Use [the Node.js migration quickstart](../005-nodejs-backend-migration/quickstart.md).
+
 **Status**: The Identity backend shell, operational diagnostics, Dapper smoke check,
 and backend test projects are implemented. The user approved a single-spa shell,
 ten tool applications, npm workspaces, and Vitest + React Testing Library + jsdom.
